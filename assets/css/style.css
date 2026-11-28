@@ -1551,7 +1551,7 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--display);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(19px, 1.72vw, 23.5px);
+  font-size: clamp(18px, 1.52vw, 21.5px);
   line-height: 1.2;
   color: #fff;
   text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
@@ -1705,16 +1705,49 @@ ul, ol { padding: 0; list-style: none; }
 
 /* Prominent Official Dealer Top Banner above Hero H1 */
 .hero__dealer-top {
-  display: inline-flex;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, rgba(244, 208, 30, .22) 0%, rgba(224, 36, 51, .14) 52%, rgba(15, 18, 23, .95) 100%);
+  border: 1.5px solid rgba(244, 208, 30, .82);
+  border-left: 5px solid var(--sign);
+  border-radius: 6px;
+  box-shadow: 0 10px 32px rgba(244, 208, 30, .18);
+}
+.hero__dealer-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 8px 14px;
+  background: rgba(11, 13, 17, .92);
+  border: 1px solid rgba(244, 208, 30, .45);
+  border-radius: 4px;
+}
+.hero__dealer-logo img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+.hero__dealer-text {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
-  padding: 11px 16px;
-  background: linear-gradient(135deg, rgba(244, 208, 30, .20) 0%, rgba(224, 36, 51, .12) 55%, rgba(17, 19, 23, .92) 100%);
-  border: 1.5px solid rgba(244, 208, 30, .75);
-  border-left: 5px solid var(--sign);
-  border-radius: 5px;
-  box-shadow: 0 8px 28px rgba(244, 208, 30, .16);
+  gap: 4px;
+  min-width: 0;
+}
+.hero__logo-row--six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .hero__dealer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero__logo-row--six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .hero__brands-label {
   font-family: var(--display);
