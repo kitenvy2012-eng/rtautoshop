@@ -7,6 +7,8 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # เว็บหลักอยู่ที่ rtautoshopthailand.com — กันไม่ให้ Google เก็บสำเนาบน Netlify ซ้ำ
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/assets/*"
