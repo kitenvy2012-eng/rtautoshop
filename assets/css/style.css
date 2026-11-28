@@ -1018,16 +1018,79 @@ ul, ol { padding: 0; list-style: none; }
   border-radius: 2px;
 }
 .brands-panel__note { font-size: 14.5px; color: var(--text-dim); }
-.brands__list {
-  display: flex; flex-wrap: wrap; gap: 10px 28px;
+.brand-logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
-.brands__list li {
+.brand-logo {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 92px;
+  padding: 18px 20px;
+  background: rgba(14, 17, 22, .88);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  transition: border-color .18s ease, transform .18s ease, background-color .18s ease;
+}
+.brand-logo:hover {
+  border-color: rgba(244, 208, 30, .48);
+  background: rgba(22, 26, 34, .96);
+  transform: translateY(-2px);
+}
+.brand-logo--dealer {
+  grid-column: span 2;
+  background: linear-gradient(135deg, rgba(244, 208, 30, .14) 0%, rgba(14, 17, 22, .94) 65%);
+  border-color: rgba(244, 208, 30, .55);
+  padding-top: 26px;
+}
+.brand-logo__tag {
+  position: absolute; left: 12px; top: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--sign);
+}
+.brand-logo img {
+  max-height: 52px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.brand-logo--dealer img { max-height: 58px; }
+.brand-logo__lockup {
+  display: inline-flex; align-items: center; gap: 11px;
+}
+.brand-logo__lockup img { max-height: 36px; }
+.brand-logo__lockup strong {
   font-family: var(--display);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(20px, 2.3vw, 28px);
+  font-size: 26px;
+  line-height: 1;
   letter-spacing: .04em;
-  color: var(--text);
+  color: #fff;
+}
+.brand-logo__lockup em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--red);
+  margin-left: 4px;
+  vertical-align: top;
+}
+.brand-logo__invert {
+  filter: invert(1) hue-rotate(180deg) contrast(1.15) brightness(1.1);
+  mix-blend-mode: screen;
+  max-height: 50px;
+}
+.brand-logo__lighten {
+  mix-blend-mode: lighten;
+  max-height: 44px;
+}
+.brand-logo__topup {
+  max-height: 54px;
+  border-radius: 4px;
 }
 
 /* ---------- Owner + Reel ---------- */
@@ -1405,6 +1468,8 @@ ul, ol { padding: 0; list-style: none; }
   .stage-tabs { grid-template-columns: 1fr; }
   .stage-tab { padding: 6px 10px; }
   .services { grid-template-columns: 1fr; }
+  .brand-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-logo--dealer { grid-column: 1 / -1; }
   .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .rating { grid-template-columns: 1fr; text-align: center; }
   .tags { justify-content: center; }
