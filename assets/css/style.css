@@ -124,12 +124,16 @@ ul, ol { padding: 0; list-style: none; }
 .btn--outline-dark:hover { background: var(--ink); color: var(--sign-text); }
 
 .btn--sign {
-  background: #C81E2B; color: #fff;
-  box-shadow: 0 6px 20px rgba(200, 30, 43, .22);
+  background: rgba(200, 30, 43, .14);
+  border-color: rgba(224, 36, 51, .58);
+  color: #FF6B77;
+  box-shadow: none;
 }
 .btn--sign:hover {
-  background: #DE2433;
-  box-shadow: 0 8px 24px rgba(200, 30, 43, .32);
+  background: var(--sign);
+  border-color: var(--sign);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(200, 30, 43, .34);
 }
 
 .btn--line {
@@ -223,8 +227,8 @@ ul, ol { padding: 0; list-style: none; }
   transition: color .15s ease;
 }
 .nav__links a:hover { color: var(--sign-text); }
-.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; background: var(--sign); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(200, 30, 43, .26); }
-.nav__call:hover { background: var(--sign-hi); border-color: transparent; color: #fff; box-shadow: 0 6px 20px rgba(200, 30, 43, .38); }
+.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; background: rgba(200, 30, 43, .14); border-color: rgba(224, 36, 51, .58); color: #FF6B77; box-shadow: none; }
+.nav__call:hover { background: var(--sign); border-color: var(--sign); color: #fff; box-shadow: 0 6px 20px rgba(200, 30, 43, .34); }
 .nav__toggle { display: none; }
 
 /* ---------- Marquee Sign Strip (ป้ายไฟหลอดเหลืองบนสุด) ---------- */
@@ -1345,8 +1349,8 @@ ul, ol { padding: 0; list-style: none; }
   border-top: 2px solid rgba(224, 36, 51, .55);
   border-bottom: 1px solid var(--line);
 }
-.sign .btn--dark { background: #C81E2B; color: #fff; box-shadow: 0 6px 20px rgba(200, 30, 43, .25); }
-.sign .btn--dark:hover { background: #DE2433; }
+.sign .btn--dark { background: rgba(200, 30, 43, .16); border-color: rgba(224, 36, 51, .62); color: #FF7884; box-shadow: none; }
+.sign .btn--dark:hover { background: var(--sign); border-color: var(--sign); color: #fff; box-shadow: 0 8px 24px rgba(200, 30, 43, .36); }
 .sign .btn--outline-dark { border-color: rgba(255, 255, 255, .45); color: #fff; }
 .sign .btn--outline-dark:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .sign__cta p { color: rgba(244, 243, 239, .82); }
