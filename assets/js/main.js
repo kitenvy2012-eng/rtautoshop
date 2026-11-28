@@ -299,6 +299,29 @@
     setInterval(updateOpenStatus, 60000);
   }
 
+
+  /* ---------- คลิปหน้าร้านเล่นอัตโนมัติ + ปุ่มเปิด/ปิดเสียง ---------- */
+  var reelVideo = document.getElementById('hero-reel-video');
+  var reelSound = document.getElementById('hero-reel-sound');
+  if (reelVideo) {
+    reelVideo.muted = true;
+    var playPromise = reelVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(function () {});
+    }
+    if (reelSound) {
+      var labelSpan = reelSound.querySelector('span');
+      reelSound.addEventListener('click', function () {
+        var unmute = reelVideo.muted;
+        reelVideo.muted = !unmute;
+        if (reelVideo.paused) reelVideo.play().catch(function () {});
+        reelSound.setAttribute('aria-pressed', String(unmute));
+        reelSound.setAttribute('aria-label', unmute ? 'ปิดเสียงคลิป' : 'เปิดเสียงคลิป');
+        if (labelSpan) labelSpan.textContent = unmute ? 'ปิดเสียง' : 'เปิดเสียง';
+      });
+    }
+  }
+
   /* ---------- ปีปัจจุบันใน footer ---------- */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();

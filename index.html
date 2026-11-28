@@ -171,9 +171,10 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE HERO SHOWCASE: สลับดู 3 คันไฮไลท์ทันที -->
+        <!-- INTERACTIVE HERO SHOWCASE: สลับดู 3 คันไฮไลท์ + คลิปหน้าร้านเล่นอัตโนมัติ -->
         <div class="hero__stage">
-          <figure class="stage-card">
+          <div class="hero__stage-row">
+            <figure class="stage-card">
             <div class="stage-card__media">
               <img
                 id="hero-stage-img"
@@ -196,6 +197,19 @@
               <a class="stage-card__jump" href="#work">ดูทั้งหมด ↓</a>
             </figcaption>
           </figure>
+
+            <figure class="hero-reel" aria-label="คลิปบรรยากาศหน้าร้าน RT Autoshop">
+              <video class="hero-reel__video" id="hero-reel-video" autoplay muted loop playsinline preload="auto" poster="assets/img/reel-poster.webp" width="720" height="1280">
+                <source src="assets/video/reel-realtruck.mp4" type="video/mp4">
+              </video>
+              <span class="hero-reel__badge"><span class="hero-reel__dot" aria-hidden="true"></span>คลิปหน้าร้าน</span>
+              <button class="hero-reel__sound" id="hero-reel-sound" type="button" aria-label="เปิดเสียงคลิป" aria-pressed="false">
+                <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+                <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                <span>เปิดเสียง</span>
+              </button>
+            </figure>
+          </div>
 
           <div class="stage-tabs" role="tablist" aria-label="เลือกดูรถแต่งไฮไลท์">
             <button
@@ -819,13 +833,6 @@
           </div>
         </div>
 
-        <figure class="owner__clip">
-          <div class="clip">
-            <video class="clip__video" controls playsinline preload="none" poster="assets/img/reel-poster.webp" width="720" height="1280" aria-label="คลิปแนะนำฝาปิดกระบะ RealTruck และ Mountain Top ที่ร้าน RT Auto Shop">
-              <source src="assets/video/reel-realtruck.mp4" type="video/mp4">
-            </video>
-          </div>
-        </figure>
       </div>
     </section>
 
