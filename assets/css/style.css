@@ -336,7 +336,7 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--display);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(32px, 4.15vw, 58px);
+  font-size: clamp(30px, 3.6vw, 50px);
   line-height: 1.06;
   letter-spacing: -.01em;
 }
