@@ -1523,8 +1523,7 @@ ul, ol { padding: 0; list-style: none; }
   margin-top: 18px;
   padding: 16px 18px 16px;
   background: linear-gradient(135deg, rgba(244, 208, 30, .16) 0%, rgba(224, 36, 51, .08) 45%, rgba(16, 19, 24, .92) 100%);
-  border: 1.5px solid rgba(244, 208, 30, .62);
-  border-left: 5px solid var(--sign);
+  border: 1px solid rgba(244, 208, 30, .32);
   border-radius: 6px;
   box-shadow: 0 10px 30px rgba(244, 208, 30, .10);
 }
@@ -1702,4 +1701,25 @@ ul, ol { padding: 0; list-style: none; }
     max-height: 440px;
     min-height: 320px;
   }
+}
+
+/* Prominent Official Dealer Top Banner above Hero H1 */
+.hero__dealer-top {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, rgba(244, 208, 30, .20) 0%, rgba(224, 36, 51, .12) 55%, rgba(17, 19, 23, .92) 100%);
+  border: 1.5px solid rgba(244, 208, 30, .75);
+  border-left: 5px solid var(--sign);
+  border-radius: 5px;
+  box-shadow: 0 8px 28px rgba(244, 208, 30, .16);
+}
+.hero__brands-label {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
 }
