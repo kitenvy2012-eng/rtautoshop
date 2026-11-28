@@ -388,6 +388,202 @@
     }
   }
 
+  /* ---------- PDPA Cookie Consent Manager ---------- */
+  (function initPdpaConsent() {
+    var STORAGE_KEY = 'rt_cookie_consent_v1';
+    var COOKIE_NAME = 'rt_cookie_consent';
+    var MAX_AGE_DAYS = 180;
+    var MAX_AGE_MS = MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+
+    var banner = document.getElementById('cookie-banner');
+    var modal = document.getElementById('cookie-modal');
+    var mapWrap = document.getElementById('contact-map');
+    var mapPlaceholder = document.getElementById('map-consent-placeholder');
+    var cbFunctional = document.getElementById('consent-functional');
+    var cbAnalytics = document.getElementById('consent-analytics');
+    var statusText = document.getElementById('pdpa-status-text');
+    var tabs = modal ? Array.prototype.slice.call(modal.querySelectorAll('[data-pdpa-tab]')) : [];
+    var panels = modal ? Array.prototype.slice.call(modal.querySelectorAll('[data-pdpa-panel]')) : [];
+
+    function readCookie(name) {
+      var parts = (document.cookie || '').split('; ');
+      for (var i = 0; i < parts.length; i++) {
+        var idx = parts[i].indexOf('=');
+        if (idx > -1 && parts[i].slice(0, idx) === name) {
+          return decodeURIComponent(parts[i].slice(idx + 1));
+        }
+      }
+      return null;
+    }
+
+    function loadConsent() {
+      var raw = null;
+      try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      if (!raw) raw = readCookie(COOKIE_NAME);
+      if (!raw) return null;
+      try {
+        var parsed = JSON.parse(raw);
+        if (!parsed || parsed.version !== 1 || !parsed.timestamp) return null;
+        var age = Date.now() - Date.parse(parsed.timestamp);
+        if (isNaN(age) || age > MAX_AGE_MS) return null;
+        return {
+          version: 1,
+          necessary: true,
+          functional: Boolean(parsed.functional),
+          analytics: Boolean(parsed.analytics),
+          timestamp: parsed.timestamp
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function persistConsent(functional, analytics) {
+      var record = {
+        version: 1,
+        necessary: true,
+        functional: Boolean(functional),
+        analytics: Boolean(analytics),
+        timestamp: new Date().toISOString()
+      };
+      var json = JSON.stringify(record);
+      try { window.localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+      var secureFlag = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = COOKIE_NAME + '=' + encodeURIComponent(json) + '; path=/; max-age=' + (MAX_AGE_DAYS * 86400) + '; SameSite=Lax' + secureFlag;
+      return record;
+    }
+
+    function syncMap(allowMaps) {
+      if (!mapWrap) return;
+      var existing = mapWrap.querySelector('iframe');
+      if (allowMaps) {
+        if (!existing) {
+          var iframe = document.createElement('iframe');
+          iframe.title = 'แผนที่ร้าน RT Auto Shop สถานีบางพลี';
+          iframe.src = mapWrap.getAttribute('data-map-src') || '';
+          iframe.loading = 'lazy';
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          mapWrap.appendChild(iframe);
+        }
+        if (mapPlaceholder) mapPlaceholder.hidden = true;
+      } else {
+        if (existing) existing.remove();
+        if (mapPlaceholder) mapPlaceholder.hidden = false;
+      }
+    }
+
+    function formatThaiTime(iso) {
+      try {
+        return new Date(iso).toLocaleString('th-TH', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function renderStatus(consent) {
+      if (!statusText) return;
+      if (!consent) {
+        statusText.textContent = 'ยังไม่ได้บันทึกความยินยอม (เปิดเฉพาะคุกกี้ที่จำเป็นเท่านั้น)';
+        return;
+      }
+      var list = ['คุกกี้ที่จำเป็น'];
+      if (consent.functional) list.push('แผนที่ Google Maps');
+      if (consent.analytics) list.push('การวิเคราะห์');
+      statusText.textContent = 'สถานะล่าสุด: อนุญาต ' + list.join(' · ') + ' (บันทึกเมื่อ ' + formatThaiTime(consent.timestamp) + ')';
+    }
+
+    function applyConsent(consent) {
+      window.RT_CONSENT = consent || { version: 1, necessary: true, functional: false, analytics: false, timestamp: null };
+      syncMap(Boolean(window.RT_CONSENT.functional));
+      if (cbFunctional) cbFunctional.checked = Boolean(window.RT_CONSENT.functional);
+      if (cbAnalytics) cbAnalytics.checked = Boolean(window.RT_CONSENT.analytics);
+      renderStatus(consent);
+      if (banner) banner.hidden = Boolean(consent);
+      try {
+        window.dispatchEvent(new CustomEvent('rt:consent-change', { detail: window.RT_CONSENT }));
+      } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-pdpa-tab') === tabName;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute('data-pdpa-panel') !== tabName;
+      });
+    }
+
+    function openModal(tabName) {
+      if (!modal || typeof modal.showModal !== 'function') return;
+      var current = loadConsent();
+      if (cbFunctional) cbFunctional.checked = current ? current.functional : false;
+      if (cbAnalytics) cbAnalytics.checked = current ? current.analytics : false;
+      renderStatus(current);
+      switchTab(tabName || 'settings');
+      if (!modal.open) modal.showModal();
+    }
+
+    function closeModal() {
+      if (modal && modal.open) modal.close();
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        switchTab(t.getAttribute('data-pdpa-tab'));
+      });
+    });
+
+    document.querySelectorAll('[data-open-cookie-settings]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openModal('settings'); });
+    });
+    document.querySelectorAll('[data-open-privacy-policy]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openModal('policy'); });
+    });
+    document.querySelectorAll('[data-pdpa-close]').forEach(function (btn) {
+      btn.addEventListener('click', closeModal);
+    });
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.querySelectorAll('[data-cookie-accept]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyConsent(persistConsent(true, true));
+        closeModal();
+      });
+    });
+    document.querySelectorAll('[data-cookie-reject]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyConsent(persistConsent(false, false));
+        closeModal();
+      });
+    });
+    document.querySelectorAll('[data-cookie-save]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyConsent(persistConsent(
+          cbFunctional ? cbFunctional.checked : false,
+          cbAnalytics ? cbAnalytics.checked : false
+        ));
+        closeModal();
+      });
+    });
+    document.querySelectorAll('[data-enable-maps]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cur = loadConsent();
+        applyConsent(persistConsent(true, cur ? cur.analytics : false));
+      });
+    });
+
+    applyConsent(loadConsent());
+  })();
+
   /* ---------- ปีปัจจุบันใน footer ---------- */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
