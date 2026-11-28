@@ -195,41 +195,6 @@
 
   renderGallery(false);
 
-  /* ---------- เช็กราคา & จัดชุดส่ง LINE ---------- */
-  var carChips = Array.prototype.slice.call(document.querySelectorAll('#car-chips .chip'));
-  var itemChips = Array.prototype.slice.call(document.querySelectorAll('#item-chips .chip'));
-  var quoteOut = document.getElementById('quote-output');
-  var quoteCopyBtn = document.getElementById('quote-copy-line');
-  var quoteStatus = document.getElementById('quote-status');
-
-  function getSelectedCar() {
-    var active = carChips.find(function (c) { return c.classList.contains('is-selected'); });
-    return active ? active.getAttribute('data-car') : 'รถกระบะ / SUV';
-  }
-
-  function getSelectedItems() {
-    return itemChips
-      .filter(function (c) { return c.classList.contains('is-selected'); })
-      .map(function (c) { return c.getAttribute('data-item'); });
-  }
-
-  function renderQuote() {
-    if (!quoteOut) return;
-    var car = getSelectedCar();
-    var items = getSelectedItems();
-    var listText = items.length ? items.join(', ') : 'ขอคำแนะนำชุดแต่งที่เหมาะกับรถ';
-    quoteOut.textContent =
-      'สวัสดีครับ สนใจแต่งรถที่ RT Autoshop สถานีบางพลี\n' +
-      '• รุ่นรถ: ' + car + '\n' +
-      '• รายการที่สนใจ: ' + listText + '\n' +
-      'รบกวนเช็กสต็อกและประเมินราคาติดตั้งให้หน่อยครับ';
-  }
-
-  carChips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      carChips.forEach(function (c) { c.classList.remove('is-selected'); });
-      chip.classList.add('is-selected');
-      renderQuote();
     });
   });
 

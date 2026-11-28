@@ -1549,7 +1549,7 @@ ul, ol { padding: 0; list-style: none; }
 
   .mobilebar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(3, 1fr);
     background: #12151B;
     border-top: 1px solid var(--line-strong);
   }
