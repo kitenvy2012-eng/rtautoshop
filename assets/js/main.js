@@ -90,24 +90,95 @@
     });
   }
 
-  /* ---------- กรองแกลเลอรีผลงาน ---------- */
+  /* ---------- กรองแกลเลอรีผลงาน + แบ่งหน้า (หน้าละ 9 ภาพ) ---------- */
+  var PER_PAGE = 9;
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var tiles = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .tile'));
+  var galleryEl = document.getElementById('gallery');
+  var pagerEl = document.getElementById('gallery-pager');
+  var pagerInfo = document.getElementById('pager-info');
+  var pagerControls = document.getElementById('pager-controls');
+  var activeCat = 'all';
+  var currentPage = 1;
+
+  function matchesCat(tile, cat) {
+    if (cat === 'all') return true;
+    var cats = (tile.getAttribute('data-cats') || '').split(/\s+/);
+    return cats.indexOf(cat) !== -1;
+  }
+
+  // ซิงก์ตัวเลขจำนวนผลงานบนปุ่มกรองอัตโนมัติ
+  filterBtns.forEach(function (btn) {
+    var cat = btn.getAttribute('data-filter');
+    var badge = btn.querySelector('span');
+    if (badge) {
+      var count = tiles.filter(function (t) { return matchesCat(t, cat); }).length;
+      badge.textContent = String(count);
+    }
+  });
+
+  function renderGallery(shouldScroll) {
+    var matched = tiles.filter(function (t) { return matchesCat(t, activeCat); });
+    var total = matched.length;
+    var totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    var start = (currentPage - 1) * PER_PAGE;
+    var end = start + PER_PAGE;
+
+    tiles.forEach(function (tile) {
+      var idx = matched.indexOf(tile);
+      tile.dataset.filtered = idx !== -1 ? '1' : '0';
+      tile.hidden = !(idx >= start && idx < end);
+    });
+
+    if (pagerInfo) {
+      var shownFrom = total ? start + 1 : 0;
+      var shownTo = Math.min(end, total);
+      pagerInfo.textContent = 'แสดง ' + shownFrom + '–' + shownTo + ' จาก ' + total + ' ผลงาน (หน้า ' + currentPage + '/' + totalPages + ')';
+    }
+
+    if (pagerControls && pagerEl) {
+      pagerEl.hidden = totalPages <= 1;
+      pagerControls.textContent = '';
+
+      var makeBtn = function (label, targetPage, disabled, isActive, aria) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pager__btn' + (isActive ? ' is-active' : '');
+        b.textContent = label;
+        b.disabled = Boolean(disabled);
+        if (aria) b.setAttribute('aria-label', aria);
+        if (isActive) b.setAttribute('aria-current', 'page');
+        b.addEventListener('click', function () {
+          currentPage = targetPage;
+          renderGallery(true);
+        });
+        return b;
+      };
+
+      pagerControls.appendChild(makeBtn('← ก่อนหน้า', currentPage - 1, currentPage <= 1, false, 'หน้าก่อนหน้า'));
+      for (var p = 1; p <= totalPages; p++) {
+        pagerControls.appendChild(makeBtn(String(p), p, false, p === currentPage, 'ไปหน้า ' + p));
+      }
+      pagerControls.appendChild(makeBtn('ถัดไป →', currentPage + 1, currentPage >= totalPages, false, 'หน้าถัดไป'));
+    }
+
+    if (shouldScroll && galleryEl) {
+      galleryEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
 
   function applyFilter(cat) {
+    activeCat = cat;
+    currentPage = 1;
     filterBtns.forEach(function (b) {
       var active = b.getAttribute('data-filter') === cat;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     });
-    tiles.forEach(function (tile) {
-      if (cat === 'all') {
-        tile.hidden = false;
-      } else {
-        var cats = (tile.getAttribute('data-cats') || '').split(/\s+/);
-        tile.hidden = cats.indexOf(cat) === -1;
-      }
-    });
+    renderGallery(false);
   }
 
   filterBtns.forEach(function (btn) {
@@ -121,6 +192,8 @@
       applyFilter(el.getAttribute('data-jump-filter'));
     });
   });
+
+  renderGallery(false);
 
   /* ---------- เช็กราคา & จัดชุดส่ง LINE ---------- */
   var carChips = Array.prototype.slice.call(document.querySelectorAll('#car-chips .chip'));
@@ -219,7 +292,7 @@
     var getVisibleShots = function () {
       return allShots.filter(function (a) {
         var tile = a.closest('.tile');
-        return !tile || !tile.hidden;
+        return !tile || tile.dataset.filtered !== '0';
       });
     };
 
