@@ -1210,20 +1210,8 @@
           </div>
         </div>
 
-        <div class="contact__map" id="contact-map" data-map-src="https://maps.google.com/maps?q=13.627017,100.7596392&amp;z=16&amp;output=embed">
-          <div class="map-consent" id="map-consent-placeholder">
-            <svg class="map-consent__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <p class="map-consent__title">แผนที่ Google Maps ถูกปิดไว้ตามนโยบาย PDPA</p>
-            <p class="map-consent__desc">การแสดงแผนที่แบบโต้ตอบจะเชื่อมต่อกับบริการของ Google และอาจมีการใช้คุกกี้จากผู้ให้บริการภายนอก</p>
-            <div class="map-consent__actions">
-              <button class="btn btn--sign btn--hero" type="button" data-enable-maps>
-                <span>อนุญาตและแสดงแผนที่</span>
-              </button>
-              <a class="btn btn--ghost btn--hero" href="https://www.google.com/maps/dir/?api=1&amp;destination=13.627017%2C100.7596392" target="_blank" rel="noopener">
-                <span>เปิดใน Google Maps</span>
-              </a>
-            </div>
-          </div>
+        <div class="contact__map" id="contact-map">
+          <iframe title="แผนที่ร้าน RT Auto Shop สถานีบางพลี" src="https://maps.google.com/maps?q=13.627017,100.7596392&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
@@ -1330,7 +1318,7 @@
       <div class="cookie-banner__copy">
         <p class="cookie-banner__title" id="cookie-banner-title">การใช้คุกกี้ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</p>
         <p class="cookie-banner__desc" id="cookie-banner-desc">
-          เราใช้คุกกี้ที่จำเป็นสำหรับการทำงานพื้นฐานของเว็บ และจะโหลดแผนที่ Google Maps หรือคุกกี้วิเคราะห์เฉพาะเมื่อคุณยินยอม
+          เราใช้คุกกี้ที่จำเป็นสำหรับการทำงานพื้นฐานของเว็บ และจะเปิดใช้คุกกี้วิเคราะห์หรือปรับปรุงประสบการณ์เฉพาะเมื่อคุณยินยอม
           สามารถเปลี่ยนหรือถอนความยินยอมได้ตลอดเวลา
           <button class="cookie-banner__policy" type="button" data-open-privacy-policy>อ่านนโยบายความเป็นส่วนตัว</button>
         </p>
@@ -1370,7 +1358,7 @@
                 <h3>คุกกี้ที่จำเป็นต่อการทำงาน (Strictly Necessary)</h3>
                 <span class="cookie-badge cookie-badge--always">เปิดใช้งานตลอด</span>
               </div>
-              <p>ใช้จดจำค่าความยินยอมคุกกี้และการทำงานพื้นฐานของหน้าเว็บ ไม่ใช้เพื่อติดตามโฆษณาและไม่สามารถปิดได้</p>
+              <p>ใช้จดจำค่าความยินยอมคุกกี้ การแสดงผลพื้นฐาน และแผนที่ที่ตั้งร้าน ไม่ใช้เพื่อติดตามโฆษณาและไม่สามารถปิดได้</p>
             </div>
             <label class="switch switch--locked" aria-label="คุกกี้ที่จำเป็นเปิดใช้งานตลอดเวลา">
               <input type="checkbox" checked disabled>
@@ -1381,11 +1369,11 @@
           <div class="cookie-item">
             <div class="cookie-item__info">
               <div class="cookie-item__head">
-                <h3>คุกกี้เพื่อการทำงานและแผนที่ภายนอก (Functional &amp; Maps)</h3>
+                <h3>คุกกี้เพื่อการทำงานและประสบการณ์ใช้งาน (Functional)</h3>
               </div>
-              <p>ใช้แสดงแผนที่ Google Maps แบบโต้ตอบในส่วนที่ตั้งร้าน หากปิดไว้จะยังสามารถกดเปิดนำทางในแอป Google Maps ได้ตามปกติ</p>
+              <p>ใช้จดจำการตั้งค่าเสริมและฟีเจอร์อำนวยความสะดวกบนหน้าเว็บไซต์เพื่อช่วยให้ใช้งานได้ลื่นไหลยิ่งขึ้น</p>
             </div>
-            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการทำงานและแผนที่ภายนอก">
+            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการทำงานและประสบการณ์ใช้งาน">
               <input type="checkbox" id="consent-functional">
               <span class="switch__track"></span>
             </label>
@@ -1417,7 +1405,7 @@
             <p>เว็บไซต์นี้ไม่มีระบบสมัครสมาชิก ไม่มีแบบฟอร์มเก็บข้อมูลส่วนตัว และไม่ขายหรือเปิดเผยข้อมูลให้บุคคลภายนอก ระบบจะบันทึกเฉพาะค่าความยินยอมคุกกี้ในอุปกรณ์ของคุณ (<code>rt_cookie_consent</code>) เพื่อจดจำตัวเลือกที่คุณตั้งไว้ โดยมีอายุการจัดเก็บ <strong>180 วัน</strong></p>
 
             <h3>3. บริการและลิงก์ภายนอก</h3>
-            <p>แผนที่แบบโต้ตอบของ <strong>Google Maps</strong> จะไม่โหลดอัตโนมัติจนกว่าคุณจะกดยินยอมในหมวดคุกกี้เพื่อการทำงาน ส่วนการคลิกลิงก์เพื่อติดต่อร้านผ่าน <strong>LINE</strong>, <strong>Facebook</strong> หรือ <strong>Google Maps</strong> จะพาไปยังบริการภายนอกซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
+            <p>เว็บไซต์แสดงแผนที่ที่ตั้งร้านผ่าน <strong>Google Maps</strong> เพื่ออำนวยความสะดวกในการเดินทางมาที่ร้าน ส่วนการคลิกลิงก์เพื่อติดต่อผ่าน <strong>LINE</strong>, <strong>Facebook</strong> หรือ <strong>Google Maps</strong> จะพาไปยังบริการภายนอกซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
 
             <h3>4. สิทธิของเจ้าของข้อมูลส่วนบุคคลตาม PDPA</h3>
             <p>ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) คุณมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบ ระงับการใช้ คัดค้าน หรือ <strong>ถอนความยินยอมได้ตลอดเวลา</strong> โดยกดปุ่ม <em>“ตั้งค่าคุกกี้”</em> ด้านล่างของเว็บไซต์ หรือติดต่อร้านโดยตรงตามช่องทางข้างต้น</p>
@@ -1435,6 +1423,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

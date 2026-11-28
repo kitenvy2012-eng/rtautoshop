@@ -490,14 +490,13 @@
         return;
       }
       var list = ['คุกกี้ที่จำเป็น'];
-      if (consent.functional) list.push('แผนที่ Google Maps');
+      if (consent.functional) list.push('การทำงานเสริม');
       if (consent.analytics) list.push('การวิเคราะห์');
       statusText.textContent = 'สถานะล่าสุด: อนุญาต ' + list.join(' · ') + ' (บันทึกเมื่อ ' + formatThaiTime(consent.timestamp) + ')';
     }
 
     function applyConsent(consent) {
       window.RT_CONSENT = consent || { version: 1, necessary: true, functional: false, analytics: false, timestamp: null };
-      syncMap(Boolean(window.RT_CONSENT.functional));
       if (cbFunctional) cbFunctional.checked = Boolean(window.RT_CONSENT.functional);
       if (cbAnalytics) cbAnalytics.checked = Boolean(window.RT_CONSENT.analytics);
       renderStatus(consent);
