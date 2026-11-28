@@ -64,6 +64,110 @@
     });
   }
 
+  /* ---------- Hero Copy + People Workshop Auto-Slider ---------- */
+  var heroSlider = document.getElementById('hero-slider');
+  if (heroSlider) {
+    var sliderTrack = heroSlider.querySelector('.hero-slider__track');
+    var slides = Array.prototype.slice.call(heroSlider.querySelectorAll('.hero-slider__slide'));
+    var dots = Array.prototype.slice.call(heroSlider.querySelectorAll('.hero-slider__dot'));
+    var prevBtn = heroSlider.querySelector('[data-slide-prev]');
+    var nextBtn = heroSlider.querySelector('[data-slide-next]');
+    var slideIndex = 0;
+    var slideTimer = null;
+    var isPaused = false;
+    var touchStart = 0;
+
+    var goToSlide = function (idx) {
+      if (!slides.length || !sliderTrack) return;
+      slideIndex = ((idx % slides.length) + slides.length) % slides.length;
+      sliderTrack.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
+      slides.forEach(function (s, i) {
+        s.setAttribute('aria-hidden', String(i !== slideIndex));
+      });
+      dots.forEach(function (d, i) {
+        var active = i === slideIndex;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    var scheduleNext = function () {
+      clearTimeout(slideTimer);
+      if (reduceMotion || isPaused || slides.length < 2) return;
+      var delay = slideIndex === 0 ? 4200 : 3400;
+      slideTimer = setTimeout(function () {
+        goToSlide(slideIndex + 1);
+        scheduleNext();
+      }, delay);
+    };
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        goToSlide(i);
+        scheduleNext();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goToSlide(slideIndex - 1);
+        scheduleNext();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goToSlide(slideIndex + 1);
+        scheduleNext();
+      });
+    }
+
+    heroSlider.addEventListener('mouseenter', function () {
+      isPaused = true;
+      clearTimeout(slideTimer);
+    });
+    heroSlider.addEventListener('mouseleave', function () {
+      isPaused = false;
+      scheduleNext();
+    });
+    heroSlider.addEventListener('focusin', function () {
+      isPaused = true;
+      clearTimeout(slideTimer);
+    });
+    heroSlider.addEventListener('focusout', function () {
+      isPaused = false;
+      scheduleNext();
+    });
+
+    heroSlider.addEventListener('touchstart', function (e) {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStart = e.changedTouches[0].clientX;
+        isPaused = true;
+        clearTimeout(slideTimer);
+      }
+    }, { passive: true });
+    heroSlider.addEventListener('touchend', function (e) {
+      if (e.changedTouches && e.changedTouches[0]) {
+        var dx = e.changedTouches[0].clientX - touchStart;
+        if (Math.abs(dx) > 40) {
+          goToSlide(dx > 0 ? slideIndex - 1 : slideIndex + 1);
+        }
+      }
+      isPaused = false;
+      scheduleNext();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        clearTimeout(slideTimer);
+      } else if (!isPaused) {
+        scheduleNext();
+      }
+    });
+
+    goToSlide(0);
+    scheduleNext();
+  }
+
   /* ---------- Hero Stage Switcher ---------- */
   var stageTabs = Array.prototype.slice.call(document.querySelectorAll('.stage-tab'));
   var stageImg = document.getElementById('hero-stage-img');

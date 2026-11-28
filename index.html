@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/work-05.webp" imagesrcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w" imagesizes="(max-width: 960px) 100vw, 58vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -121,29 +121,102 @@
 
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="hero__eyebrow">
-            <span class="hero__dot" aria-hidden="true"></span>
-            #สถานีบางพลีการันตีคุณภาพ · แต่งครบ จบในที่เดียว
-          </p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="sr-only">RT Autoshop สถานีบางพลี </span>
-            <span>เอารถเดิมเข้ามา</span>
-            <span class="hero__title-accent">ขับรถหล่อออกไป</span>
-          </h1>
+          <div class="hero-slider" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="ข้อความต้อนรับและภาพทีมช่างติดตั้งผลงานจริง">
+            <div class="hero-slider__viewport">
+              <div class="hero-slider__track">
+                <!-- Slide 1: ข้อความพาดหัวหลัก -->
+                <div class="hero-slider__slide hero-slider__slide--copy" aria-hidden="false">
+                  <p class="hero__eyebrow">
+                    <span class="hero__dot" aria-hidden="true"></span>
+                    #สถานีบางพลีการันตีคุณภาพ · แต่งครบ จบในที่เดียว
+                  </p>
+                  <h1 class="hero__title" id="hero-title">
+                    <span class="sr-only">RT Autoshop สถานีบางพลี </span>
+                    <span>เอารถเดิมเข้ามา</span>
+                    <span class="hero__title-accent">ขับรถหล่อออกไป</span>
+                  </h1>
 
-          <p class="hero__lead">
-            ศูนย์รวมของแต่งรถสาย <strong>Overland ออฟโรด สปอร์ต และกระบะ EV</strong> ถนัดงานรถฟอร์ดและกระบะทุกรุ่น
-            สต็อกของแท้แน่นหน้าร้าน ติดตั้งเนี๊ยบโดยทีมช่างประสบการณ์กว่า 10 ปี
-          </p>
+                  <p class="hero__lead">
+                    ศูนย์รวมของแต่งรถสาย <strong>Overland ออฟโรด สปอร์ต และกระบะ EV</strong> ถนัดงานรถฟอร์ดและกระบะทุกรุ่น
+                    สต็อกของแท้แน่นหน้าร้าน ติดตั้งเนี๊ยบโดยทีมช่างประสบการณ์กว่า 10 ปี
+                  </p>
+                </div>
+
+                <!-- Slide 2: ทีมช่างสถานีบางพลีติดตั้งโรลบาร์ -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-14.webp" alt="ทีมช่าง RT Autoshop สถานีบางพลี ร่วมกันติดตั้งโรลบาร์เหล็กบนรถกระบะ" width="720" height="400" loading="eager" decoding="async" style="object-position: 50% 35%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ทีมช่างสถานีบางพลี ลงมือติดตั้งจริงทุกคัน</strong>
+                    <span>ประสบการณ์กว่า 10 ปี เก็บงานละเอียด ปลอดภัยทุกจุดยึด</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 3: ช่างประจำร้านติดตั้งฝาปิดกระบะ -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-13.webp" alt="ช่างประจำร้าน RT Autoshop ติดตั้งฝาปิดกระบะบน Nissan Navara PRO-4X" width="1080" height="600" loading="lazy" decoding="async" style="object-position: 50% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ติดตั้งฝาปิดกระบะเนี๊ยบทุกขั้นตอน</strong>
+                    <span>ปรับตั้งล็อกแน่น กันน้ำ กันฝุ่น พร้อมใช้งานจริงทันที</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 4: ตรวจเช็กงานหลังคาบน Ford Ranger Raptor -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-09.webp" alt="ตรวจเช็กความเรียบร้อยงานติดตั้งหลังคาแครี่บอยข้าง Ford Ranger Raptor" width="960" height="540" loading="lazy" decoding="async" style="object-position: 45% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ตรวจเช็กงานละเอียดก่อนส่งมอบ</strong>
+                    <span>หลังคาแครี่บอยและอุปกรณ์แต่งตรงรุ่นสำหรับ Ford และกระบะทุกรุ่น</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 5: ส่งมอบงานแต่ง Isuzu D-Max 4x4 HAMER -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-21.webp?v=2" srcset="assets/img/work-21-480.webp?v=2 480w, assets/img/work-21-960.webp?v=2 960w, assets/img/work-21.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ส่งมอบ Isuzu D-Max 4x4 ติดตั้งกันชนเหล็ก HAMER และทรงยกสูง ที่สถานีบางพลี" width="1400" height="871" loading="lazy" decoding="async" style="object-position: 55% 38%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ส่งมอบงานจริงหน้าร้าน — Isuzu D-Max 4x4 HAMER</strong>
+                    <span>กันชนเหล็ก โป่งล้อ ทรงยกสูง แต่งจบครบในที่เดียว</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 6: ช่างดูแลงานติดตั้งฝาปิดกระบะม้วน Toyota Hilux Travo -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-40.webp?v=2" srcset="assets/img/work-40-480.webp?v=2 480w, assets/img/work-40-960.webp?v=2 960w, assets/img/work-40.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ทีมช่างตรวจงานติดตั้งฝาปิดกระบะม้วนบน Toyota Hilux Travo" width="1400" height="1051" loading="lazy" decoding="async" style="object-position: 50% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ดูแลใกล้ชิดตั้งแต่เลือกของจนติดตั้งเสร็จ</strong>
+                    <span>Toyota Hilux Travo และรถรุ่นใหม่ล่าสุด สต็อกพร้อมติด</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="hero-slider__controls">
+              <div class="hero-slider__dots" role="tablist" aria-label="เลือกสไลด์">
+                <button class="hero-slider__dot is-active" type="button" role="tab" aria-selected="true" aria-label="ข้อความพาดหัว" data-slide-to="0"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมช่างติดตั้งโรลบาร์" data-slide-to="1"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพช่างติดตั้งฝาปิดกระบะ" data-slide-to="2"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพตรวจงานหลังคา Raptor" data-slide-to="3"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพส่งมอบ Isuzu D-Max 4x4" data-slide-to="4"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมงานติดตั้ง Hilux Travo" data-slide-to="5"></button>
+              </div>
+              <div class="hero-slider__arrows">
+                <button class="hero-slider__arrow" type="button" data-slide-prev aria-label="สไลด์ก่อนหน้า">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="hero-slider__arrow" type="button" data-slide-next aria-label="สไลด์ถัดไป">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <div class="hero__actions">
-            <a class="btn btn--sign btn--lg" href="#contact">
+            <a class="btn btn--sign btn--hero" href="#contact">
               <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>เช็คราคา</span>
             </a>
-            <a class="btn btn--line btn--lg" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
+            <a class="btn btn--line btn--hero" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
               <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l4.3-2.9C19 18.2 22 15 22 11c0-4.4-4.5-8-10-8"/></svg>แอด Line</span>
             </a>
-            <a class="btn btn--fb btn--lg" href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">
+            <a class="btn btn--fb btn--hero" href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">
               <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>Facebook</span>
             </a>
           </div>
@@ -1232,6 +1305,6 @@
     </button>
   </dialog>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>
