@@ -1,0 +1,15 @@
+{
+  "name": "RT Autoshop สถานีบางพลี",
+  "short_name": "RT Autoshop",
+  "description": "ร้านแต่งรถกระบะ ออฟโรด และประดับยนต์ครบวงจร บางพลี สมุทรปราการ",
+  "lang": "th",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111317",
+  "theme_color": "#111317",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
