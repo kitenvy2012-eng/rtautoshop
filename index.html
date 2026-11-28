@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/work-05.webp" imagesrcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w" imagesizes="(max-width: 960px) 100vw, 58vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -1617,6 +1617,12 @@
           <span aria-hidden="true">·</span>
           <button class="footer__link" type="button" data-open-privacy-policy>นโยบายความเป็นส่วนตัว (PDPA)</button>
         </div>
+        <p class="footer__stats" data-visit-stats hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>ผู้เข้าชมวันนี้ <strong data-visit-today>0</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>ทั้งหมด <strong data-visit-total>0</strong></span>
+        </p>
       </div>
     </div>
   </footer>
@@ -1752,7 +1758,7 @@
               <div class="cookie-item__head">
                 <h3>คุกกี้เพื่อการวิเคราะห์เว็บไซต์ (Analytics)</h3>
               </div>
-              <p>ใช้รวบรวมสถิติการเข้าชมแบบไม่ระบุตัวตนเพื่อปรับปรุงเว็บไซต์ (ปัจจุบันร้านยังไม่ได้ติดตั้งสคริปต์วิเคราะห์หรือโฆษณา)</p>
+              <p>ใช้รวบรวมสถิติการเข้าชมแบบไม่ระบุตัวตนเพื่อปรับปรุงเว็บไซต์ (ปัจจุบันยังไม่มีสคริปต์วิเคราะห์หรือโฆษณาจากภายนอก ส่วนตัวนับผู้เข้าชมท้ายเว็บนับเป็นตัวเลขรวมโดยไม่ใช้คุกกี้)</p>
             </div>
             <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการวิเคราะห์เว็บไซต์">
               <input type="checkbox" id="consent-analytics">
@@ -1771,6 +1777,7 @@
 
             <h3>2. ข้อมูลและคุกกี้ที่เราจัดเก็บ</h3>
             <p>เว็บไซต์นี้ไม่มีระบบสมัครสมาชิก ไม่มีแบบฟอร์มเก็บข้อมูลส่วนตัว และไม่ขายหรือเปิดเผยข้อมูลให้บุคคลภายนอก ระบบจะบันทึกเฉพาะค่าความยินยอมคุกกี้ในอุปกรณ์ของคุณ (<code>rt_cookie_consent</code>) เพื่อจดจำตัวเลือกที่คุณตั้งไว้ โดยมีอายุการจัดเก็บ <strong>180 วัน</strong></p>
+            <p>เว็บไซต์มี <strong>ตัวนับผู้เข้าชม</strong> (แสดงท้ายเว็บ) ซึ่งเก็บเพียงตัวเลขจำนวนการเข้าชมรวมรายวันบนเซิร์ฟเวอร์ ไม่ใช้คุกกี้ ไม่บันทึก IP หรือข้อมูลที่ระบุตัวตนได้ และจดค่า <code>rt_visit_counted</code> ไว้เฉพาะในแท็บที่เปิดอยู่ (sessionStorage) เพื่อไม่ให้นับซ้ำเมื่อรีเฟรชหน้า ค่านี้จะหายไปเองเมื่อปิดแท็บ</p>
 
             <h3>3. บริการและลิงก์ภายนอก</h3>
             <p>เว็บไซต์แสดงแผนที่ที่ตั้งร้านผ่าน <strong>Google Maps</strong> เพื่ออำนวยความสะดวกในการเดินทางมาที่ร้าน ส่วนการคลิกลิงก์เพื่อติดต่อผ่าน <strong>LINE</strong>, <strong>Facebook</strong> หรือ <strong>Google Maps</strong> จะพาไปยังบริการภายนอกซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
@@ -1791,6 +1798,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

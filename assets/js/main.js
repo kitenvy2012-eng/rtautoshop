@@ -583,6 +583,37 @@
     applyConsent(loadConsent());
   })();
 
+  /* ---------- สถิติผู้เข้าชมท้ายเว็บ (ตัวเลขรวม ไม่ใช้คุกกี้ ไม่ระบุตัวตน) ---------- */
+  (function () {
+    var box = document.querySelector('[data-visit-stats]');
+    if (!box || !window.fetch) return;
+    var KEY = 'rt_visit_counted';
+    var counted = false;
+    try { counted = window.sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    var fmt = window.Intl ? new Intl.NumberFormat('th-TH') : { format: String };
+
+    function run() {
+      fetch('/api/visits', {
+        method: counted ? 'GET' : 'POST',
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+        credentials: 'omit'
+      })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || typeof data.total !== 'number') return;
+          if (!counted) { try { window.sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+          box.querySelector('[data-visit-today]').textContent = fmt.format(data.today);
+          box.querySelector('[data-visit-total]').textContent = fmt.format(data.total);
+          box.hidden = false;
+        })
+        .catch(function () {});
+    }
+
+    if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
+  })();
+
   /* ---------- ปีปัจจุบันใน footer ---------- */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();

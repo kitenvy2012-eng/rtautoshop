@@ -3038,3 +3038,22 @@ ul, ol { padding: 0; list-style: none; }
   .faq__q h3 { font-size: 16px; }
   .faq__a { padding: 0 15px 14px; font-size: 14.5px; }
 }
+
+/* ---------- สถิติผู้เข้าชมท้ายเว็บ (เล็ก ไม่เด่น) ---------- */
+.footer__stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(165, 172, 182, .72);
+}
+.footer__stats[hidden] { display: none; }
+.footer__stats .icon { width: 13px; height: 13px; opacity: .75; }
+.footer__stats strong {
+  font-weight: 600;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
