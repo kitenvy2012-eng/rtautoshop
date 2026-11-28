@@ -2003,3 +2003,40 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 600px) {
   .gallery__pager { justify-content: center; text-align: center; }
 }
+
+/* Real photo thumbnails on service cards */
+.service {
+  align-items: center;
+  padding: 14px 18px 14px 14px;
+  gap: 18px;
+}
+.service__thumb {
+  flex: none;
+  width: 132px;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #0D0F13;
+  border: 1px solid rgba(255, 255, 255, .14);
+  display: block;
+}
+.service__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.service:hover .service__thumb img { transform: scale(1.06); }
+.service__body { min-width: 0; }
+@media (max-width: 540px) {
+  .service {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 12px;
+  }
+  .service__thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
