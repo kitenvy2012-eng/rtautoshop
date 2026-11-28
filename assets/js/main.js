@@ -195,53 +195,6 @@
 
   renderGallery(false);
 
-    });
-  });
-
-  itemChips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chip.classList.toggle('is-selected');
-      renderQuote();
-    });
-  });
-
-  document.querySelectorAll('[data-preset-car]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var car = link.getAttribute('data-preset-car');
-      var item = link.getAttribute('data-preset-item');
-      carChips.forEach(function (c) {
-        c.classList.toggle('is-selected', c.getAttribute('data-car') === car);
-      });
-      if (item) {
-        itemChips.forEach(function (c) {
-          c.classList.toggle('is-selected', c.getAttribute('data-item') === item);
-        });
-      }
-      renderQuote();
-    });
-  });
-
-  if (quoteCopyBtn && quoteOut) {
-    quoteCopyBtn.addEventListener('click', function () {
-      var text = quoteOut.textContent;
-      var openLine = function () {
-        window.open('https://line.me/ti/p/~rtauto2511', '_blank', 'noopener');
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          if (quoteStatus) quoteStatus.textContent = 'คัดลอกข้อความแล้ว! วางส่งในแชท LINE (rtauto2511) ได้เลยครับ';
-          openLine();
-        }).catch(function () {
-          if (quoteStatus) quoteStatus.textContent = 'เปิด LINE แล้ว สามารถพิมพ์รุ่นรถส่งหาป๋าได้เลยครับ';
-          openLine();
-        });
-      } else {
-        openLine();
-      }
-    });
-  }
-  renderQuote();
-
   /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ) ---------- */
   var dialog = document.querySelector('.lightbox');
   var allShots = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
