@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#F4D01E"/><text x="31" y="43" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#D3202E" stroke="#fff" stroke-width="1.2" paint-order="stroke">RT</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#111317"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#2D3139" stroke-width="2"/>
+  <text x="31" y="45" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-style="italic" font-weight="900" font-size="36" letter-spacing="-2" fill="#E02433">RT</text>
+</svg>
