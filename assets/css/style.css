@@ -1516,3 +1516,50 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 .nw { display: inline-block; }
+
+/* Hero Official Dealer + Brand Logos */
+.hero__brands {
+  margin-top: 18px;
+  padding: 13px 15px 14px;
+  background: linear-gradient(135deg, rgba(244, 208, 30, .10) 0%, rgba(255, 255, 255, .02) 70%);
+  border: 1px solid rgba(244, 208, 30, .34);
+  border-radius: 6px;
+}
+.hero__brands-head {
+  margin-bottom: 11px;
+}
+.hero__logo-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.hero__logo {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 46px;
+  padding: 7px 10px;
+  background: rgba(12, 14, 18, .86);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.hero__logo--dealer {
+  grid-column: span 2;
+  border-color: rgba(244, 208, 30, .55);
+  background: linear-gradient(135deg, rgba(244, 208, 30, .16) 0%, rgba(12, 14, 18, .92) 75%);
+}
+.hero__logo img {
+  max-height: 30px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.hero__logo--dealer img { max-height: 34px; }
+.hero__logo .brand-logo__topup { max-height: 32px; }
+.hero__logo .brand-logo__lighten { max-height: 24px; }
+.brand-logo__lockup--sm { gap: 5px; }
+.brand-logo__lockup--sm img { max-height: 17px; }
+.brand-logo__lockup--sm strong { font-size: 13.5px; letter-spacing: .02em; white-space: nowrap; }
+.brand-logo__lockup--sm em { font-size: 9.5px; margin-left: 2px; }
+@media (max-width: 560px) {
+  .hero__logo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__logo--dealer { grid-column: 1 / -1; }
+}
