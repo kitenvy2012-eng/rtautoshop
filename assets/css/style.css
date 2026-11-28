@@ -15,10 +15,11 @@
   --ink-dim: #50565E;
   --text: #F4F3EF;
   --text-dim: #A5ACB6;
-  --sign: #E02433;
-  --sign-hi: #F53342;
-  --sign-text: #FF5263;
-  --sign-edge: #99131E;
+  --sign: #C81E2B;
+  --sign-hi: #DE2433;
+  --sign-text: #E2E6EC;
+  --accent-muted: #9BA3AF;
+  --sign-edge: #8C141E;
   --red: #E02433;
   --line-green: #06C755;
   --bulb-core: #FFF8E3;
@@ -122,12 +123,12 @@ ul, ol { padding: 0; list-style: none; }
 .btn--outline-dark:hover { background: var(--ink); color: var(--sign-text); }
 
 .btn--sign {
-  background: linear-gradient(135deg, #E62635 0%, #C41625 100%); color: #fff;
-  box-shadow: 0 8px 26px rgba(224, 36, 51, .34);
+  background: #C81E2B; color: #fff;
+  box-shadow: 0 6px 20px rgba(200, 30, 43, .22);
 }
 .btn--sign:hover {
-  background: linear-gradient(135deg, #FF3847 0%, #D91B2B 100%);
-  box-shadow: 0 10px 32px rgba(224, 36, 51, .48);
+  background: #DE2433;
+  box-shadow: 0 8px 24px rgba(200, 30, 43, .32);
 }
 
 .btn--line {
@@ -221,7 +222,8 @@ ul, ol { padding: 0; list-style: none; }
   transition: color .15s ease;
 }
 .nav__links a:hover { color: var(--sign-text); }
-.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #fff; box-shadow: none; }
+.nav__call:hover { background: #fff; border-color: #fff; color: var(--ink); box-shadow: none; }
 .nav__toggle { display: none; }
 
 /* ---------- Marquee Sign Strip (ป้ายไฟหลอดเหลืองบนสุด) ---------- */
@@ -301,7 +303,7 @@ ul, ol { padding: 0; list-style: none; }
 .hero__bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 62% 65% at 16% 80%, rgba(224, 36, 51, .22), transparent 70%),
+    radial-gradient(ellipse 62% 65% at 16% 80%, rgba(185, 24, 38, .15), transparent 70%),
     radial-gradient(ellipse 55% 55% at 84% 28%, rgba(190, 24, 38, .15), transparent 68%),
     radial-gradient(ellipse 45% 45% at 72% 45%, rgba(255, 255, 255, .04), transparent 65%);
   pointer-events: none;
@@ -317,13 +319,13 @@ ul, ol { padding: 0; list-style: none; }
 .hero__eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
   padding: 5px 14px;
-  background: rgba(224, 36, 51, .10);
-  border: 1px solid rgba(224, 36, 51, .30);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 999px;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 14px;
-  color: var(--sign-text);
+  font-size: 13.5px;
+  color: var(--text-dim);
   letter-spacing: .02em;
 }
 .hero__dot {
@@ -343,8 +345,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero__title > span { display: block; }
 .hero__title-accent {
-  color: var(--sign-text);
-  text-shadow: 0 4px 28px rgba(224, 36, 51, .25);
+  color: #D2D7E0;
+  text-shadow: none;
 }
 
 .hero__lead {
@@ -518,8 +520,8 @@ ul, ol { padding: 0; list-style: none; }
 .ticker__track span::after {
   content: "//";
   margin-left: 36px;
-  color: var(--red);
-  opacity: .75;
+  color: rgba(255, 255, 255, .24);
+  opacity: 1;
 }
 .ticker__hl { color: var(--sign-text); }
 @keyframes ticker {
@@ -535,20 +537,20 @@ ul, ol { padding: 0; list-style: none; }
 }
 .section--dark {
   background:
-    radial-gradient(ellipse 62% 55% at 14% 78%, rgba(224, 36, 51, .20), transparent 70%),
+    radial-gradient(ellipse 62% 55% at 14% 78%, rgba(185, 24, 38, .14), transparent 70%),
     radial-gradient(ellipse 52% 48% at 86% 24%, rgba(175, 22, 36, .14), transparent 68%);
   color: var(--text);
 }
 .section--asphalt {
   background:
-    radial-gradient(ellipse 62% 55% at 84% 75%, rgba(224, 36, 51, .19), transparent 70%),
+    radial-gradient(ellipse 62% 55% at 84% 75%, rgba(185, 24, 38, .13), transparent 70%),
     radial-gradient(ellipse 50% 48% at 16% 22%, rgba(175, 22, 36, .13), transparent 68%),
     rgba(20, 14, 17, .52);
   color: var(--text);
 }
 .section--concrete {
   background:
-    radial-gradient(ellipse 65% 58% at 16% 82%, rgba(224, 36, 51, .21), transparent 70%),
+    radial-gradient(ellipse 65% 58% at 16% 82%, rgba(185, 24, 38, .14), transparent 70%),
     radial-gradient(ellipse 52% 50% at 82% 24%, rgba(185, 24, 38, .14), transparent 68%),
     rgba(22, 15, 18, .55);
   color: var(--text);
@@ -777,7 +779,7 @@ ul, ol { padding: 0; list-style: none; }
   transition: transform .4s ease;
 }
 .shot:hover img { transform: scale(1.04); }
-.shot:hover { border-color: rgba(224, 36, 51, .55); }
+.shot:hover { border-color: rgba(255, 255, 255, .38); }
 
 /* ---------- Filterable Gallery ---------- */
 .gallery {
@@ -853,12 +855,12 @@ ul, ol { padding: 0; list-style: none; }
   transition: transform .4s ease;
 }
 .tile__img:hover img { transform: scale(1.04); }
-.tile__img:hover { border-color: rgba(224, 36, 51, .55); }
+.tile__img:hover { border-color: rgba(255, 255, 255, .38); }
 .tile__tag {
   position: absolute; left: 10px; bottom: 10px;
   padding: 2px 9px;
   background: rgba(17, 19, 23, .82);
-  border-left: 2px solid var(--sign);
+  border-left: 2px solid rgba(255, 255, 255, .65);
   color: var(--text);
   font-family: var(--display);
   font-weight: 600;
@@ -934,8 +936,8 @@ ul, ol { padding: 0; list-style: none; }
   padding: clamp(22px, 3vw, 30px);
   background: rgba(14, 17, 22, .94);
   color: var(--text);
-  border: 1px solid rgba(224, 36, 51, .28);
-  border-top: 4px solid var(--sign);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-top: 3px solid rgba(255, 255, 255, .32);
   border-radius: 6px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
 }
@@ -993,12 +995,12 @@ ul, ol { padding: 0; list-style: none; }
   border-radius: 5px;
   transition: border-color .18s ease;
 }
-.service:hover { border-color: rgba(224, 36, 51, .42); }
+.service:hover { border-color: rgba(255, 255, 255, .28); }
 .service__icon {
   display: grid; place-items: center; flex: none;
   width: 44px; height: 44px;
-  background: rgba(224, 36, 51, .12);
-  border: 1px solid rgba(224, 36, 51, .28);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
   color: var(--sign-text);
   border-radius: 4px;
 }
@@ -1024,7 +1026,7 @@ ul, ol { padding: 0; list-style: none; }
   margin-top: 32px;
   padding: 24px 26px;
   background: linear-gradient(135deg, rgba(224,36,51,.09) 0%, rgba(224,36,51,.06) 100%);
-  border: 1px solid rgba(224, 36, 51, .28);
+  border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 6px;
 }
 .brands-panel__head {
@@ -1059,14 +1061,14 @@ ul, ol { padding: 0; list-style: none; }
   transition: border-color .18s ease, transform .18s ease, background-color .18s ease;
 }
 .brand-logo:hover {
-  border-color: rgba(224, 36, 51, .48);
+  border-color: rgba(185, 24, 38, .26);
   background: rgba(22, 26, 34, .96);
   transform: translateY(-2px);
 }
 .brand-logo--dealer {
   grid-column: span 2;
   background: linear-gradient(135deg, rgba(224, 36, 51, .14) 0%, rgba(14, 17, 22, .94) 65%);
-  border-color: rgba(224, 36, 51, .55);
+  border-color: rgba(255, 255, 255, .38);
   padding-top: 26px;
 }
 .brand-logo__tag {
@@ -1201,7 +1203,7 @@ ul, ol { padding: 0; list-style: none; }
   background: rgba(16, 19, 25, .90);
   color: var(--text);
   border: 1px solid var(--line-strong);
-  border-left: 5px solid var(--sign);
+  border-left: 4px solid var(--sign);
   border-radius: 6px;
   box-shadow: 0 18px 46px rgba(0, 0, 0, .38);
 }
@@ -1257,7 +1259,7 @@ ul, ol { padding: 0; list-style: none; }
   border-radius: 5px;
   transition: border-color .18s ease;
 }
-.reason:hover { border-color: rgba(224, 36, 51, .42); }
+.reason:hover { border-color: rgba(255, 255, 255, .28); }
 .reason__num {
   display: inline-block;
   font-family: var(--display);
@@ -1329,14 +1331,14 @@ ul, ol { padding: 0; list-style: none; }
 .sign {
   position: relative;
   background:
-    radial-gradient(ellipse 65% 80% at 18% 50%, rgba(224, 36, 51, .48), transparent 72%),
+    radial-gradient(ellipse 65% 80% at 18% 50%, rgba(185, 24, 38, .26), transparent 72%),
     linear-gradient(135deg, #2A0D12 0%, #160A0D 60%, #111317 100%);
   color: var(--text);
   border-top: 2px solid rgba(224, 36, 51, .55);
   border-bottom: 1px solid var(--line);
 }
-.sign .btn--dark { background: linear-gradient(135deg, #E62635 0%, #C41625 100%); color: #fff; box-shadow: 0 8px 26px rgba(224, 36, 51, .38); }
-.sign .btn--dark:hover { background: linear-gradient(135deg, #FF3847 0%, #D91B2B 100%); }
+.sign .btn--dark { background: #C81E2B; color: #fff; box-shadow: 0 6px 20px rgba(200, 30, 43, .25); }
+.sign .btn--dark:hover { background: #DE2433; }
 .sign .btn--outline-dark { border-color: rgba(255, 255, 255, .45); color: #fff; }
 .sign .btn--outline-dark:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .sign__cta p { color: rgba(244, 243, 239, .82); }
@@ -1609,7 +1611,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero__logo--dealer {
   grid-column: span 2;
-  border-color: rgba(224, 36, 51, .55);
+  border-color: rgba(255, 255, 255, .38);
   background: linear-gradient(135deg, rgba(224, 36, 51, .16) 0%, rgba(12, 14, 18, .92) 75%);
 }
 .hero__logo img {
@@ -1650,7 +1652,7 @@ ul, ol { padding: 0; list-style: none; }
   border-radius: 6px;
   overflow: hidden;
   background: #080A0D;
-  border: 1.5px solid rgba(224, 36, 51, .42);
+  border: 1px solid rgba(255, 255, 255, .16);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
   min-height: 360px;
 }
@@ -1704,7 +1706,7 @@ ul, ol { padding: 0; list-style: none; }
   gap: 5px;
   padding: 5px 10px;
   background: rgba(17, 19, 23, .84);
-  border: 1px solid rgba(224, 36, 51, .55);
+  border: 1px solid rgba(255, 255, 255, .26);
   border-radius: 999px;
   color: var(--sign-text);
   font-family: var(--display);
@@ -1743,9 +1745,9 @@ ul, ol { padding: 0; list-style: none; }
   align-items: center;
   gap: 16px;
   padding: 12px 18px;
-  background: linear-gradient(135deg, rgba(224, 36, 51, .22) 0%, rgba(224, 36, 51, .14) 52%, rgba(15, 18, 23, .95) 100%);
+  background: linear-gradient(135deg, rgba(185, 24, 38, .15) 0%, rgba(224, 36, 51, .14) 52%, rgba(15, 18, 23, .95) 100%);
   border: 1.5px solid rgba(224, 36, 51, .82);
-  border-left: 5px solid var(--sign);
+  border-left: 4px solid var(--sign);
   border-radius: 6px;
   box-shadow: 0 10px 32px rgba(224, 36, 51, .18);
 }
@@ -1835,7 +1837,7 @@ ul, ol { padding: 0; list-style: none; }
   transition: border-color .16s ease, transform .16s ease;
 }
 .dealer-strip__item:hover {
-  border-color: rgba(224, 36, 51, .55);
+  border-color: rgba(255, 255, 255, .38);
   transform: translateY(-2px);
 }
 .dealer-strip__item img {
