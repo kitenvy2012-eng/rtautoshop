@@ -1551,7 +1551,7 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--display);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(20px, 2.05vw, 27px);
+  font-size: clamp(19px, 1.72vw, 23.5px);
   line-height: 1.2;
   color: #fff;
   text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
