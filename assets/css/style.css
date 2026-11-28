@@ -1659,118 +1659,6 @@ ul, ol { padding: 0; list-style: none; }
 .lightbox__prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lightbox__next { right: 16px; top: 50%; transform: translateY(-50%); }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1060px) {
-  .hero__grid { grid-template-columns: 1fr; }
-  .styles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .build { grid-template-columns: 1fr; }
-  .build--flip .build__info { order: 1; }
-  .build--flip .build__media { order: 2; }
-  .build__media { position: static; }
-  .quote-box { grid-template-columns: 1fr; }
-  .owner__grid {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    grid-template-areas: "photo body";
-    align-items: center;
-  }
-  .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact { grid-template-columns: 1fr; }
-  .footer__inner { grid-template-columns: 1fr; text-align: left; }
-}
-
-@media (max-width: 880px) {
-  .nav__status { display: none; }
-  .nav__toggle {
-    display: grid; place-items: center;
-    margin-left: auto;
-    width: 42px; height: 42px;
-    background: transparent; border: 1px solid var(--line-strong); border-radius: 4px;
-    cursor: pointer;
-  }
-  .nav__toggle-bars,
-  .nav__toggle-bars::before,
-  .nav__toggle-bars::after {
-    display: block; width: 20px; height: 2px;
-    background: var(--text); border-radius: 1px;
-    transition: transform .18s ease, background-color .18s ease;
-    position: relative;
-  }
-  .nav__toggle-bars::before,
-  .nav__toggle-bars::after { content: ""; position: absolute; left: 0; }
-  .nav__toggle-bars::before { top: -6px; }
-  .nav__toggle-bars::after { top: 6px; }
-  .nav__toggle[aria-expanded="true"] .nav__toggle-bars { background: transparent; }
-  .nav__toggle[aria-expanded="true"] .nav__toggle-bars::before { transform: translateY(6px) rotate(45deg); }
-  .nav__toggle[aria-expanded="true"] .nav__toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
-
-  .nav__links {
-    display: none;
-    position: absolute; left: 0; right: 0; top: var(--nav-h);
-    flex-direction: column; gap: 0;
-    background: #14171D;
-    border-bottom: 1px solid var(--line-strong);
-    padding: 8px var(--gutter) 16px;
-  }
-  .nav__links.is-open { display: flex; }
-  .nav__links a {
-    display: block; padding: 12px 4px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text);
-  }
-  .nav__call { display: none; }
-}
-
-@media (max-width: 760px) {
-  body { padding-bottom: 94px; }
-  .ticker { bottom: 60px; padding: 7px 0; }
-  .ticker__track { font-size: 12.5px; gap: 24px; }
-  .marquee-sign { padding: 24px 0 10px; }
-  .marquee-sign__hours { display: none; }
-  .hero__trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage-tabs { grid-template-columns: 1fr; }
-  .stage-tab { padding: 6px 10px; }
-  .services { grid-template-columns: 1fr; }
-  .brand-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brand-logo--dealer { grid-column: 1 / -1; }
-  .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-  .rating { grid-template-columns: 1fr; text-align: center; }
-  .tags { justify-content: center; }
-  .detail { grid-template-columns: 1fr; gap: 2px; }
-
-  .mobilebar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    background: #12151B;
-    border-top: 1px solid var(--line-strong);
-  }
-  .mobilebar a {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 3px;
-    height: 60px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 13px;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .mobilebar a + a { border-left: 1px solid var(--line); }
-  .mobilebar .mobilebar__call { background: var(--sign); color: #fff; }
-  .mobilebar .mobilebar__line { color: #6AF09E; }
-}
-
-@media (max-width: 540px) {
-  .styles-grid { grid-template-columns: 1fr; }
-  .style-card { min-height: 230px; }
-  .more__grid { grid-template-columns: 1fr; }
-  .reasons { grid-template-columns: 1fr; }
-  .owner__grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "photo" "body";
-  }
-  .lightbox__prev { left: 8px; }
-  .lightbox__next { right: 8px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker__track { animation: none; }
@@ -1953,16 +1841,7 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--sign);
   color: #fff;
 }
-@media (max-width: 680px) {
-  .hero__stage-row {
-    grid-template-columns: 1fr;
-  }
-  .hero-reel {
-    aspect-ratio: 9 / 14;
-    max-height: 440px;
-    min-height: 320px;
-  }
-}
+/* (responsive overrides for hero-reel, dealer-strip, gallery__pager, and service are consolidated cleanly below) */
 
 /* Prominent Official Dealer Top Banner above Hero H1 */
 .hero__dealer-top {
@@ -2081,16 +1960,7 @@ ul, ol { padding: 0; list-style: none; }
 .brand-logo__lockup--strip strong { font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
 .brand-logo__lockup--strip em { font-size: 10px; margin-left: 2px; }
 
-@media (max-width: 1120px) {
-  .dealer-strip { grid-template-columns: 1fr; gap: 12px; }
-  .dealer-strip__head { padding-right: 0; border-right: 0; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-  .dealer-strip__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .dealer-strip { padding: 12px 14px; }
-  .dealer-strip__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .dealer-strip__item:first-child { grid-column: 1 / -1; }
-}
+/* (dealer-strip responsive rules moved to unified Responsive section below) */
 
 .rating__stats {
   display: flex; flex-wrap: wrap; gap: 10px 26px;
@@ -2218,7 +2088,146 @@ ul, ol { padding: 0; list-style: none; }
 }
 .service:hover .service__thumb img { transform: scale(1.06); }
 .service__body { min-width: 0; }
-@media (max-width: 540px) {
+
+/* ---------- Responsive ---------- */
+/* iPad Landscape (961px - 1140px): คงเลย์เอาต์โชว์รูม 2 คอลัมน์ให้สมดุล */
+@media (max-width: 1140px) {
+  .nav__links { gap: 16px; }
+  .nav__links a { font-size: 14.5px; }
+  .hero__grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+    gap: 22px;
+  }
+  .dealer-strip { gap: 10px 16px; }
+  .dealer-strip__head { padding-right: 14px; }
+  .dealer-strip__logos { gap: 8px; }
+  .dealer-strip__item { padding: 4px; }
+  .dealer-strip__item img { max-height: 25px; }
+  .dealer-strip__item .brand-logo__lighten { max-height: 20px; }
+  .dealer-strip__item .brand-logo__topup { max-height: 27px; }
+  .brand-logo__lockup--strip img { max-height: 17px; }
+  .brand-logo__lockup--strip strong { font-size: 13px; }
+  .styles-grid { gap: 14px; }
+  .style-card { min-height: 260px; }
+  .build { gap: 28px; }
+  .service { padding: 12px 14px; gap: 14px; }
+  .service__thumb { width: 112px; }
+}
+
+/* iPad Portrait & Tablets (<= 960px) */
+@media (max-width: 960px) {
+  .nav__status { display: none; }
+  .nav__inner { gap: 10px; }
+  .nav__call {
+    display: inline-flex;
+    order: 2;
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 13.5px;
+    border-width: 1.5px;
+  }
+  .nav__call > span { gap: 6px; }
+  .nav__call .icon { width: 15px; height: 15px; }
+  .nav__toggle {
+    display: grid; place-items: center;
+    order: 3;
+    margin-left: 2px;
+    width: 40px; height: 40px; flex: none;
+    background: transparent; border: 1px solid var(--line-strong); border-radius: 4px;
+    cursor: pointer;
+  }
+  .nav__toggle-bars,
+  .nav__toggle-bars::before,
+  .nav__toggle-bars::after {
+    display: block; width: 19px; height: 2px;
+    background: var(--text); border-radius: 1px;
+    transition: transform .18s ease, background-color .18s ease;
+    position: relative;
+  }
+  .nav__toggle-bars::before,
+  .nav__toggle-bars::after { content: ""; position: absolute; left: 0; }
+  .nav__toggle-bars::before { top: -6px; }
+  .nav__toggle-bars::after { top: 6px; }
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bars { background: transparent; }
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .nav__links {
+    display: none;
+    position: absolute; left: 0; right: 0; top: var(--nav-h);
+    flex-direction: column; gap: 0;
+    background: #14171D;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 8px var(--gutter) 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  }
+  .nav__links.is-open { display: flex; }
+  .nav__links a {
+    display: block; padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  /* Dealer strip: จัดกลาง 4 + 3 สมดุล ไม่มีช่องว่างแหว่ง */
+  .dealer-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 6px 0 14px;
+    margin-bottom: 18px;
+  }
+  .dealer-strip__head {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+    text-align: center;
+  }
+  .dealer-strip__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 22px;
+  }
+  .dealer-strip__item {
+    min-height: 36px;
+    padding: 3px 6px;
+  }
+  .dealer-strip__item img { max-height: 26px; }
+  .dealer-strip__item .brand-logo__lighten { max-height: 21px; }
+  .dealer-strip__item .brand-logo__topup { max-height: 28px; }
+
+  /* Hero */
+  .hero__grid { grid-template-columns: 1fr; gap: 18px; }
+  .hero-slider__viewport { min-height: 360px; }
+  .hero__stage-row {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, .78fr);
+    gap: 12px;
+  }
+  .hero-reel { min-height: 320px; }
+
+  /* Styles 2x2 */
+  .styles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .style-card { min-height: 225px; }
+
+  /* Featured Builds: รูปขึ้นบน สเปกจัด 2 คอลัมน์ด้านล่าง */
+  .build { grid-template-columns: 1fr; gap: 22px; }
+  .build__media,
+  .build--flip .build__media { order: 1; position: static; }
+  .build__info,
+  .build--flip .build__info { order: 2; }
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+
+  /* Gallery 2 columns on tablet */
+  .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+
+  /* Services: การ์ดแนวตั้ง 2 คอลัมน์ รูปเต็มบน ข้อความไม่อัดแคบ */
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .service {
     flex-direction: column;
     align-items: stretch;
@@ -2227,6 +2236,309 @@ ul, ol { padding: 0; list-style: none; }
   }
   .service__thumb {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 9.5;
   }
+  .service h3 { font-size: 17.5px; }
+  .service p { font-size: 14px; }
+
+  /* Owner 2 columns balanced */
+  .owner__grid {
+    grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+    grid-template-areas: "photo body";
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* Reasons 2x2 */
+  .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  /* Contact: รูป+ข้อมูลเคียงข้างกันบน iPad แผนที่เต็มด้านล่าง */
+  .contact {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 22px;
+  }
+  .contact__map { height: 300px; }
+
+  .sign__cta { gap: 18px 28px; }
+  .footer__inner { grid-template-columns: 1fr; text-align: left; gap: 10px; }
+}
+
+/* Mobile & Small Tablets (<= 760px) */
+@media (max-width: 760px) {
+  body { padding-bottom: 60px; }
+  /* บนมือถือให้ตัวไหลวางนิ่งเหนือ footer ไม่ซ้อนทับแถบปุ่มล่าง */
+  .ticker {
+    position: static;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .ticker__track { font-size: 12.5px; gap: 22px; }
+  .ticker__track span::after { margin-left: 22px; }
+
+  .topbar-info { padding: 6px 0; }
+  .topbar-info__inner { justify-content: center; font-size: 12.5px; gap: 6px; }
+  .marquee-sign { padding: 24px 0 10px; }
+  .marquee-sign__hours { display: none; }
+
+  .section__head--row { gap: 8px; }
+  .section__title { font-size: clamp(24px, 6.8vw, 34px); }
+  .section__intro { font-size: 14.5px; line-height: 1.55; }
+
+  .specs { grid-template-columns: 1fr; }
+  .rating {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 18px;
+  }
+  .tags { justify-content: center; gap: 6px; }
+  .tags li { font-size: 13px; padding: 4px 10px; }
+  .rating__stats { justify-content: center; gap: 8px 18px; font-size: 13.5px; }
+  .contact { grid-template-columns: 1fr; gap: 20px; }
+  .contact__map { height: 250px; }
+  .detail { grid-template-columns: 104px 1fr; gap: 8px; padding: 10px 0; font-size: 14.5px; }
+
+  .sign--cta { padding: 34px 0 30px; }
+  .sign__cta { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .sign__cta-title { font-size: clamp(26px, 7.2vw, 36px); }
+  .sign__actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-left: 4px; }
+  .sign__actions .btn { width: 100%; min-height: 44px; padding: 0 12px; font-size: 14.5px; }
+
+  .mobilebar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: rgba(18, 21, 27, .96);
+    border-top: 1px solid var(--line-strong);
+    backdrop-filter: blur(10px);
+  }
+  .mobilebar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px;
+    height: 60px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .mobilebar a + a { border-left: 1px solid var(--line); }
+  .mobilebar .mobilebar__call { background: var(--sign); color: #fff; }
+  .mobilebar .mobilebar__line { color: #6AF09E; }
+}
+
+/* Phones (<= 680px): กระชับสวยระดับแอป ครบทุกอย่างตั้งแต่หน้าจอแรก */
+@media (max-width: 680px) {
+  :root {
+    --nav-h: 58px;
+    --section-y: 36px;
+  }
+  .brand__rt { font-size: 28px; }
+  .brand__name { font-size: 13.5px; }
+  .brand__name small { font-size: 11px; }
+  .nav__call {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .nav__toggle { width: 36px; height: 36px; }
+
+  /* Dealer strip: แถวเดียวปัดซ้ายขวาได้ ไม่กินครึ่งหน้าจอ */
+  .dealer-strip {
+    padding: 4px 0 10px;
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .dealer-strip__head {
+    padding-bottom: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .dealer-strip__title { font-size: 12.5px; color: var(--text-dim); }
+  .dealer-strip__logos {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 2px 2px 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .dealer-strip__logos::-webkit-scrollbar { display: none; }
+  .dealer-strip__item {
+    flex: none;
+    min-height: 30px;
+    padding: 2px 0;
+  }
+  .dealer-strip__item img { max-height: 22px; }
+  .dealer-strip__item .brand-logo__lighten { max-height: 18px; }
+  .dealer-strip__item .brand-logo__topup { max-height: 24px; }
+  .brand-logo__lockup--strip img { max-height: 16px; }
+  .brand-logo__lockup--strip strong { font-size: 13px; }
+
+  /* Hero Stage + Video: เต็มความกว้าง ไม่ชิดซ้ายแหว่ง */
+  .hero-slider__viewport { min-height: 316px; }
+  .hero__stage-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hero__stage-row .stage-card__media { aspect-ratio: 16 / 10; }
+  .stage-card__info { padding: 11px 14px; gap: 10px; }
+  .stage-card__title { font-size: 15.5px; }
+  .stage-card__sub { font-size: 12.5px; }
+  .hero-reel {
+    width: 100%;
+    height: 310px;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .hero-reel__video { object-position: 50% 24%; }
+
+  /* 3-up horizontal selector tabs on mobile */
+  .stage-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .stage-tab {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 5px;
+    min-height: 0;
+    text-align: center;
+  }
+  .stage-tab img {
+    width: 100%;
+    height: 46px;
+    border-radius: 3px;
+  }
+  .stage-tab span { font-size: 11.5px; line-height: 1.2; }
+  .stage-tab strong { display: none; }
+
+  /* Style cards: 2x2 grid สวยกะทัดรัดเห็นครบ 4 แนวในจอเดียว */
+  .styles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .style-card { min-height: 178px; }
+  .style-card__body { padding: 12px 11px; }
+  .style-card h3 { font-size: 15.5px; line-height: 1.22; }
+  .style-card p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .style-card__cta { margin-top: 8px; font-size: 12px; }
+
+  /* Builds */
+  .build__media { gap: 7px; }
+  .build__title { font-size: 21px; }
+  .build__desc { font-size: 14.5px; margin-top: 8px; }
+  .specs { margin-top: 14px; }
+  .spec { padding: 9px 0; }
+  .spec dt { font-size: 15px; }
+  .spec dd { font-size: 13.5px; }
+  .build__foot { margin-top: 14px; }
+
+  /* Gallery: แถบกรองเลื่อนซ้ายขวา 1 แถว + ตาราง 2 คอลัมน์ */
+  .gallery__head { margin-bottom: 14px; gap: 10px; }
+  .gallery__title { font-size: 22px; }
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    flex: none;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .more__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+  .tile__img { aspect-ratio: 4 / 3; }
+  .tile__tag { left: 6px; bottom: 6px; font-size: 10.5px; padding: 1px 6px; }
+  .tile__title {
+    margin-top: 7px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tile__desc { display: none; }
+
+  .gallery__pager {
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+  .pager__info { font-size: 13px; width: 100%; }
+  .pager__controls { justify-content: center; gap: 5px; }
+  .pager__btn { min-width: 34px; height: 34px; padding: 0 9px; font-size: 13px; }
+  .work__more { margin-top: 18px; padding-top: 16px; gap: 10px; font-size: 14px; }
+
+  /* Services: การ์ดแนวนอนกะทัดรัดบนมือถือ ประหยัดพื้นที่และอ่านง่ายมาก */
+  .services { grid-template-columns: 1fr; gap: 10px; }
+  .service {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .service__thumb {
+    width: 98px;
+    aspect-ratio: 4 / 3;
+  }
+  .service h3 { font-size: 15.5px; line-height: 1.25; }
+  .service p { margin-top: 3px; font-size: 13px; line-height: 1.45; }
+
+  /* Owner */
+  .owner__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "photo" "body";
+    gap: 18px;
+  }
+  .owner__photo { max-width: 240px; margin-inline: auto; }
+  .owner__photo img { aspect-ratio: 4 / 4.4; object-position: 50% 18%; }
+  .owner__lead { font-size: 16.5px; margin-top: 10px; }
+  .owner__highlights li { font-size: 14px; }
+  .owner__actions { margin-top: 18px; }
+  .owner__actions .btn { width: 100%; }
+
+  /* Reasons */
+  .reasons { grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .reason { padding: 14px 16px; }
+  .reason__num { font-size: 20px; }
+  .reason h3 { margin-top: 6px; font-size: 16.5px; }
+  .reason p { margin-top: 4px; font-size: 13.5px; }
+
+  /* Contact actions 2-up */
+  .contact__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    padding-left: 4px;
+  }
+  .contact__actions .btn { width: 100%; min-height: 42px; padding: 0 10px; font-size: 13.5px; }
+  .contact__actions .btn > span { gap: 5px; }
+  .contact__actions .icon { width: 15px; height: 15px; }
+
+  .lightbox__prev { left: 8px; }
+  .lightbox__next { right: 8px; }
 }
