@@ -3057,3 +3057,87 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- หน้าแยกตามบริการ/รุ่นรถ ---------- */
+.crumbs { border-bottom: 1px solid var(--line); background: rgba(11, 13, 16, .6); }
+.crumbs__list {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding-top: 10px; padding-bottom: 10px;
+  font-size: 13px; color: var(--text-dim);
+}
+.crumbs__list li + li::before { content: "›"; margin-right: 6px; color: var(--accent-muted); }
+.crumbs__list a { color: var(--sign-text); text-decoration: none; }
+.crumbs__list a:hover { color: #fff; text-decoration: underline; }
+
+.page-hero { border-top: 0; }
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(22px, 3.5vw, 44px);
+  align-items: center;
+}
+.page-hero__title {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.15;
+  color: var(--text);
+}
+.page-hero__lead { margin-top: 14px; color: var(--text-dim); max-width: 60ch; }
+.page-hero__points { margin-top: 16px; display: grid; gap: 8px; }
+.page-hero__points li { position: relative; padding-left: 22px; font-size: 15.5px; color: var(--text); }
+.page-hero__points li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 8px; height: 8px; border-radius: 2px; background: var(--red); transform: rotate(45deg);
+}
+.page-hero__actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.page-hero__media {
+  margin: 0; overflow: hidden; border-radius: 6px;
+  border: 1px solid var(--line-strong); background: var(--steel);
+  aspect-ratio: 3 / 2;
+}
+.page-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.page-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(22px, 3.5vw, 44px);
+  align-items: start;
+}
+.page-visit .details { margin-top: 14px; }
+
+.topic-links__label {
+  font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--text);
+  margin-bottom: 10px;
+}
+.topic-links__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-links__list a {
+  display: inline-block; padding: 6px 13px;
+  background: var(--steel); border: 1px solid var(--line-strong); border-radius: 999px;
+  font-size: 14px; color: var(--text); text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.topic-links__list a:hover { border-color: rgba(224, 36, 51, .7); background: rgba(200, 30, 43, .16); }
+.topic-links--center { margin-top: 26px; text-align: center; }
+.topic-links--center .topic-links__list { justify-content: center; }
+
+.service__more {
+  display: inline-block; margin-top: 8px;
+  font-family: var(--display); font-weight: 600; font-size: 14px;
+  color: var(--sign-text); text-decoration: none;
+}
+.service__more:hover { color: #fff; text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .page-hero__grid, .page-visit { grid-template-columns: 1fr; }
+  .page-hero__media { order: -1; }
+}
+@media (max-width: 560px) {
+  .page-hero__actions .btn { flex: 1 1 100%; }
+  .topic-links__list a { font-size: 13.5px; }
+}
+.page-visit .detail a { white-space: nowrap; }
+@media (max-width: 560px) {
+  .page-visit .contact__actions .btn { width: 100%; }
+}

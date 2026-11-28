@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/work-05.webp" imagesrcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w" imagesizes="(max-width: 960px) 100vw, 58vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -576,8 +576,8 @@
           </figure>
 
             <figure class="hero-reel" aria-label="คลิปบรรยากาศหน้าร้าน RT Autoshop">
-              <video class="hero-reel__video" id="hero-reel-video" autoplay muted loop playsinline preload="auto" poster="assets/img/reel-poster.webp" width="720" height="1280">
-                <source src="assets/video/reel-realtruck.mp4" type="video/mp4">
+              <video class="hero-reel__video" id="hero-reel-video" muted loop playsinline preload="none" poster="assets/img/reel-poster.webp" width="720" height="1280">
+                <source data-src="assets/video/reel-realtruck.mp4" type="video/mp4">
               </video>
               <button class="hero-reel__sound" id="hero-reel-sound" type="button" aria-label="เปิดเสียงคลิป" aria-pressed="false">
                 <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
@@ -831,7 +831,7 @@
             <div>
               <h3 class="gallery__title">รวมผลงานติดตั้งหน้าร้านอีกเพียบ</h3>
             </div>
-            <div class="filter-bar" role="tablist" aria-label="กรองผลงานตามรุ่นรถหรือประเภทงาน">
+            <div class="filter-bar" role="group" aria-label="กรองผลงานตามรุ่นรถหรือประเภทงาน">
               <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">ทั้งหมด <span>39</span></button>
               <button class="filter-btn" type="button" data-filter="travo" aria-pressed="false">Hilux Travo <span>16</span></button>
               <button class="filter-btn" type="button" data-filter="ev" aria-pressed="false">Riddara EV &amp; SUV <span>14</span></button>
@@ -1307,6 +1307,18 @@
           </div>
         </div>
 
+        <nav class="topic-links topic-links--center" aria-label="ดูผลงานแยกตามหมวด">
+          <p class="topic-links__label">ดูผลงานแยกตามหมวด</p>
+          <ul class="topic-links__list">
+            <li><a href="/truck-bed-covers/">ฝาปิดกระบะ &amp; หลังคาแครี่บอย</a></li>
+            <li><a href="/offroad-hamer/">กันชนเหล็ก HAMER &amp; ออฟโรด</a></li>
+            <li><a href="/ford/">Ford Ranger / Raptor / Everest</a></li>
+            <li><a href="/toyota-hilux-travo/">Toyota Hilux Travo</a></li>
+            <li><a href="/riddara-rd6-ev/">Riddara RD6 EV &amp; SUV</a></li>
+            <li><a href="/isuzu-d-max/">Isuzu D-Max 4x4</a></li>
+          </ul>
+        </nav>
+
         <div class="work__more">
           <p>งานแต่งใหม่ๆ และคลิปติดตั้งหน้าร้านอัปเดตทุกสัปดาห์บนเพจ Facebook</p>
           <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">
@@ -1335,6 +1347,7 @@
             <div class="service__body">
               <h3>กันชนหน้า-หลังเหล็ก</h3>
               <p>กันชนออฟโรด HAMER พร้อมแผ่นกันแคร้งสีแดงและห่วงลาก เลือกทรงตรงรุ่นรถ</p>
+              <a class="service__more" href="/offroad-hamer/">ดูผลงานกันชน &amp; ออฟโรด →</a>
             </div>
           </li>
           <li class="service">
@@ -1353,6 +1366,7 @@
             <div class="service__body">
               <h3>ฝาปิดกระบะ &amp; หลังคาแครี่บอย</h3>
               <p>ฝาปิดแบบม้วน RealTruck, Mountain Top, แบบยกเปิด Top Up, MAXLINER และแครี่บอย</p>
+              <a class="service__more" href="/truck-bed-covers/">ดูผลงานฝาปิดกระบะ →</a>
             </div>
           </li>
           <li class="service">
@@ -1398,6 +1412,7 @@
             <div class="service__body">
               <h3>ประดับยนต์ &amp; กระบะไฟฟ้า EV</h3>
               <p>อุปกรณ์แต่งตรงรุ่นสำหรับกระบะทุกยี่ห้อ รวมถึง Riddara RD6 EV และ GWM Tank 300</p>
+              <a class="service__more" href="/riddara-rd6-ev/">ดูผลงาน EV &amp; SUV →</a>
             </div>
           </li>
         </ul>
@@ -1758,7 +1773,7 @@
               <div class="cookie-item__head">
                 <h3>คุกกี้เพื่อการวิเคราะห์เว็บไซต์ (Analytics)</h3>
               </div>
-              <p>ใช้รวบรวมสถิติการเข้าชมแบบไม่ระบุตัวตนเพื่อปรับปรุงเว็บไซต์ (ปัจจุบันยังไม่มีสคริปต์วิเคราะห์หรือโฆษณาจากภายนอก ส่วนตัวนับผู้เข้าชมท้ายเว็บนับเป็นตัวเลขรวมโดยไม่ใช้คุกกี้)</p>
+              <p>ใช้รวบรวมสถิติการเข้าชมแบบไม่ระบุตัวตนเพื่อปรับปรุงเว็บไซต์ (ปัจจุบันไม่มีสคริปต์โฆษณา ส่วนสถิติการเข้าชมใช้ตัวนับท้ายเว็บและ Cloudflare Web Analytics ซึ่งไม่ใช้คุกกี้)</p>
             </div>
             <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการวิเคราะห์เว็บไซต์">
               <input type="checkbox" id="consent-analytics">
@@ -1777,7 +1792,7 @@
 
             <h3>2. ข้อมูลและคุกกี้ที่เราจัดเก็บ</h3>
             <p>เว็บไซต์นี้ไม่มีระบบสมัครสมาชิก ไม่มีแบบฟอร์มเก็บข้อมูลส่วนตัว และไม่ขายหรือเปิดเผยข้อมูลให้บุคคลภายนอก ระบบจะบันทึกเฉพาะค่าความยินยอมคุกกี้ในอุปกรณ์ของคุณ (<code>rt_cookie_consent</code>) เพื่อจดจำตัวเลือกที่คุณตั้งไว้ โดยมีอายุการจัดเก็บ <strong>180 วัน</strong></p>
-            <p>เว็บไซต์มี <strong>ตัวนับผู้เข้าชม</strong> (แสดงท้ายเว็บ) ซึ่งเก็บเพียงตัวเลขจำนวนการเข้าชมรวมรายวันบนเซิร์ฟเวอร์ ไม่ใช้คุกกี้ ไม่บันทึก IP หรือข้อมูลที่ระบุตัวตนได้ และจดค่า <code>rt_visit_counted</code> ไว้เฉพาะในแท็บที่เปิดอยู่ (sessionStorage) เพื่อไม่ให้นับซ้ำเมื่อรีเฟรชหน้า ค่านี้จะหายไปเองเมื่อปิดแท็บ</p>
+            <p>เว็บไซต์มี <strong>ตัวนับผู้เข้าชม</strong> (แสดงท้ายเว็บ) ซึ่งเก็บเพียงตัวเลขจำนวนการเข้าชมรวมรายวันบนเซิร์ฟเวอร์ ไม่ใช้คุกกี้ ไม่บันทึก IP หรือข้อมูลที่ระบุตัวตนได้ และจดค่า <code>rt_visit_counted</code> ไว้เฉพาะในแท็บที่เปิดอยู่ (sessionStorage) เพื่อไม่ให้นับซ้ำเมื่อรีเฟรชหน้า ค่านี้จะหายไปเองเมื่อปิดแท็บ นอกจากนี้เว็บไซต์ใช้ <strong>Cloudflare Web Analytics</strong> ของผู้ให้บริการโฮสต์ ซึ่งรวบรวมสถิติการเข้าชมแบบรวมโดยไม่ใช้คุกกี้และไม่ติดตามผู้ใช้ข้ามเว็บไซต์</p>
 
             <h3>3. บริการและลิงก์ภายนอก</h3>
             <p>เว็บไซต์แสดงแผนที่ที่ตั้งร้านผ่าน <strong>Google Maps</strong> เพื่ออำนวยความสะดวกในการเดินทางมาที่ร้าน ส่วนการคลิกลิงก์เพื่อติดต่อผ่าน <strong>LINE</strong>, <strong>Facebook</strong> หรือ <strong>Google Maps</strong> จะพาไปยังบริการภายนอกซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
@@ -1798,6 +1813,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

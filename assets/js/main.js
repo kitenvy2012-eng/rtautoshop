@@ -371,13 +371,36 @@
   var reelSound = document.getElementById('hero-reel-sound');
   if (reelVideo) {
     reelVideo.muted = true;
-    var playPromise = reelVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(function () {});
-    }
+    // โหลดคลิป (ไฟล์ใหญ่) หลังหน้าเว็บโหลดเสร็จ และเมื่อคลิปอยู่ใกล้จอเท่านั้น เพื่อให้เว็บเปิดเร็วบนมือถือ
+    var reelLoaded = false;
+    var startReel = function () {
+      if (!reelLoaded) {
+        reelLoaded = true;
+        reelVideo.querySelectorAll('source[data-src]').forEach(function (srcEl) {
+          srcEl.src = srcEl.getAttribute('data-src');
+        });
+        reelVideo.load();
+      }
+      var p = reelVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    };
+    var watchReel = function () {
+      if (!('IntersectionObserver' in window)) { startReel(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) startReel();
+          else if (reelLoaded && !reelVideo.paused) reelVideo.pause();
+        });
+      }, { rootMargin: '200px 0px' });
+      io.observe(reelVideo);
+    };
+    if (document.readyState === 'complete') watchReel();
+    else window.addEventListener('load', watchReel);
+
     if (reelSound) {
       var labelSpan = reelSound.querySelector('span');
       reelSound.addEventListener('click', function () {
+        if (!reelLoaded) startReel();
         var unmute = reelVideo.muted;
         reelVideo.muted = !unmute;
         if (reelVideo.paused) reelVideo.play().catch(function () {});
