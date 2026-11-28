@@ -1826,59 +1826,58 @@ ul, ol { padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 14px 20px;
+  gap: 12px 24px;
   margin-bottom: clamp(22px, 3vw, 34px);
-  padding: 13px 20px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .06) 0%, rgba(20, 23, 29, .88) 28%, rgba(18, 21, 27, .88) 100%);
-  border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 28px rgba(0, 0, 0, .28);
-  border-radius: 6px;
+  padding: 8px 0 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  box-shadow: none;
+  border-radius: 0;
 }
 .dealer-strip__head {
-  padding-left: 12px;
   padding-right: 20px;
-  border-left: 3px solid var(--sign);
-  border-right: 1px solid rgba(255, 255, 255, .16);
+  border-right: 1px solid rgba(255, 255, 255, .14);
 }
 .dealer-strip__title {
   font-family: var(--display);
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(19px, 1.75vw, 23px);
-  line-height: 1.15;
-  letter-spacing: .03em;
-  color: #F7F7F5;
+  font-weight: 600;
+  font-size: clamp(14.5px, 1.25vw, 16px);
+  line-height: 1.2;
+  letter-spacing: .05em;
+  color: #C2C8D2;
   white-space: nowrap;
 }
 .dealer-strip__logos {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   align-items: center;
 }
 .dealer-strip__item {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 54px;
-  padding: 8px 10px;
-  background: rgba(11, 13, 17, .88);
-  border: 1px solid rgba(255, 255, 255, .10);
+  min-height: 44px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 0;
   border-radius: 4px;
-  transition: border-color .16s ease, transform .16s ease;
+  opacity: .84;
+  transition: opacity .18s ease, transform .18s ease;
 }
 .dealer-strip__item:hover {
-  border-color: rgba(255, 255, 255, .38);
-  transform: translateY(-2px);
+  opacity: 1;
+  transform: translateY(-1px);
 }
 .dealer-strip__item img {
-  max-height: 36px;
+  max-height: 31px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
 }
-.dealer-strip__item .brand-logo__lighten { max-height: 28px; }
-.dealer-strip__item .brand-logo__topup { max-height: 38px; }
+.dealer-strip__item .brand-logo__lighten { max-height: 24px; }
+.dealer-strip__item .brand-logo__topup { max-height: 33px; }
 .brand-logo__lockup--strip { gap: 6px; }
 .brand-logo__lockup--strip img { max-height: 20px; }
 .brand-logo__lockup--strip strong { font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
