@@ -293,7 +293,7 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- HERO STAGE ---------- */
 .hero {
   position: relative;
-  padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px);
+  padding: clamp(20px, 2.8vw, 32px) 0 clamp(36px, 4.5vw, 56px);
   background: var(--bg);
   overflow: hidden;
 }
@@ -336,7 +336,7 @@ ul, ol { padding: 0; list-style: none; }
   font-family: var(--display);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(30px, 3.6vw, 50px);
+  font-size: clamp(34px, 4.1vw, 56px);
   line-height: 1.06;
   letter-spacing: -.01em;
 }
@@ -1755,4 +1755,78 @@ ul, ol { padding: 0; list-style: none; }
   font-size: 13.5px;
   color: var(--text-dim);
   margin-bottom: 10px;
+}
+
+/* Full-width Top Dealer Banner: ตัวแทนจำหน่าย + 7 โลโก้ */
+.dealer-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px 22px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(244, 208, 30, .18) 0%, rgba(224, 36, 51, .08) 38%, rgba(16, 19, 24, .94) 100%);
+  border: 1.5px solid rgba(244, 208, 30, .68);
+  border-left: 5px solid var(--sign);
+  border-radius: 6px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .42);
+}
+.dealer-strip__head {
+  padding-right: 18px;
+  border-right: 1px solid rgba(244, 208, 30, .32);
+}
+.dealer-strip__title {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.1;
+  color: var(--sign);
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(244, 208, 30, .28);
+}
+.dealer-strip__logos {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+.dealer-strip__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 10px;
+  background: rgba(11, 13, 17, .88);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 4px;
+  transition: border-color .16s ease, transform .16s ease;
+}
+.dealer-strip__item:hover {
+  border-color: rgba(244, 208, 30, .55);
+  transform: translateY(-2px);
+}
+.dealer-strip__item img {
+  max-height: 36px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.dealer-strip__item .brand-logo__lighten { max-height: 28px; }
+.dealer-strip__item .brand-logo__topup { max-height: 38px; }
+.brand-logo__lockup--strip { gap: 6px; }
+.brand-logo__lockup--strip img { max-height: 20px; }
+.brand-logo__lockup--strip strong { font-size: 15px; letter-spacing: .02em; white-space: nowrap; }
+.brand-logo__lockup--strip em { font-size: 10px; margin-left: 2px; }
+
+@media (max-width: 1120px) {
+  .dealer-strip { grid-template-columns: 1fr; gap: 12px; }
+  .dealer-strip__head { padding-right: 0; border-right: 0; padding-bottom: 8px; border-bottom: 1px solid rgba(244, 208, 30, .28); }
+  .dealer-strip__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .dealer-strip { padding: 12px 14px; }
+  .dealer-strip__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dealer-strip__item:first-child { grid-column: 1 / -1; }
 }
