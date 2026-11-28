@@ -269,35 +269,6 @@
     });
   }
 
-  /* ---------- สถานะร้านเปิด/ปิดตอนนี้ (เวลาไทย) ---------- */
-  var badges = document.querySelectorAll('[data-open-badge]');
-  if (badges.length && window.Intl) {
-    var OPEN = 9 * 60;
-    var CLOSE = 18 * 60;
-
-    var updateOpenStatus = function () {
-      var parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      }).formatToParts(new Date());
-      var h = 0, m = 0;
-      parts.forEach(function (p) {
-        if (p.type === 'hour') h = parseInt(p.value, 10);
-        if (p.type === 'minute') m = parseInt(p.value, 10);
-      });
-      var now = h * 60 + m;
-      var open = now >= OPEN && now < CLOSE;
-      var label = open
-        ? (CLOSE - now <= 60 ? 'เปิดอยู่ · ใกล้ปิดแล้ว' : 'เปิดอยู่ตอนนี้')
-        : 'ปิดแล้ว · เปิด 09:00 น.';
-      badges.forEach(function (badge) {
-        badge.textContent = label;
-        badge.classList.toggle('is-open', open);
-        badge.hidden = false;
-      });
-    };
-    updateOpenStatus();
-    setInterval(updateOpenStatus, 60000);
-  }
 
 
   /* ---------- คลิปหน้าร้านเล่นอัตโนมัติ + ปุ่มเปิด/ปิดเสียง ---------- */
