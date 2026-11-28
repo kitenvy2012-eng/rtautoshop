@@ -223,8 +223,8 @@ ul, ol { padding: 0; list-style: none; }
   transition: color .15s ease;
 }
 .nav__links a:hover { color: var(--sign-text); }
-.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #fff; box-shadow: none; }
-.nav__call:hover { background: #fff; border-color: #fff; color: var(--ink); box-shadow: none; }
+.nav__call { min-height: 40px; padding: 0 16px; font-size: 15px; background: var(--sign); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(200, 30, 43, .26); }
+.nav__call:hover { background: var(--sign-hi); border-color: transparent; color: #fff; box-shadow: 0 6px 20px rgba(200, 30, 43, .38); }
 .nav__toggle { display: none; }
 
 /* ---------- Marquee Sign Strip (ป้ายไฟหลอดเหลืองบนสุด) ---------- */
