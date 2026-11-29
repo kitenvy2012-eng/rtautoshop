@@ -509,13 +509,13 @@
     function renderStatus(consent) {
       if (!statusText) return;
       if (!consent) {
-        statusText.textContent = 'ยังไม่ได้บันทึกความยินยอม (เปิดเฉพาะคุกกี้ที่จำเป็นเท่านั้น)';
+        statusText.textContent = 'ยังไม่ได้เลือก ตอนนี้ใช้เฉพาะคุกกี้ที่จำเป็น';
         return;
       }
       var list = ['คุกกี้ที่จำเป็น'];
-      if (consent.functional) list.push('การทำงานเสริม');
+      if (consent.functional) list.push('การใช้งาน');
       if (consent.analytics) list.push('การวิเคราะห์');
-      statusText.textContent = 'สถานะล่าสุด: อนุญาต ' + list.join(' · ') + ' (บันทึกเมื่อ ' + formatThaiTime(consent.timestamp) + ')';
+      statusText.textContent = 'ที่เลือกไว้: ' + list.join(' · ') + ' (บันทึกเมื่อ ' + formatThaiTime(consent.timestamp) + ')';
     }
 
     function applyConsent(consent) {

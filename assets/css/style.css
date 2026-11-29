@@ -3141,3 +3141,6 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 560px) {
   .page-visit .contact__actions .btn { width: 100%; }
 }
+
+/* เบอร์โทร/LINE ในนโยบายไม่ตัดขึ้นบรรทัดใหม่กลางเบอร์ */
+.pdpa-policy a { white-space: nowrap; }

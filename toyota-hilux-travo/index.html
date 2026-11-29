@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=9">
+  <link rel="stylesheet" href="/assets/css/style.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -417,7 +417,7 @@
         <div class="footer__legal">
           <button class="footer__link" type="button" data-open-cookie-settings>ตั้งค่าคุกกี้</button>
           <span aria-hidden="true">·</span>
-          <button class="footer__link" type="button" data-open-privacy-policy>นโยบายความเป็นส่วนตัว (PDPA)</button>
+          <button class="footer__link" type="button" data-open-privacy-policy>นโยบายความเป็นส่วนตัว</button>
         </div>
         <p class="footer__stats" data-visit-stats hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -492,10 +492,10 @@
   <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-desc" hidden>
     <div class="cookie-banner__inner">
       <div class="cookie-banner__copy">
-        <p class="cookie-banner__title" id="cookie-banner-title">การใช้คุกกี้ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</p>
+        <p class="cookie-banner__title" id="cookie-banner-title">เว็บไซต์นี้ใช้คุกกี้</p>
         <p class="cookie-banner__desc" id="cookie-banner-desc">
-          เราใช้คุกกี้ที่จำเป็นสำหรับการทำงานพื้นฐานของเว็บ และจะเปิดใช้คุกกี้วิเคราะห์หรือปรับปรุงประสบการณ์เฉพาะเมื่อคุณยินยอม
-          สามารถเปลี่ยนหรือถอนความยินยอมได้ตลอดเวลา
+          เราใช้คุกกี้เท่าที่จำเป็นเพื่อให้เว็บทำงานได้ ส่วนคุกกี้อื่นจะใช้เมื่อคุณยินยอมเท่านั้น
+          เปลี่ยนการตั้งค่าได้ตลอดเวลา
           <button class="cookie-banner__policy" type="button" data-open-privacy-policy>อ่านนโยบายความเป็นส่วนตัว</button>
         </p>
       </div>
@@ -512,17 +512,17 @@
     <div class="pdpa-modal__box">
       <header class="pdpa-modal__head">
         <div>
-          <h2 class="pdpa-modal__title" id="pdpa-modal-title">การตั้งค่าคุกกี้และความเป็นส่วนตัว (PDPA)</h2>
-          <p class="pdpa-modal__sub">RT Autoshop สถานีบางพลี · คุณเลือกควบคุมหรือถอนความยินยอมได้ตลอดเวลา</p>
+          <h2 class="pdpa-modal__title" id="pdpa-modal-title">คุกกี้และความเป็นส่วนตัว</h2>
+          <p class="pdpa-modal__sub">เลือกหรือเปลี่ยนการตั้งค่าได้ตลอดเวลา</p>
         </div>
         <button class="pdpa-modal__close" type="button" data-pdpa-close aria-label="ปิดหน้าต่าง">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
 
-      <div class="pdpa-tabs" role="tablist" aria-label="หัวข้อ PDPA">
+      <div class="pdpa-tabs" role="tablist" aria-label="หัวข้อความเป็นส่วนตัว">
         <button class="pdpa-tab is-active" type="button" role="tab" aria-selected="true" data-pdpa-tab="settings">ตั้งค่าคุกกี้</button>
-        <button class="pdpa-tab" type="button" role="tab" aria-selected="false" data-pdpa-tab="policy">นโยบายคุกกี้และความเป็นส่วนตัว</button>
+        <button class="pdpa-tab" type="button" role="tab" aria-selected="false" data-pdpa-tab="policy">นโยบายความเป็นส่วนตัว</button>
       </div>
 
       <div class="pdpa-modal__body">
@@ -531,10 +531,10 @@
           <div class="cookie-item">
             <div class="cookie-item__info">
               <div class="cookie-item__head">
-                <h3>คุกกี้ที่จำเป็นต่อการทำงาน (Strictly Necessary)</h3>
+                <h3>คุกกี้ที่จำเป็น</h3>
                 <span class="cookie-badge cookie-badge--always">เปิดใช้งานตลอด</span>
               </div>
-              <p>ใช้จดจำค่าความยินยอมคุกกี้ การแสดงผลพื้นฐาน และแผนที่ที่ตั้งร้าน ไม่ใช้เพื่อติดตามโฆษณาและไม่สามารถปิดได้</p>
+              <p>ให้เว็บไซต์ทำงานได้ปกติ จดจำการตั้งค่า และแสดงแผนที่ร้าน ไม่ใช้เพื่อโฆษณา</p>
             </div>
             <label class="switch switch--locked" aria-label="คุกกี้ที่จำเป็นเปิดใช้งานตลอดเวลา">
               <input type="checkbox" checked disabled>
@@ -545,11 +545,11 @@
           <div class="cookie-item">
             <div class="cookie-item__info">
               <div class="cookie-item__head">
-                <h3>คุกกี้เพื่อการทำงานและประสบการณ์ใช้งาน (Functional)</h3>
+                <h3>คุกกี้เพื่อการใช้งาน</h3>
               </div>
-              <p>ใช้จดจำการตั้งค่าเสริมและฟีเจอร์อำนวยความสะดวกบนหน้าเว็บไซต์เพื่อช่วยให้ใช้งานได้ลื่นไหลยิ่งขึ้น</p>
+              <p>ช่วยจดจำการตั้งค่าเสริม เพื่อให้ใช้งานเว็บไซต์ได้สะดวกขึ้น</p>
             </div>
-            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการทำงานและประสบการณ์ใช้งาน">
+            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการใช้งาน">
               <input type="checkbox" id="consent-functional">
               <span class="switch__track"></span>
             </label>
@@ -558,11 +558,11 @@
           <div class="cookie-item">
             <div class="cookie-item__info">
               <div class="cookie-item__head">
-                <h3>คุกกี้เพื่อการวิเคราะห์เว็บไซต์ (Analytics)</h3>
+                <h3>คุกกี้เพื่อการวิเคราะห์</h3>
               </div>
-              <p>ใช้รวบรวมสถิติการเข้าชมแบบไม่ระบุตัวตนเพื่อปรับปรุงเว็บไซต์ (ปัจจุบันไม่มีสคริปต์โฆษณา ส่วนสถิติการเข้าชมใช้ตัวนับท้ายเว็บและ Cloudflare Web Analytics ซึ่งไม่ใช้คุกกี้)</p>
+              <p>ช่วยให้เราเข้าใจการใช้งานเว็บไซต์ เพื่อนำไปปรับปรุงให้ดีขึ้น</p>
             </div>
-            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการวิเคราะห์เว็บไซต์">
+            <label class="switch" aria-label="อนุญาตคุกกี้เพื่อการวิเคราะห์">
               <input type="checkbox" id="consent-analytics">
               <span class="switch__track"></span>
             </label>
@@ -575,17 +575,16 @@
         <div class="pdpa-panel" data-pdpa-panel="policy" hidden>
           <div class="pdpa-policy">
             <h3>1. ผู้ควบคุมข้อมูลส่วนบุคคล</h3>
-            <p><strong>RT Autoshop สถานีบางพลี</strong><br>55/11 ตึกนายโจ หมู่ 7 ซอยอยู่ดี ต.บางโฉลง อ.บางพลี จ.สมุทรปราการ 10540 · โทร <a href="tel:0800643030">080-064-3030</a> · LINE <code>rtauto2511</code></p>
+            <p><strong>RT Autoshop สถานีบางพลี</strong> · 55/11 หมู่ 7 ต.บางโฉลง อ.บางพลี จ.สมุทรปราการ 10540 · โทร <a href="tel:0800643030">080-064-3030</a> · LINE <a href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">rtauto2511</a></p>
 
-            <h3>2. ข้อมูลและคุกกี้ที่เราจัดเก็บ</h3>
-            <p>เว็บไซต์นี้ไม่มีระบบสมัครสมาชิก ไม่มีแบบฟอร์มเก็บข้อมูลส่วนตัว และไม่ขายหรือเปิดเผยข้อมูลให้บุคคลภายนอก ระบบจะบันทึกเฉพาะค่าความยินยอมคุกกี้ในอุปกรณ์ของคุณ (<code>rt_cookie_consent</code>) เพื่อจดจำตัวเลือกที่คุณตั้งไว้ โดยมีอายุการจัดเก็บ <strong>180 วัน</strong></p>
-            <p>เว็บไซต์มี <strong>ตัวนับผู้เข้าชม</strong> (แสดงท้ายเว็บ) ซึ่งเก็บเพียงตัวเลขจำนวนการเข้าชมรวมรายวันบนเซิร์ฟเวอร์ ไม่ใช้คุกกี้ ไม่บันทึก IP หรือข้อมูลที่ระบุตัวตนได้ และจดค่า <code>rt_visit_counted</code> ไว้เฉพาะในแท็บที่เปิดอยู่ (sessionStorage) เพื่อไม่ให้นับซ้ำเมื่อรีเฟรชหน้า ค่านี้จะหายไปเองเมื่อปิดแท็บ นอกจากนี้เว็บไซต์ใช้ <strong>Cloudflare Web Analytics</strong> ของผู้ให้บริการโฮสต์ ซึ่งรวบรวมสถิติการเข้าชมแบบรวมโดยไม่ใช้คุกกี้และไม่ติดตามผู้ใช้ข้ามเว็บไซต์</p>
+            <h3>2. ข้อมูลที่เราเก็บ</h3>
+            <p>เว็บไซต์นี้ไม่มีระบบสมาชิกและไม่มีแบบฟอร์มกรอกข้อมูลส่วนตัว เราเก็บเพียงการตั้งค่าคุกกี้ของคุณไว้ในอุปกรณ์เพื่อจดจำตัวเลือก (ไม่เกิน 180 วัน) และสถิติจำนวนผู้เข้าชมแบบรวมที่ไม่ระบุตัวตน โดยไม่ขายหรือส่งต่อข้อมูลให้ผู้อื่น</p>
 
-            <h3>3. บริการและลิงก์ภายนอก</h3>
-            <p>เว็บไซต์แสดงแผนที่ที่ตั้งร้านผ่าน <strong>Google Maps</strong> เพื่ออำนวยความสะดวกในการเดินทางมาที่ร้าน ส่วนการคลิกลิงก์เพื่อติดต่อผ่าน <strong>LINE</strong>, <strong>Facebook</strong> หรือ <strong>Google Maps</strong> จะพาไปยังบริการภายนอกซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
+            <h3>3. บริการภายนอก</h3>
+            <p>แผนที่ Google Maps และลิงก์ไปยัง LINE หรือ Facebook เป็นบริการของผู้ให้บริการภายนอก ซึ่งใช้นโยบายความเป็นส่วนตัวของผู้ให้บริการนั้น</p>
 
-            <h3>4. สิทธิของเจ้าของข้อมูลส่วนบุคคลตาม PDPA</h3>
-            <p>ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) คุณมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบ ระงับการใช้ คัดค้าน หรือ <strong>ถอนความยินยอมได้ตลอดเวลา</strong> โดยกดปุ่ม <em>“ตั้งค่าคุกกี้”</em> ด้านล่างของเว็บไซต์ หรือติดต่อร้านโดยตรงตามช่องทางข้างต้น</p>
+            <h3>4. สิทธิของคุณ</h3>
+            <p>คุณมีสิทธิตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 เช่น ขอเข้าถึง แก้ไข หรือลบข้อมูล และถอนความยินยอมได้ทุกเมื่อที่ปุ่ม “ตั้งค่าคุกกี้” ท้ายเว็บไซต์ หรือติดต่อร้านตามช่องทางข้างต้น</p>
           </div>
         </div>
       </div>
@@ -600,6 +599,6 @@
     </div>
   </dialog>
 
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
 </body>
 </html>

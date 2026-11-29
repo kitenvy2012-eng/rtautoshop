@@ -12,12 +12,13 @@ import json
 import os
 import re
 import subprocess
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://rtautoshopthailand.com/'
 LINE = 'https://line.me/ti/p/~rtauto2511'
 TEL = 'tel:0800643030'
-TODAY = '2026-11-29'
+TODAY = date.today().isoformat()
 
 PAGES = [
     {
