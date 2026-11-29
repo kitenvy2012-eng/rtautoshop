@@ -637,6 +637,47 @@
     else setTimeout(run, 1200);
   })();
 
+  /* ---------- ปุ่มแชร์หน้าเว็บ (ลิงก์ธรรมดา ไม่โหลดสคริปต์ภายนอก) ---------- */
+  (function () {
+    if (!document.querySelector('[data-share-row]')) return;
+    var canon = document.querySelector('link[rel="canonical"]');
+    var pageUrl = (canon && canon.href) || (location.origin + location.pathname);
+    var enc = encodeURIComponent(pageUrl);
+    document.querySelectorAll('[data-share="line"]').forEach(function (a) {
+      a.href = 'https://social-plugins.line.me/lineit/share?url=' + enc;
+    });
+    document.querySelectorAll('[data-share="facebook"]').forEach(function (a) {
+      a.href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc;
+    });
+    document.querySelectorAll('[data-share="copy"]').forEach(function (btn) {
+      var label = btn.querySelector('span');
+      var original = label ? label.textContent : '';
+      var done = function () {
+        if (!label) return;
+        label.textContent = 'คัดลอกแล้ว ✓';
+        setTimeout(function () { label.textContent = original; }, 2000);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = pageUrl;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pageUrl).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  })();
+
   /* ---------- ปีปัจจุบันใน footer ---------- */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();

@@ -3144,3 +3144,26 @@ ul, ol { padding: 0; list-style: none; }
 
 /* เบอร์โทร/LINE ในนโยบายไม่ตัดขึ้นบรรทัดใหม่กลางเบอร์ */
 .pdpa-policy a { white-space: nowrap; }
+
+/* ---------- ปุ่มแชร์ (ส่วนท้ายทุกหน้า) ---------- */
+.share-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 16px;
+}
+.share-row__label { width: 100%; font-size: 13.5px; color: rgba(244, 243, 239, .7); }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.4;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.share-btn .icon { width: 15px; height: 15px; }
+.share-btn:hover { border-color: rgba(224, 36, 51, .75); background: rgba(200, 30, 43, .18); }
+.rating__link + .rating__link { margin-left: 18px; }
+@media (max-width: 560px) {
+  .rating__link + .rating__link { margin-left: 0; display: block; margin-top: 8px; }
+  .share-btn { flex: 1 1 auto; justify-content: center; }
+}

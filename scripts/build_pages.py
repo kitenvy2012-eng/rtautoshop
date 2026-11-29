@@ -12,12 +12,14 @@ import json
 import os
 import re
 import subprocess
+from urllib.parse import quote
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://rtautoshopthailand.com/'
 LINE = 'https://line.me/ti/p/~rtauto2511'
 TEL = 'tel:0800643030'
+REVIEW = 'https://search.google.com/local/writereview?placeid=ChIJjywNC-hdHTERQaJJ4csGgTk'
 TODAY = date.today().isoformat()
 
 PAGES = [
@@ -214,6 +216,7 @@ def main():
 
     for p in PAGES:
         slug, url = p['slug'], f"{BASE}{p['slug']}/"
+        cta_page = cta.replace(quote(BASE, safe=''), quote(url, safe=''))
         build_html = [builds[b] for b in p['builds']]
         build_imgs = set(re.findall(r'href="assets/img/(work-\d+)\.webp', ''.join(build_html)))
 
@@ -392,6 +395,7 @@ def main():
           </dl>
           <div class="contact__actions">
             <a class="btn btn--sign" href="https://www.google.com/maps/dir/?api=1&amp;destination=13.627017%2C100.7596392" target="_blank" rel="noopener"><span>นำทางด้วย Google Maps</span></a>
+            <a class="btn btn--ghost" href="{REVIEW}" target="_blank" rel="noopener"><span>เขียนรีวิวให้ร้านบน Google</span></a>
           </div>
         </div>
         <nav class="topic-links" aria-label="ดูผลงานหมวดอื่น">
@@ -404,7 +408,7 @@ def main():
       </div>
     </section>
 
-    {cta}
+    {cta_page}
   </main>
 
   {footer}
