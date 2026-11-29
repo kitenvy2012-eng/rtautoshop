@@ -376,17 +376,39 @@
     reelVideo.muted = true;
     // โหลดคลิป (ไฟล์ใหญ่) หลังหน้าเว็บโหลดเสร็จ และเมื่อคลิปอยู่ใกล้จอเท่านั้น เพื่อให้เว็บเปิดเร็วบนมือถือ
     var reelLoaded = false;
+    // เล่นต่อกันเป็นชุด: คลิปเปิด (hook) → คลิปถัดไป → วนกลับคลิปแรก
+    var playlist = (reelVideo.getAttribute('data-playlist') || '').split(/\s+/).filter(Boolean);
+    var reelIndex = 0;
+    var reelSource = reelVideo.querySelector('source');
+    var setReelSrc = function (src) {
+      if (reelSource) reelSource.src = src; else reelVideo.src = src;
+      reelVideo.load();
+    };
     var startReel = function () {
       if (!reelLoaded) {
         reelLoaded = true;
-        reelVideo.querySelectorAll('source[data-src]').forEach(function (srcEl) {
-          srcEl.src = srcEl.getAttribute('data-src');
-        });
-        reelVideo.load();
+        if (playlist.length) {
+          setReelSrc(playlist[0]);
+        } else {
+          reelVideo.querySelectorAll('source[data-src]').forEach(function (srcEl) {
+            srcEl.src = srcEl.getAttribute('data-src');
+          });
+          reelVideo.load();
+        }
       }
       var p = reelVideo.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
     };
+    if (playlist.length > 1) {
+      reelVideo.addEventListener('ended', function () {
+        reelIndex = (reelIndex + 1) % playlist.length;
+        setReelSrc(playlist[reelIndex]);
+        var p = reelVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      });
+    } else {
+      reelVideo.loop = true;
+    }
     var watchReel = function () {
       if (!('IntersectionObserver' in window)) { startReel(); return; }
       var io = new IntersectionObserver(function (entries) {
