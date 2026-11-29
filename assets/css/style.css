@@ -3167,3 +3167,47 @@ ul, ol { padding: 0; list-style: none; }
   .rating__link + .rating__link { margin-left: 0; display: block; margin-top: 8px; }
   .share-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- สไลด์ "อัปเดตจากเพจ Facebook" (สร้างจาก scripts/news.py) ---------- */
+.hero-slider__slide--news {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  background: linear-gradient(150deg, rgba(200, 30, 43, .12) 0%, rgba(16, 18, 24, .98) 55%);
+}
+.hero-news__media { position: relative; overflow: hidden; background: #0C0E12; }
+.hero-news__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-news__body {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  min-width: 0;
+  padding: 20px 22px 60px;
+}
+.hero-news__tag {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  font-size: 12px; font-weight: 600; color: rgba(244, 243, 239, .86);
+}
+.hero-news__tag .icon { width: 13px; height: 13px; }
+.hero-news__title {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(17px, 1.55vw, 21px); line-height: 1.3; color: #fff;
+}
+.hero-news__text {
+  font-size: 13.5px; line-height: 1.5; color: rgba(244, 243, 239, .8);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hero-news__link {
+  align-self: flex-start; margin-top: 2px;
+  font-family: var(--display); font-weight: 600; font-size: 14px;
+  color: #fff; text-decoration: none; border-bottom: 2px solid var(--red);
+}
+.hero-news__link:hover { color: #FF7884; }
+@media (max-width: 560px) {
+  .hero-slider__slide--news { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+  .hero-news__body { padding: 14px 14px 56px; gap: 6px; }
+  .hero-news__title { font-size: 15.5px; }
+  .hero-news__text { font-size: 12.5px; -webkit-line-clamp: 2; }
+  .hero-news__tag { font-size: 11px; padding: 2px 8px; }
+}

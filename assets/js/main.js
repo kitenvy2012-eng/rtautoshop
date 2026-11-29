@@ -83,6 +83,8 @@
       sliderTrack.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
       slides.forEach(function (s, i) {
         s.setAttribute('aria-hidden', String(i !== slideIndex));
+        // ลิงก์ในสไลด์ที่ซ่อนอยู่ ไม่ให้กด Tab ไปโดน
+        s.querySelectorAll('a').forEach(function (a) { a.tabIndex = i === slideIndex ? 0 : -1; });
       });
       dots.forEach(function (d, i) {
         var active = i === slideIndex;
@@ -94,7 +96,8 @@
     var scheduleNext = function () {
       clearTimeout(slideTimer);
       if (reduceMotion || isPaused || slides.length < 2) return;
-      var delay = slideIndex === 0 ? 4200 : 3400;
+      var isNews = slides[slideIndex] && slides[slideIndex].classList.contains('hero-slider__slide--news');
+      var delay = slideIndex === 0 ? 4200 : (isNews ? 5600 : 3400);
       slideTimer = setTimeout(function () {
         goToSlide(slideIndex + 1);
         scheduleNext();
