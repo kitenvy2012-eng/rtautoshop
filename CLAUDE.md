@@ -11,7 +11,7 @@
 | โดเมน | https://rtautoshopthailand.com (www → 301 ไปโดเมนหลัก), สำรอง `rtautoshop.pages.dev` (noindex ผ่าน `_headers`) |
 | Functions | `functions/api/visits.js` = ตัวนับผู้เข้าชม (Pages Function + D1 binding ตั้งในแดชบอร์ด Cloudflare) |
 | Analytics | Cloudflare Web Analytics (Cloudflare แทรกสคริปต์ beacon ให้เองตอนเสิร์ฟ ไม่ต้องใส่ในโค้ด) |
-| Google | Search Console — ยืนยันนอกรีโป (ไม่มี meta tag ในโค้ด) Google เลิกรับ sitemap ping แล้ว จึงพึ่ง `<lastmod>` ใน `sitemap.xml` |
+| Google | Search Console property แบบโดเมน `sc-domain:rtautoshopthailand.com` (ยืนยันนอกรีโป ไม่มี meta tag ในโค้ด) ส่ง `sitemap.xml` แล้ว Google เลิกรับ sitemap ping จึงพึ่ง `<lastmod>` |
 | Bing ฯลฯ | IndexNow — ไฟล์คีย์ `25ebce47582feaf9bfd7ead3edb3a539.txt` ที่ root **ห้ามลบ/ย้าย** `scripts/deploy.py` ส่ง URL ที่เปลี่ยนให้อัตโนมัติ |
 | Netlify | มิเรอร์เก่า (noindex ผ่าน `netlify.toml`) ไม่ได้ deploy อัตโนมัติ |
 
@@ -34,6 +34,17 @@ root ของรีโป = โฟลเดอร์ที่เว็บเส
    - `--indexnow / /ford/` แจ้ง IndexNow อย่างเดียว
    - ถ้า deploy ล้มเหลว สคริปต์จะพิมพ์ลิงก์ logs ของ Cloudflare
 5. ย้อนเวอร์ชัน: `git revert <commit>` แล้ว `python3 scripts/deploy.py`
+
+## ดูรายงาน SEO
+
+เปิดผ่าน Claude in Chrome (Chrome ของเจ้าของ login ไว้แล้ว ไม่มี API key ในเครื่อง):
+
+- Search Console: `https://search.google.com/search-console/<หน้า>?resource_id=sc-domain:rtautoshopthailand.com`
+  โดย `<หน้า>` = (ว่าง = ภาพรวม), `performance/search-analytics`, `index`, `sitemaps`
+  ตรวจ URL ทีละหน้า: พิมพ์ URL ในช่อง "ตรวจสอบ URL" ด้านบน (ลิงก์ตรง `inspect?id=` ใช้ไม่ได้)
+- รายงาน "การจัดทำดัชนี" ช้ากว่าความจริงหลายวัน — ถ้าจะรู้สถานะจริงของหน้าไหน ให้ใช้ ตรวจสอบ URL หรือค้น `site:rtautoshopthailand.com`
+- Google Maps ของร้าน: `https://www.google.com/maps?cid=4143600604885393985` ("RT Auto shop สถานีบางพลี")
+  JSON-LD `hasMap`/`sameAs` ใน `index.html` ชี้ไปที่ลิงก์นี้ — ณ 30 พ.ย. 2569 ยังไม่มีใครอ้างสิทธิ์ (claim) listing นี้ และช่องเว็บไซต์ยังเป็น facebook.com
 
 ## ข้อควรระวัง
 
