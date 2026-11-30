@@ -155,6 +155,16 @@ def write(path, text):
         f.write(text)
 
 
+def lastmod(path):
+    """วันที่ไฟล์เปลี่ยนจริง (Google เชื่อ <lastmod> เฉพาะเมื่อแม่นยำ):
+    ยังไม่ commit = วันนี้, ไม่งั้นใช้วันที่ commit ล่าสุดของไฟล์นั้น"""
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if git('status', '--porcelain', '--', path):
+        return TODAY
+    return git('log', '-1', '--format=%cs', '--', path) or TODAY
+
+
 def esc(text):
     return html.escape(text, quote=True)
 
@@ -416,7 +426,7 @@ def main():
 {tail}
 '''
         write(f'{slug}/index.html', page)
-        sitemap_pages.append((url, photo_names))
+        sitemap_pages.append((url, photo_names, lastmod(f'{slug}/index.html')))
         print(f'{slug}: {len(chosen)} tiles + {len(build_html)} builds ({n_photos} photos)')
 
     # ---------- sitemap.xml ----------
@@ -428,11 +438,11 @@ def main():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
            '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-           '  <url>', f'    <loc>{BASE}</loc>', f'    <lastmod>{TODAY}</lastmod>', '    <priority>1.0</priority>']
+           '  <url>', f'    <loc>{BASE}</loc>', f'    <lastmod>{lastmod("index.html")}</lastmod>', '    <priority>1.0</priority>']
     out += [f'    <image:image><image:loc>{BASE}{u}</image:loc></image:image>' for u in home_imgs]
     out.append('  </url>')
-    for url, names in sitemap_pages:
-        out += ['  <url>', f'    <loc>{url}</loc>', f'    <lastmod>{TODAY}</lastmod>', '    <priority>0.8</priority>']
+    for url, names, mod in sitemap_pages:
+        out += ['  <url>', f'    <loc>{url}</loc>', f'    <lastmod>{mod}</lastmod>', '    <priority>0.8</priority>']
         out += [f'    <image:image><image:loc>{BASE}assets/img/{n}.webp</image:loc></image:image>' for n in names]
         out.append('  </url>')
     out += ['</urlset>', '']
