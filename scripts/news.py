@@ -57,7 +57,7 @@ def render():
         slides.append(f'''                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
                   <div class="hero-news__media"><img src="assets/img/{esc(img)}.webp" alt="{esc(it['alt'])}" loading="lazy" decoding="async" style="object-position: {esc(it.get('focus', '50% 50%'))}"></div>
                   <figcaption class="hero-news__body">
-                    <span class="hero-news__tag">{FB_ICON}อัปเดตจากเพจ · {thai_date(it['date'])}</span>
+                    <span class="hero-news__tag">{FB_ICON}{thai_date(it['date'])}</span>
                     <strong class="hero-news__title">{esc(it['title'])}</strong>
                     <span class="hero-news__text">{esc(it['text'])}</span>
                     <a class="hero-news__link" href="{esc(it['url'])}" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
