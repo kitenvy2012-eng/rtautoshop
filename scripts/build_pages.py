@@ -228,11 +228,11 @@ def main():
         slug, url = p['slug'], f"{BASE}{p['slug']}/"
         cta_page = cta.replace(quote(BASE, safe=''), quote(url, safe=''))
         build_html = [builds[b] for b in p['builds']]
-        build_imgs = set(re.findall(r'href="assets/img/(work-\d+)\.webp', ''.join(build_html)))
+        build_imgs = set(re.findall(r'href="assets/img/(?:wm/rtautoshop-)?(work-\d+)\.(?:webp|jpg)', ''.join(build_html)))
 
         chosen = []
         for full, cats, body in tiles:
-            name = re.search(r'href="assets/img/(work-\d+)\.webp', body).group(1)
+            name = re.search(r'href="assets/img/(?:wm/rtautoshop-)?(work-\d+)\.(?:webp|jpg)', body).group(1)
             if name in build_imgs:
                 continue
             ok = any(c in cats.split() for c in p.get('cats', []))
@@ -278,7 +278,7 @@ def main():
                 },
                 {
                     '@type': 'Service', 'name': p['service'], 'url': url,
-                    'image': [f'{BASE}assets/img/{n}.webp' for n in photo_names[:6]],
+                    'image': [f'{BASE}assets/img/wm/rtautoshop-{n}.jpg' for n in photo_names[:6]],
                     'areaServed': ['บางพลี', 'สมุทรปราการ', 'กรุงเทพมหานคร'],
                     'provider': {
                         '@type': 'AutoPartsStore', '@id': BASE + '#store', 'name': 'RT Autoshop สถานีบางพลี',
@@ -433,6 +433,11 @@ def main():
     home_imgs = []
     for m in re.finditer(r'(?:src|href)="(assets/img/[^"?]+\.(?:webp|jpg))', src):
         u = re.sub(r'-(480|960)\.webp$', '.webp', m.group(1))
+        wm_m = re.match(r'^assets/img/(?:wm/rtautoshop-)?(work-\d+)\.(?:webp|jpg)$', u)
+        if wm_m:
+            wm_candidate = f'assets/img/wm/rtautoshop-{wm_m.group(1)}.jpg'
+            if os.path.exists(os.path.join(ROOT, wm_candidate)):
+                u = wm_candidate
         if 'brands/' not in u and u not in home_imgs and os.path.exists(os.path.join(ROOT, u)):
             home_imgs.append(u)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -443,7 +448,7 @@ def main():
     out.append('  </url>')
     for url, names, mod in sitemap_pages:
         out += ['  <url>', f'    <loc>{url}</loc>', f'    <lastmod>{mod}</lastmod>', '    <priority>0.8</priority>']
-        out += [f'    <image:image><image:loc>{BASE}assets/img/{n}.webp</image:loc></image:image>' for n in names]
+        out += [f'    <image:image><image:loc>{BASE}assets/img/wm/rtautoshop-{n}.jpg</image:loc></image:image>' for n in names]
         out.append('  </url>')
     out += ['</urlset>', '']
     write('sitemap.xml', '\n'.join(out))

@@ -171,6 +171,168 @@
     scheduleNext();
   }
 
+  /* ---------- ระบบลายน้ำตอนคัดลอก/ดาวน์โหลดรูปผลงาน (ดูบนเว็บใส ไม่มีลายน้ำ) ---------- */
+  var BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var WORK_PATH_RE = /^(.*\/)?assets\/img\/(?:wm\/rtautoshop-)?(work-\d+)(?:-(?:480|960))?\.(?:webp|jpg)(?:\?.*)?$/i;
+  var activeWmUrl = '';
+
+  function wmUrlFromPath(src) {
+    if (!src) return '';
+    var m = String(src).trim().match(WORK_PATH_RE);
+    if (!m) return '';
+    return (m[1] || '') + 'assets/img/wm/rtautoshop-' + m[2] + '.jpg';
+  }
+
+  function wmFilename(url) {
+    var m = String(url || '').match(/rtautoshop-work-\d+\.jpg/i);
+    return m ? m[0] : 'rtautoshop-photo.jpg';
+  }
+
+  function renderWatermarkedPngBlob(wmUrl) {
+    return new Promise(function (resolve, reject) {
+      var loader = new Image();
+      loader.decoding = 'async';
+      loader.onload = function () {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = loader.naturalWidth || loader.width;
+          canvas.height = loader.naturalHeight || loader.height;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(loader, 0, 0);
+          canvas.toBlob(function (blob) {
+            if (blob) resolve(blob);
+            else reject(new Error('Canvas export failed'));
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      };
+      loader.onerror = function () { reject(new Error('Image load failed')); };
+      loader.src = wmUrl;
+    });
+  }
+
+  function triggerWmDownload(wmUrl) {
+    if (!wmUrl) return;
+    var link = document.createElement('a');
+    link.href = wmUrl;
+    link.download = wmFilename(wmUrl);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function copyWatermarkedImage(wmUrl) {
+    if (!wmUrl) return Promise.reject(new Error('No image'));
+    if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof window.ClipboardItem === 'function') {
+      try {
+        var pngPromise = renderWatermarkedPngBlob(wmUrl);
+        return navigator.clipboard.write([new window.ClipboardItem({ 'image/png': pngPromise })]);
+      } catch (err) {
+        return renderWatermarkedPngBlob(wmUrl).then(function (blob) {
+          return navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+        });
+      }
+    }
+    return Promise.reject(new Error('Clipboard image unsupported'));
+  }
+
+  function bindShieldDrag(shield) {
+    shield.addEventListener('dragstart', function (e) {
+      var wmUrl = shield.dataset.wmSrc || shield.getAttribute('src') || '';
+      if (!wmUrl || wmUrl === BLANK_GIF || !e.dataTransfer) return;
+      try {
+        var absUrl = new URL(wmUrl, window.location.href).href;
+        e.dataTransfer.setData('DownloadURL', 'image/jpeg:' + wmFilename(wmUrl) + ':' + absUrl);
+        e.dataTransfer.setData('text/uri-list', absUrl);
+        e.dataTransfer.setData('text/plain', absUrl);
+      } catch (err) {}
+    });
+  }
+
+  function loadShield(shield) {
+    if (!shield || shield.dataset.wmLoaded === '1') return;
+    var wmUrl = shield.dataset.wmSrc;
+    if (!wmUrl) return;
+    shield.dataset.wmLoaded = '1';
+    shield.src = wmUrl;
+  }
+
+  function setShieldUrl(shield, wmUrl) {
+    if (!shield || !wmUrl) return;
+    shield.dataset.wmSrc = wmUrl;
+    if (shield.dataset.wmLoaded === '1') {
+      shield.src = wmUrl;
+    }
+  }
+
+  var shieldRegistry = [];
+
+  (function initPortfolioWatermarks() {
+    document.querySelectorAll('.stage-tab img').forEach(function (tabImg) {
+      tabImg.classList.add('wm-clean');
+      tabImg.setAttribute('draggable', 'false');
+    });
+
+    var imgs = document.querySelectorAll('img[src*="work-"]');
+    imgs.forEach(function (cleanImg) {
+      if (cleanImg.closest('.stage-tab') || cleanImg.closest('.lightbox')) return;
+      var wmUrl = wmUrlFromPath(cleanImg.getAttribute('src'));
+      if (!wmUrl) return;
+      var host = cleanImg.parentElement;
+      if (!host) return;
+
+      cleanImg.classList.add('wm-clean');
+      cleanImg.setAttribute('draggable', 'false');
+      host.classList.add('wm-host');
+
+      var shield = document.createElement('img');
+      shield.className = 'wm-shield';
+      shield.alt = '';
+      shield.setAttribute('aria-hidden', 'true');
+      shield.decoding = 'async';
+      try { shield.fetchPriority = 'low'; } catch (err) {}
+      shield.dataset.wmSrc = wmUrl;
+      shield.src = BLANK_GIF;
+      bindShieldDrag(shield);
+      host.appendChild(shield);
+      shieldRegistry.push(shield);
+
+      var prime = function () {
+        loadShield(shield);
+        activeWmUrl = shield.dataset.wmSrc || wmUrl;
+      };
+      host.addEventListener('pointerenter', prime, { passive: true });
+      host.addEventListener('touchstart', prime, { passive: true });
+      host.addEventListener('focusin', prime);
+      host.addEventListener('contextmenu', prime);
+      host.addEventListener('pointerleave', function () {
+        if (activeWmUrl === (shield.dataset.wmSrc || wmUrl)) activeWmUrl = '';
+      }, { passive: true });
+    });
+
+    // โหลดชั้นลายน้ำเฉพาะรูปที่มองเห็นบนจอหลังหน้าหลักโหลดเสร็จ ไม่ให้กระทบความเร็วตอนเปิดเว็บ
+    var startObserving = function () {
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadShield(entry.target);
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '180px 0px' });
+      shieldRegistry.forEach(function (s) { io.observe(s); });
+    };
+
+    var scheduleObserve = function () {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(startObserving, { timeout: 2500 });
+      else setTimeout(startObserving, 900);
+    };
+
+    if (document.readyState === 'complete') scheduleObserve();
+    else window.addEventListener('load', scheduleObserve, { once: true });
+  })();
+
   /* ---------- Hero Stage Switcher ---------- */
   var stageTabs = Array.prototype.slice.call(document.querySelectorAll('.stage-tab'));
   var stageImg = document.getElementById('hero-stage-img');
@@ -179,15 +341,24 @@
   var stageSub = document.getElementById('hero-stage-sub');
 
   if (stageTabs.length && stageImg) {
+    var stageShield = stageImg.parentElement ? stageImg.parentElement.querySelector('.wm-shield') : null;
     var selectStage = function (tab) {
       stageTabs.forEach(function (t) {
         var active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      stageImg.src = tab.getAttribute('data-stage-src');
+      var nextSrc = tab.getAttribute('data-stage-src');
+      stageImg.src = nextSrc;
       stageImg.srcset = tab.getAttribute('data-stage-srcset') || '';
       stageImg.alt = tab.getAttribute('data-stage-alt') || '';
+      if (stageShield) {
+        var nextWm = wmUrlFromPath(nextSrc);
+        if (nextWm) {
+          stageShield.dataset.wmLoaded = '1';
+          setShieldUrl(stageShield, nextWm);
+        }
+      }
       if (stageTag) stageTag.textContent = tab.getAttribute('data-stage-tag') || '';
       if (stageTitle) stageTitle.textContent = tab.getAttribute('data-stage-title') || '';
       if (stageSub) stageSub.textContent = tab.getAttribute('data-stage-sub') || '';
@@ -302,17 +473,32 @@
 
   renderGallery(false);
 
-  /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ) ---------- */
+  /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ + คัดลอก/บันทึกติดลายน้ำ) ---------- */
   var dialog = document.querySelector('.lightbox');
   var allShots = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
   if (dialog && typeof dialog.showModal === 'function' && allShots.length) {
     var img = dialog.querySelector('.lightbox__img');
+    var wmImg = dialog.querySelector('.lightbox__wm');
     var cap = dialog.querySelector('.lightbox__caption');
     var counter = dialog.querySelector('.lightbox__counter');
+    var copyBtn = dialog.querySelector('[data-lb-copy]');
+    var downloadBtn = dialog.querySelector('[data-lb-download]');
     var visibleShots = allShots;
     var current = 0;
+    var currentWmUrl = '';
     var opener = null;
     var touchStartX = 0;
+    var copyResetTimer = null;
+
+    if (wmImg) bindShieldDrag(wmImg);
+
+    var resetCopyLabel = function () {
+      if (!copyBtn) return;
+      clearTimeout(copyResetTimer);
+      copyBtn.classList.remove('is-done');
+      var sp = copyBtn.querySelector('span');
+      if (sp) sp.textContent = 'คัดลอกรูป';
+    };
 
     var getVisibleShots = function () {
       return allShots.filter(function (a) {
@@ -325,12 +511,42 @@
       if (!visibleShots.length) return;
       current = (i + visibleShots.length) % visibleShots.length;
       var a = visibleShots[current];
-      var thumb = a.querySelector('img');
-      img.src = a.getAttribute('href');
+      var thumb = a.querySelector('img.wm-clean') || a.querySelector('img');
+      var cleanSrc = a.getAttribute('data-clean') || a.getAttribute('href');
+      var wmSrc = wmUrlFromPath(cleanSrc) || a.getAttribute('href');
+      currentWmUrl = wmSrc;
+
+      img.src = cleanSrc;
       img.alt = thumb ? thumb.alt : '';
+      if (wmImg) {
+        wmImg.dataset.wmSrc = wmSrc;
+        wmImg.dataset.wmLoaded = '1';
+        wmImg.src = wmSrc;
+      }
+      if (downloadBtn) {
+        downloadBtn.href = wmSrc;
+        downloadBtn.download = wmFilename(wmSrc);
+      }
+      resetCopyLabel();
       cap.textContent = a.getAttribute('data-caption') || '';
       if (counter) counter.textContent = (current + 1) + ' / ' + visibleShots.length;
     };
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (!currentWmUrl) return;
+        var sp = copyBtn.querySelector('span');
+        copyWatermarkedImage(currentWmUrl).then(function () {
+          copyBtn.classList.add('is-done');
+          if (sp) sp.textContent = 'คัดลอกแล้ว ✓';
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(resetCopyLabel, 2200);
+        }).catch(function () {
+          // เบราว์เซอร์ที่ไม่รองรับการคัดลอกรูปลงคลิปบอร์ด ให้ดาวน์โหลดไฟล์ติดลายน้ำแทน
+          triggerWmDownload(currentWmUrl);
+        });
+      });
+    }
 
     allShots.forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -363,7 +579,24 @@
       if (Math.abs(dx) > 45) show(dx > 0 ? current - 1 : current + 1);
     }, { passive: true });
     dialog.addEventListener('close', function () {
+      resetCopyLabel();
       if (opener) opener.focus();
+    });
+
+    document.addEventListener('copy', function (e) {
+      var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel) return;
+      var targetWm = dialog.open ? currentWmUrl : activeWmUrl;
+      if (!targetWm) return;
+      e.preventDefault();
+      copyWatermarkedImage(targetWm).catch(function () {});
+    });
+  } else {
+    document.addEventListener('copy', function (e) {
+      var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel || !activeWmUrl) return;
+      e.preventDefault();
+      copyWatermarkedImage(activeWmUrl).catch(function () {});
     });
   }
 

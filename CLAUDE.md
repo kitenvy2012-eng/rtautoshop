@@ -21,6 +21,7 @@ root ของรีโป = โฟลเดอร์ที่เว็บเส
 
 1. แก้ไฟล์ (`index.html`, `assets/…`, `content/news.json` ฯลฯ)
 2. สร้างไฟล์ที่ได้จากสคริปต์ใหม่ตามที่แก้:
+   - เพิ่ม/เปลี่ยนรูปผลงาน (`assets/img/work-*.webp`) → รัน `python3 scripts/watermark.py` เพื่อสร้างรูปติดลายน้ำ `assets/img/wm/rtautoshop-work-*.jpg` (ดูบนเว็บใสไม่มีลายน้ำ แต่คัดลอก/ดาวน์โหลดออกจะติดลายน้ำชื่อเว็บ)
    - แก้ `index.html` (เมนู/ฟุตเตอร์/CTA/รูปผลงาน) หรือ `PAGES` → `python3 scripts/build_pages.py` (สร้าง 6 หน้าบริการ/รุ่นรถ + `sitemap.xml`; lastmod = วันที่ไฟล์เปลี่ยนจริงตาม git)
    - ข่าวจากเพจ Facebook → แก้ `content/news.json` แล้ว `python3 scripts/news.py render` (เบลอป้ายทะเบียนในรูปก่อนเสมอ)
    - แก้ไฟล์ใน `assets/` ที่มีอยู่แล้ว → เพิ่มเลข `?v=` ที่ลิงก์ใน `index.html` (เช่น `style.css?v=12`, `main.js?v=10`) เพราะ `/assets/*` ถูก cache แบบ immutable 1 ปี แล้วรัน `build_pages.py` ให้หน้าย่อยได้เลขใหม่ด้วย
