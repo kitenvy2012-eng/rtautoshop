@@ -2060,39 +2060,6 @@ ul, ol { padding: 0; list-style: none; }
   font-size: 14px;
   color: var(--sign-text);
 }
-.lightbox__tools {
-  position: fixed; top: 16px; right: 74px; z-index: 4;
-  display: flex; align-items: center; gap: 8px;
-}
-.lightbox__tool {
-  display: inline-flex; align-items: center; gap: 7px;
-  height: 46px; padding: 0 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgba(17, 19, 23, .85);
-  color: var(--text);
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 13.5px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-}
-.lightbox__tool:hover {
-  background: rgba(255, 255, 255, .14);
-  border-color: rgba(255, 255, 255, .55);
-  color: #fff;
-}
-.lightbox__tool.is-done {
-  background: rgba(22, 163, 74, .28);
-  border-color: rgba(74, 222, 128, .65);
-  color: #fff;
-}
-.lightbox__tool svg {
-  width: 16px; height: 16px; flex: none;
-  fill: none; stroke: currentColor; stroke-width: 2;
-  stroke-linecap: round; stroke-linejoin: round;
-}
 .lightbox__figure {
   display: flex; flex-direction: column; align-items: center;
   max-width: min(92vw, 1180px);
@@ -3051,11 +3018,6 @@ ul, ol { padding: 0; list-style: none; }
 
   .lightbox__prev { left: 8px; }
   .lightbox__next { right: 8px; }
-  .lightbox__counter { left: 12px; top: 18px; font-size: 12.5px; padding: 4px 10px; }
-  .lightbox__close { top: 12px; right: 12px; width: 42px; height: 42px; }
-  .lightbox__tools { top: 12px; right: 62px; gap: 6px; }
-  .lightbox__tool { height: 42px; padding: 0 11px; font-size: 12.5px; gap: 5px; }
-  .lightbox__tool svg { width: 15px; height: 15px; }
 }
 
 /* ---------- FAQ (คำถามที่พบบ่อย) ---------- */

@@ -212,16 +212,6 @@
     });
   }
 
-  function triggerWmDownload(wmUrl) {
-    if (!wmUrl) return;
-    var link = document.createElement('a');
-    link.href = wmUrl;
-    link.download = wmFilename(wmUrl);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
   function copyWatermarkedImage(wmUrl) {
     if (!wmUrl) return Promise.reject(new Error('No image'));
     if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof window.ClipboardItem === 'function') {
@@ -473,7 +463,7 @@
 
   renderGallery(false);
 
-  /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ + คัดลอก/บันทึกติดลายน้ำ) ---------- */
+  /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ) ---------- */
   var dialog = document.querySelector('.lightbox');
   var allShots = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
   if (dialog && typeof dialog.showModal === 'function' && allShots.length) {
@@ -481,24 +471,13 @@
     var wmImg = dialog.querySelector('.lightbox__wm');
     var cap = dialog.querySelector('.lightbox__caption');
     var counter = dialog.querySelector('.lightbox__counter');
-    var copyBtn = dialog.querySelector('[data-lb-copy]');
-    var downloadBtn = dialog.querySelector('[data-lb-download]');
     var visibleShots = allShots;
     var current = 0;
     var currentWmUrl = '';
     var opener = null;
     var touchStartX = 0;
-    var copyResetTimer = null;
 
     if (wmImg) bindShieldDrag(wmImg);
-
-    var resetCopyLabel = function () {
-      if (!copyBtn) return;
-      clearTimeout(copyResetTimer);
-      copyBtn.classList.remove('is-done');
-      var sp = copyBtn.querySelector('span');
-      if (sp) sp.textContent = 'คัดลอกรูป';
-    };
 
     var getVisibleShots = function () {
       return allShots.filter(function (a) {
@@ -523,30 +502,9 @@
         wmImg.dataset.wmLoaded = '1';
         wmImg.src = wmSrc;
       }
-      if (downloadBtn) {
-        downloadBtn.href = wmSrc;
-        downloadBtn.download = wmFilename(wmSrc);
-      }
-      resetCopyLabel();
       cap.textContent = a.getAttribute('data-caption') || '';
       if (counter) counter.textContent = (current + 1) + ' / ' + visibleShots.length;
     };
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        if (!currentWmUrl) return;
-        var sp = copyBtn.querySelector('span');
-        copyWatermarkedImage(currentWmUrl).then(function () {
-          copyBtn.classList.add('is-done');
-          if (sp) sp.textContent = 'คัดลอกแล้ว ✓';
-          clearTimeout(copyResetTimer);
-          copyResetTimer = setTimeout(resetCopyLabel, 2200);
-        }).catch(function () {
-          // เบราว์เซอร์ที่ไม่รองรับการคัดลอกรูปลงคลิปบอร์ด ให้ดาวน์โหลดไฟล์ติดลายน้ำแทน
-          triggerWmDownload(currentWmUrl);
-        });
-      });
-    }
 
     allShots.forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -579,7 +537,6 @@
       if (Math.abs(dx) > 45) show(dx > 0 ? current - 1 : current + 1);
     }, { passive: true });
     dialog.addEventListener('close', function () {
-      resetCopyLabel();
       if (opener) opener.focus();
     });
 
