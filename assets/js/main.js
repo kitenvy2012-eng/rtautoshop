@@ -483,9 +483,11 @@
 
     if (wmImg) bindShieldDrag(wmImg);
 
-    var getVisibleShots = function () {
+    var getVisibleShots = function (source) {
+      var inGallery = source.closest('#gallery-grid');
       return allShots.filter(function (a) {
         var tile = a.closest('.tile');
+        if (inGallery) return tile && inGallery.contains(tile) && tile.dataset.filtered !== '0';
         return !tile || tile.dataset.filtered !== '0';
       });
     };
@@ -513,7 +515,7 @@
     allShots.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        visibleShots = getVisibleShots();
+        visibleShots = getVisibleShots(a);
         var idx = visibleShots.indexOf(a);
         opener = a;
         show(idx >= 0 ? idx : 0);

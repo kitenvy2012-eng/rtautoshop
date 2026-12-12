@@ -227,6 +227,7 @@ ul, ol { padding: 0; list-style: none; }
   transition: color .15s ease;
 }
 .nav__links a:hover { color: var(--sign-text); }
+.nav__call, .brand__name { white-space: nowrap; }
 .nav__call { min-height: 42px; padding: 0 16px; font-size: 15px; }
 @media (min-width: 961px) {
   .nav__links { margin-inline: auto; }
@@ -437,7 +438,7 @@ ul, ol { padding: 0; list-style: none; }
   .showcase__location { font-size: 12.5px; gap: 4px; }
   .showcase__selector {
     position: static; width: 100%; justify-content: space-between;
-    text-align: left; margin-top: min(54vw, 365px); gap: 10px;
+    text-align: left; margin-top: min(59vw, 390px); gap: 10px;
   }
   .showcase__detail { font-size: clamp(14px, 3.8vw, 18px); column-gap: 4px; }
   .showcase__detail .icon { width: 15px; }
@@ -462,6 +463,10 @@ ul, ol { padding: 0; list-style: none; }
   .showcase__detail span { display: block; }
   .showcase__location { font-size: 11px; }
   .nav .nav__call .icon { display: none; }
+  .nav .nav__inner { gap: 6px; padding-inline: 10px; }
+  .nav .brand { gap: 5px; }
+  .nav .brand__name { font-size: 12px; }
+  .nav .nav__call { padding-inline: 7px; }
 }
 
 /* Workshop photos and news */
@@ -2013,6 +2018,7 @@ ul, ol { padding: 0; list-style: none; }
   max-width: 68ch;
 }
 .lightbox__btn {
+  z-index: 3;
   position: fixed;
   display: grid; place-items: center;
   width: 46px; height: 46px;
@@ -2346,6 +2352,7 @@ ul, ol { padding: 0; list-style: none; }
   .nav__links {
     display: none;
     position: absolute; left: 0; right: 0; top: var(--nav-h);
+    max-height: calc(100dvh - var(--nav-h) - 64px); overflow-y: auto;
     flex-direction: column; gap: 0;
     background: #14171D;
     border-bottom: 1px solid var(--line-strong);
@@ -2519,7 +2526,7 @@ ul, ol { padding: 0; list-style: none; }
   .brand__name { font-size: 13.5px; }
   .brand__name small { font-size: 11px; }
   .nav__call {
-    min-height: 34px;
+    min-height: 40px;
     padding: 0 10px;
     font-size: 12.5px;
   }
@@ -2682,6 +2689,7 @@ ul, ol { padding: 0; list-style: none; }
   .contact__actions .btn > span { gap: 5px; }
   .contact__actions .icon { width: 15px; height: 15px; }
 
+  .lightbox__media { min-height: min(46vw, 45vh); }
   .lightbox__prev { left: 8px; }
   .lightbox__next { right: 8px; }
 }
