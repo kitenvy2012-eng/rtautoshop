@@ -39,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/work-05.webp" imagesrcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w" imagesizes="(max-width: 960px) 100vw, 58vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="preload" as="image" href="assets/img/work-04.webp" imagesrcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w" imagesizes="(max-width: 840px) 100vw, 68vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -381,11 +381,11 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
 
   <!-- NAVIGATION -->
-  <header class="nav" id="top">
+  <header class="nav">
     <div class="wrap nav__inner">
       <a class="brand" href="#top" aria-label="RT Auto Shop สถานีบางพลี กลับด้านบน">
         <span class="brand__rt" aria-hidden="true">RT</span>
@@ -398,8 +398,10 @@
       </button>
 
       <ul class="nav__links" id="nav-links">
+        <li><a href="#styles">สไตล์แต่งรถ</a></li>
         <li><a href="#work">ผลงานแต่ง</a></li>
         <li><a href="#services">บริการ</a></li>
+        <li><a href="#workshop">ข่าวจากร้าน</a></li>
         <li><a href="#owner">ป๋าไพโรจน์</a></li>
         <li><a href="#why">รีวิว</a></li>
         <li><a href="#contact">ที่ตั้งร้าน</a></li>
@@ -412,276 +414,119 @@
   </header>
 
   <main id="main">
-    <!-- TOP INFO BAR -->
-    <div class="topbar-info">
-      <div class="wrap topbar-info__inner">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>เปิดทุกวัน 09:00–18:00 น. · ซอยมัณฑนา ใกล้ ม.หัวเฉียว</span>
+    <!-- Featured builds -->
+    <section class="showcase" aria-labelledby="hero-title">
+      <div class="showcase__media">
+        <img id="hero-stage-img" src="assets/img/work-04.webp"
+             srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
+             sizes="(max-width: 840px) 100vw, 68vw" fetchpriority="high" decoding="async"
+             width="1530" height="960" alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้า HAMER สน็อร์เกิล และแร็คหลังคา">
       </div>
-    </div>
-
-    <!-- HERO STAGE: พาดหัวตัวแทนจำหน่าย 7 แบรนด์ + รถแต่ง + คลิปหน้าร้าน -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true"></div>
-
-      <div class="wrap">
-        <div class="dealer-strip" aria-label="แบรนด์ที่ร้านเป็นตัวแทนจำหน่าย">
-          <div class="dealer-strip__head">
-            <h2 class="dealer-strip__title">ตัวแทนจำหน่าย</h2>
+      <div class="wrap showcase__inner">
+        <div class="showcase__copy">
+          <p class="motorsport-label" lang="en">RT AUTO SHOP <span>/</span> BANG PHLI</p>
+          <h1 id="hero-title">
+            <span class="sr-only">RT Autoshop สถานีบางพลี </span>
+            เอารถเดิมเข้ามา<br><span class="showcase__accent">ขับรถหล่อออกไป</span>
+          </h1>
+          <p class="showcase__lead">ชุดแต่งกระบะและ SUV ทั้งสายลุยและสายสปอร์ต<br>ติดตั้งโดยทีมช่างบางพลี ประสบการณ์กว่า 10 ปี</p>
+          <div class="showcase__actions">
+            <a class="btn btn--sign" href="#work"><span>ดูผลงานแต่งรถ<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+            <a class="btn btn--ghost" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l4.3-2.9C19 18.2 22 15 22 11c0-4.4-4.5-8-10-8Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>เช็กราคาใน LINE</span>
+            </a>
           </div>
-          <ul class="dealer-strip__logos">
-            <li class="dealer-strip__item"><img src="assets/img/brands/maxliner.svg" alt="MAXLINER" width="118" height="44"></li>
-            <li class="dealer-strip__item">
-              <span class="brand-logo__lockup brand-logo__lockup--strip">
-                <img src="assets/img/brands/hamer.webp" alt="HAMER 4x4" width="44" height="25">
-                <strong>HAMER<em>4x4</em></strong>
-              </span>
-            </li>
-            <li class="dealer-strip__item"><img src="assets/img/brands/realtruck.webp" alt="RealTruck" width="140" height="21"></li>
-            <li class="dealer-strip__item"><img class="brand-logo__invert" src="assets/img/brands/mountaintop.webp" alt="Mountain Top" width="136" height="38"></li>
-            <li class="dealer-strip__item"><img class="brand-logo__lighten" src="assets/img/brands/stedi.webp" alt="STEDI" width="128" height="34"></li>
-            <li class="dealer-strip__item"><img class="brand-logo__topup" src="assets/img/brands/topup.webp" alt="Top Up Truck Bed Cover" width="108" height="46"></li>
-            <li class="dealer-strip__item"><img src="assets/img/brands/carryboy.webp" alt="CARRYBOY" width="134" height="40"></li>
-          </ul>
+          <a class="showcase__location" href="#contact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            ซอยมัณฑนา ใกล้ ม.หัวเฉียว <span>·</span> ทุกวัน 09:00–18:00 น.
+          </a>
         </div>
-      </div>
-
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <div class="hero-slider" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="ข้อความต้อนรับ ข่าวจากเพจ และภาพทีมช่างติดตั้งผลงานจริง">
-            <div class="hero-slider__viewport">
-              <div class="hero-slider__track">
-                <!-- Slide 1: ข้อความพาดหัวหลัก -->
-                <div class="hero-slider__slide hero-slider__slide--copy" aria-hidden="false">
-                  <p class="hero__eyebrow">
-                    <span class="hero__dot" aria-hidden="true"></span>
-                    #สถานีบางพลีการันตีคุณภาพ · แต่งครบ จบในที่เดียว
-                  </p>
-                  <h1 class="hero__title" id="hero-title">
-                    <span class="sr-only">RT Autoshop สถานีบางพลี </span>
-                    <span>เอารถเดิมเข้ามา</span>
-                    <span class="hero__title-accent">ขับรถหล่อออกไป</span>
-                  </h1>
-
-                  <p class="hero__lead">
-                    ศูนย์รวมของแต่งรถสาย <strong>Overland ออฟโรด สปอร์ต และกระบะ EV</strong> ถนัดงานรถฟอร์ดและกระบะทุกรุ่น
-                    สต็อกของแท้แน่นหน้าร้าน ติดตั้งเนี๊ยบโดยทีมช่างประสบการณ์กว่า 10 ปี
-                  </p>
-                </div>
-
-                <!-- NEWS-SLIDES:START -->
-                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
-                  <div class="hero-news__media"><img src="assets/img/news/fb-2026-12-01-tank300.webp" alt="GWM TANK 300 ติดตั้งชุดแต่ง REALTRUCK กันชนหน้า ไฟสปอร์ตไลท์ และแร็คหลังคา" loading="lazy" decoding="async" style="object-position: 50% 55%"></div>
-                  <figcaption class="hero-news__body">
-                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>1 ธ.ค. 2569</span>
-                    <strong class="hero-news__title">ชุดแต่ง TANK 300 ของ REALTRUCK</strong>
-                    <span class="hero-news__text">ตรงรุ่น ติดตั้งง่าย ไม่ต้องดัดแปลงตัวรถ</span>
-                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02uvMbwqkyn9QW5hzQ9x1DKsNg7xSfbQfBAUoggtiMVeGYveuFW2c8iuyK4nFzypA7l&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
-                  </figcaption>
-                </figure>
-                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
-                  <div class="hero-news__media"><img src="assets/img/news/fb-2026-11-30-raptor-hamer.webp" alt="Ford Ranger Raptor สีเทา ติดตั้งกันชน HAMER ไฟ STEDI และแร็คหลังคา" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
-                  <figcaption class="hero-news__body">
-                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>30 พ.ย. 2569</span>
-                    <strong class="hero-news__title">Ford Ranger Raptor แต่งชุด HAMER</strong>
-                    <span class="hero-news__text">อัลบั้มภาพใหม่จากเพจ RT Autoshop สถานีบางพลี</span>
-                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid021tmhfvgFzvQhhQAguKuYJZ3omTuA4E1RcDNNEAnCDURgQdqFFRHAdkU1a1a2j2Cil&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
-                  </figcaption>
-                </figure>
-                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
-                  <div class="hero-news__media"><img src="assets/img/work-05-960.webp" alt="Ford Ranger Raptor แต่งชุด HAMER เต็มคันที่ RT Autoshop สถานีบางพลี" loading="lazy" decoding="async" style="object-position: 45% 50%"></div>
-                  <figcaption class="hero-news__body">
-                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>29 ต.ค. 2569</span>
-                    <strong class="hero-news__title">Ford Ranger Raptor ปิคอัพแต่งหล่อสุดที่ผลิตในไทย</strong>
-                    <span class="hero-news__text">ถ้าได้อยู่หลังพวงมาลัยแล้วขับออกไป คุณจะรู้ว่าทำไมถึงขายได้และขายดี</span>
-                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02A5cfoRM32oWZoBSzJqijiyJMF9E3Tdc346HnEtdrnqY7q4SSm5TzqEBiusfMEdi5l&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
-                  </figcaption>
-                </figure>                <!-- NEWS-SLIDES:END -->
-                <!-- Slide 2: ทีมช่างสถานีบางพลีติดตั้งโรลบาร์ -->
-                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
-                  <img src="assets/img/work-14.webp" alt="ทีมช่าง RT Autoshop สถานีบางพลี ร่วมกันติดตั้งโรลบาร์เหล็กบนรถกระบะ" width="720" height="400" loading="eager" decoding="async" style="object-position: 56% 34%">
-                  <figcaption class="hero-slider__caption">
-                    <strong>ทีมช่างสถานีบางพลี ลงมือติดตั้งจริงทุกคัน</strong>
-                    <span>ประสบการณ์กว่า 10 ปี เก็บงานละเอียด ปลอดภัยทุกจุดยึด</span>
-                  </figcaption>
-                </figure>
-
-                <!-- Slide 3: ช่างประจำร้านติดตั้งฝาปิดกระบะ -->
-                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
-                  <img src="assets/img/work-13.webp" alt="ช่างประจำร้าน RT Autoshop ติดตั้งฝาปิดกระบะบน Nissan Navara PRO-4X" width="1080" height="600" loading="lazy" decoding="async" style="object-position: 34% 42%">
-                  <figcaption class="hero-slider__caption">
-                    <strong>ติดตั้งฝาปิดกระบะเนี๊ยบทุกขั้นตอน</strong>
-                    <span>ปรับตั้งล็อกแน่น กันน้ำ กันฝุ่น พร้อมใช้งานจริงทันที</span>
-                  </figcaption>
-                </figure>
-
-                <!-- Slide 4: ตรวจเช็กงานหลังคาบน Ford Ranger Raptor -->
-                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
-                  <img src="assets/img/work-09.webp" alt="ตรวจเช็กความเรียบร้อยงานติดตั้งหลังคาแครี่บอยข้าง Ford Ranger Raptor" width="960" height="540" loading="lazy" decoding="async" style="object-position: 28% 42%">
-                  <figcaption class="hero-slider__caption">
-                    <strong>ตรวจเช็กงานละเอียดก่อนส่งมอบ</strong>
-                    <span>หลังคาแครี่บอยและอุปกรณ์แต่งตรงรุ่นสำหรับ Ford และกระบะทุกรุ่น</span>
-                  </figcaption>
-                </figure>
-
-                <!-- Slide 5: ส่งมอบงานแต่ง Isuzu D-Max 4x4 HAMER -->
-                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
-                  <img src="assets/img/work-21.webp?v=2" srcset="assets/img/work-21-480.webp?v=2 480w, assets/img/work-21-960.webp?v=2 960w, assets/img/work-21.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ส่งมอบ Isuzu D-Max 4x4 ติดตั้งกันชนเหล็ก HAMER และทรงยกสูง ที่สถานีบางพลี" width="1400" height="871" loading="lazy" decoding="async" style="object-position: 62% 38%">
-                  <figcaption class="hero-slider__caption">
-                    <strong>ส่งมอบงานจริงหน้าร้าน — Isuzu D-Max 4x4 HAMER</strong>
-                    <span>กันชนเหล็ก โป่งล้อ ทรงยกสูง แต่งจบครบในที่เดียว</span>
-                  </figcaption>
-                </figure>
-
-                <!-- Slide 6: ช่างดูแลงานติดตั้งฝาปิดกระบะม้วน Toyota Hilux Travo -->
-                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
-                  <img src="assets/img/work-40.webp?v=2" srcset="assets/img/work-40-480.webp?v=2 480w, assets/img/work-40-960.webp?v=2 960w, assets/img/work-40.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ทีมช่างตรวจงานติดตั้งฝาปิดกระบะม้วนบน Toyota Hilux Travo" width="1400" height="1051" loading="lazy" decoding="async" style="object-position: 50% 42%">
-                  <figcaption class="hero-slider__caption">
-                    <strong>ดูแลใกล้ชิดตั้งแต่เลือกของจนติดตั้งเสร็จ</strong>
-                    <span>Toyota Hilux Travo และรถรุ่นใหม่ล่าสุด สต็อกพร้อมติด</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-
-            <div class="hero-slider__controls">
-              <div class="hero-slider__dots" role="tablist" aria-label="เลือกสไลด์">
-                <button class="hero-slider__dot is-active" type="button" role="tab" aria-selected="true" aria-label="ข้อความพาดหัว" data-slide-to="0"></button>
-                <!-- NEWS-DOTS:START -->
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: ชุดแต่ง TANK 300 ของ REALTRUCK" data-slide-to="1"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: Ford Ranger Raptor แต่งชุด HAMER" data-slide-to="2"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: Ford Ranger Raptor ปิคอัพแต่งหล่อสุดที่ผลิตในไทย" data-slide-to="3"></button>                <!-- NEWS-DOTS:END -->
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมช่างติดตั้งโรลบาร์" data-slide-to="4"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพช่างติดตั้งฝาปิดกระบะ" data-slide-to="5"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพตรวจงานหลังคา Raptor" data-slide-to="6"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพส่งมอบ Isuzu D-Max 4x4" data-slide-to="7"></button>
-                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมงานติดตั้ง Hilux Travo" data-slide-to="8"></button>
-              </div>
-              <div class="hero-slider__arrows">
-                <button class="hero-slider__arrow" type="button" data-slide-prev aria-label="สไลด์ก่อนหน้า">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-                </button>
-                <button class="hero-slider__arrow" type="button" data-slide-next aria-label="สไลด์ถัดไป">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero__actions">
-            <a class="btn btn--sign btn--hero" href="#contact">
-              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>เช็คราคา</span>
-            </a>
-            <a class="btn btn--line btn--hero" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
-              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l4.3-2.9C19 18.2 22 15 22 11c0-4.4-4.5-8-10-8"/></svg>แอด Line</span>
-            </a>
-            <a class="btn btn--fb btn--hero" href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">
-              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>Facebook</span>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- INTERACTIVE HERO SHOWCASE: สลับดู 3 คันไฮไลท์ + คลิปหน้าร้านเล่นอัตโนมัติ -->
-        <div class="hero__stage">
-          <div class="hero__stage-row">
-            <figure class="stage-card">
-            <div class="stage-card__media">
-              <img
-                id="hero-stage-img"
-                src="assets/img/work-05.webp"
-                srcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w"
-                sizes="(max-width: 960px) 100vw, 560px"
-                alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้าเหล็ก HAMER พร้อมไฟ LED และวินช์ ที่ RT Auto Shop"
-                width="1397"
-                height="960"
-                fetchpriority="high"
-                decoding="async"
-              >
-            </div>
-            <figcaption class="stage-card__info">
-              <div>
-                <p class="stage-card__title" id="hero-stage-title">Ford Ranger Raptor V6 — ชุดแต่ง HAMER เต็มลำ</p>
-                <p class="stage-card__sub" id="hero-stage-sub">AM111 Atlas · วินช์ Force 12 · แร็ค Flatrack · ไฟ RUBY 8 จุด · Stedi Type-X</p>
-              </div>
-              <a class="stage-card__jump" href="#work">ดูทั้งหมด ↓</a>
-            </figcaption>
-          </figure>
-
-            <figure class="hero-reel" aria-label="คลิปบรรยากาศหน้าร้าน RT Autoshop">
-              <video class="hero-reel__video" id="hero-reel-video" muted playsinline preload="none" poster="assets/img/reel-poster-maxliner.webp" width="720" height="1280" data-playlist="assets/video/maxliner-dealer-review.mp4 assets/video/shop-intro-realtruck.mp4">
-                <source data-src="assets/video/maxliner-dealer-review.mp4" type="video/mp4">
-              </video>
-              <button class="hero-reel__sound" id="hero-reel-sound" type="button" aria-label="เปิดเสียงคลิป" aria-pressed="false">
-                <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
-                <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-                <span>เปิดเสียง</span>
-              </button>
-            </figure>
-          </div>
-
-          <div class="stage-tabs" role="tablist" aria-label="เลือกดูรถแต่งไฮไลท์">
+        <div class="showcase__selector">
+          <a class="showcase__detail" href="#build-raptor" aria-live="polite" aria-atomic="true">
+            <span id="hero-stage-tag" lang="en">OVERLAND</span>
+            <strong id="hero-stage-title" lang="en">Ford Ranger Raptor V6</strong>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <div class="stage-tabs" role="group" aria-label="เลือกดูรถแต่งไฮไลท์">
             <button
               class="stage-tab is-active"
               type="button"
-              role="tab"
-              aria-selected="true"
-              data-stage-src="assets/img/work-05.webp"
-              data-stage-srcset="assets/img/work-05-480.webp 480w, assets/img/work-05-960.webp 960w, assets/img/work-05.webp 1397w"
+              aria-pressed="true"
+              data-stage-src="assets/img/work-04.webp"
+              data-stage-srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
               data-stage-alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้าเหล็ก HAMER พร้อมไฟ LED และวินช์ ที่ RT Auto Shop"
-              data-stage-tag="OVERLAND FULL SPEC"
-              data-stage-title="Ford Ranger Raptor V6 — ชุดแต่ง HAMER เต็มลำ"
-              data-stage-sub="AM111 Atlas · วินช์ Force 12 · แร็ค Flatrack · ไฟ RUBY 8 จุด · Stedi Type-X"
+              data-stage-tag="OVERLAND"
+              data-stage-title="Ford Ranger Raptor V6"
+              data-build="#build-raptor"
             >
-              <img src="assets/img/work-05-480.webp" alt="" width="120" height="80" loading="eager">
-              <span><strong>01</strong> Raptor Overland</span>
+              <img src="assets/img/work-04-480.webp" alt="" width="120" height="80" loading="eager">
+              <span class="sr-only">Raptor Overland</span>
             </button>
 
             <button
               class="stage-tab"
               type="button"
-              role="tab"
-              aria-selected="false"
+              aria-pressed="false"
               data-stage-src="assets/img/work-15.webp"
               data-stage-srcset="assets/img/work-15-480.webp 480w, assets/img/work-15-960.webp 960w, assets/img/work-15.webp 1400w"
               data-stage-alt="Ford Everest สีเหลือง-ดำ แต่งสปอร์ตหน้ามัสแตงพร้อมไฟหลังคา ที่ RT Auto Shop"
-              data-stage-tag="CUSTOM SPORT LOOK"
-              data-stage-title="Ford Everest เหลือง-ดำ — ลุคสปอร์ตหน้ามัสแตง"
-              data-stage-sub="กระจังหน้า Mustang ไฟสามแถบ · สเกิร์ตทูโทนรอบคัน · ท่อคู่ · หลังคาดำ"
+              data-stage-tag="SPORT"
+              data-stage-title="Ford Everest"
+              data-build="#build-everest"
             >
               <img src="assets/img/work-15-480.webp" alt="" width="120" height="80" loading="lazy">
-              <span><strong>02</strong> Everest สปอร์ต</span>
+              <span class="sr-only">Everest สปอร์ต</span>
             </button>
 
             <button
               class="stage-tab"
               type="button"
-              role="tab"
-              aria-selected="false"
+              aria-pressed="false"
               data-stage-src="assets/img/work-19.webp?v=2"
               data-stage-srcset="assets/img/work-19-480.webp?v=2 480w, assets/img/work-19-960.webp?v=2 960w, assets/img/work-19.webp?v=2 1400w"
               data-stage-alt="Isuzu D-Max 4x4 ป้ายแดง แต่งออฟโรดกันชนเหล็ก HAMER พร้อมแผ่นกันแคร้งสีแดง"
-              data-stage-tag="4X4 OFF-ROAD"
-              data-stage-title="Isuzu D-Max 4x4 ป้ายแดง — สายลุย HAMER รอบคัน"
-              data-stage-sub="กันชนหน้า-หลังเหล็ก HAMER · แผ่นกันแคร้งแดง · โป่งล้อ · ล้อยางออฟโรด"
+              data-stage-tag="OFF-ROAD"
+              data-stage-title="Isuzu D-Max 4×4"
+              data-build="#build-dmax"
             >
               <img src="assets/img/work-19-480.webp?v=2" alt="" width="120" height="80" loading="lazy">
-              <span><strong>03</strong> D-Max 4x4 HAMER</span>
+              <span class="sr-only">D-Max 4x4 HAMER</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
+    <div class="wrap partners">
+      <div class="dealer-strip" aria-label="แบรนด์ที่ร้านเป็นตัวแทนจำหน่าย">
+        <div class="dealer-strip__head">
+          <h2 class="dealer-strip__title">ตัวแทนจำหน่าย</h2>
+        </div>
+        <ul class="dealer-strip__logos">
+          <li class="dealer-strip__item"><img src="assets/img/brands/maxliner.svg" alt="MAXLINER" width="118" height="44"></li>
+          <li class="dealer-strip__item">
+            <span class="brand-logo__lockup brand-logo__lockup--strip">
+              <img src="assets/img/brands/hamer.webp" alt="HAMER 4x4" width="44" height="25">
+              <strong>HAMER<em>4x4</em></strong>
+            </span>
+          </li>
+          <li class="dealer-strip__item"><img src="assets/img/brands/realtruck.webp" alt="RealTruck" width="140" height="21"></li>
+          <li class="dealer-strip__item"><img class="brand-logo__invert" src="assets/img/brands/mountaintop.webp" alt="Mountain Top" width="136" height="38"></li>
+          <li class="dealer-strip__item"><img class="brand-logo__lighten" src="assets/img/brands/stedi.webp" alt="STEDI" width="128" height="34"></li>
+          <li class="dealer-strip__item"><img class="brand-logo__topup" src="assets/img/brands/topup.webp" alt="Top Up Truck Bed Cover" width="108" height="46"></li>
+          <li class="dealer-strip__item"><img src="assets/img/brands/carryboy.webp" alt="CARRYBOY" width="134" height="40"></li>
+        </ul>
+      </div>
+    </div>
 
     <!-- STYLE HOOK: เลือกสไตล์ที่อยากแต่ง -->
     <section class="section section--asphalt" id="styles" aria-labelledby="styles-title">
       <div class="wrap">
         <div class="section__head section__head--row">
           <div>
-            <h2 class="section__title" id="styles-title">อยากแต่งรถแนวไหน สถานีบางพลีจัดให้จบ</h2>
+            <h2 class="section__title" id="styles-title">เลือกสไตล์การแต่งรถ</h2>
           </div>
-          <p class="section__intro section__intro--dark">กดเลือกสไตล์ที่ชอบเพื่อดูผลงานจริงจากหน้าร้าน หรือส่งรุ่นรถมาให้ป๋าช่วยจัดเซ็ตให้เข้ากับงบ</p>
+          <a class="collection-link" href="#gallery">ดูผลงานทั้งหมด <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="styles-grid">
@@ -1453,6 +1298,138 @@
       </div>
     </section>
 
+    <section class="section section--dark" id="workshop" aria-labelledby="workshop-title">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <h2 class="section__title" id="workshop-title">บรรยากาศและงานติดตั้งที่ร้าน</h2>
+          <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>ดูเพจ Facebook</span>
+            </a>
+        </div>
+        <div class="workshop-grid">
+          <div class="hero-slider" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="ข่าวจากเพจและภาพทีมช่างติดตั้ง">
+            <div class="hero-slider__viewport">
+              <div class="hero-slider__track">
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="false">
+                  <img src="assets/img/work-05-960.webp" alt="Ford Ranger Raptor ติดตั้งกันชน HAMER และไฟ LED" width="960" height="660" loading="lazy" decoding="async">
+                  <figcaption class="hero-slider__caption">
+                    <strong>Ford Ranger Raptor V6</strong>
+                    <span>กันชน HAMER AM111 Atlas พร้อมวินช์ Force 12 และไฟ STEDI</span>
+                  </figcaption>
+                </figure>
+
+                <!-- NEWS-SLIDES:START -->
+                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
+                  <div class="hero-news__media"><img src="assets/img/news/fb-2026-12-01-tank300.webp" alt="GWM TANK 300 ติดตั้งชุดแต่ง REALTRUCK กันชนหน้า ไฟสปอร์ตไลท์ และแร็คหลังคา" loading="lazy" decoding="async" style="object-position: 50% 55%"></div>
+                  <figcaption class="hero-news__body">
+                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>1 ธ.ค. 2569</span>
+                    <strong class="hero-news__title">ชุดแต่ง TANK 300 ของ REALTRUCK</strong>
+                    <span class="hero-news__text">ตรงรุ่น ติดตั้งง่าย ไม่ต้องดัดแปลงตัวรถ</span>
+                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02uvMbwqkyn9QW5hzQ9x1DKsNg7xSfbQfBAUoggtiMVeGYveuFW2c8iuyK4nFzypA7l&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
+                  </figcaption>
+                </figure>
+                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
+                  <div class="hero-news__media"><img src="assets/img/news/fb-2026-11-30-raptor-hamer.webp" alt="Ford Ranger Raptor สีเทา ติดตั้งกันชน HAMER ไฟ STEDI และแร็คหลังคา" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
+                  <figcaption class="hero-news__body">
+                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>30 พ.ย. 2569</span>
+                    <strong class="hero-news__title">Ford Ranger Raptor แต่งชุด HAMER</strong>
+                    <span class="hero-news__text">อัลบั้มภาพใหม่จากเพจ RT Autoshop สถานีบางพลี</span>
+                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid021tmhfvgFzvQhhQAguKuYJZ3omTuA4E1RcDNNEAnCDURgQdqFFRHAdkU1a1a2j2Cil&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
+                  </figcaption>
+                </figure>
+                <figure class="hero-slider__slide hero-slider__slide--news" aria-hidden="true">
+                  <div class="hero-news__media"><img src="assets/img/work-05-960.webp" alt="Ford Ranger Raptor แต่งชุด HAMER เต็มคันที่ RT Autoshop สถานีบางพลี" loading="lazy" decoding="async" style="object-position: 45% 50%"></div>
+                  <figcaption class="hero-news__body">
+                    <span class="hero-news__tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>29 ต.ค. 2569</span>
+                    <strong class="hero-news__title">Ford Ranger Raptor ปิคอัพแต่งหล่อสุดที่ผลิตในไทย</strong>
+                    <span class="hero-news__text">ถ้าได้อยู่หลังพวงมาลัยแล้วขับออกไป คุณจะรู้ว่าทำไมถึงขายได้และขายดี</span>
+                    <a class="hero-news__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02A5cfoRM32oWZoBSzJqijiyJMF9E3Tdc346HnEtdrnqY7q4SSm5TzqEBiusfMEdi5l&amp;id=100057078655019" target="_blank" rel="noopener">ดูโพสต์บน Facebook →</a>
+                  </figcaption>
+                </figure>                <!-- NEWS-SLIDES:END -->
+                <!-- Slide 2: ทีมช่างสถานีบางพลีติดตั้งโรลบาร์ -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-14.webp" alt="ทีมช่าง RT Autoshop สถานีบางพลี ร่วมกันติดตั้งโรลบาร์เหล็กบนรถกระบะ" width="720" height="400" loading="lazy" decoding="async" style="object-position: 56% 34%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ทีมช่างสถานีบางพลี ลงมือติดตั้งจริงทุกคัน</strong>
+                    <span>ประสบการณ์กว่า 10 ปี เก็บงานละเอียด ปลอดภัยทุกจุดยึด</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 3: ช่างประจำร้านติดตั้งฝาปิดกระบะ -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-13.webp" alt="ช่างประจำร้าน RT Autoshop ติดตั้งฝาปิดกระบะบน Nissan Navara PRO-4X" width="1080" height="600" loading="lazy" decoding="async" style="object-position: 34% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ติดตั้งฝาปิดกระบะเนี๊ยบทุกขั้นตอน</strong>
+                    <span>ปรับตั้งล็อกแน่น กันน้ำ กันฝุ่น พร้อมใช้งานจริงทันที</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 4: ตรวจเช็กงานหลังคาบน Ford Ranger Raptor -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-09.webp" alt="ตรวจเช็กความเรียบร้อยงานติดตั้งหลังคาแครี่บอยข้าง Ford Ranger Raptor" width="960" height="540" loading="lazy" decoding="async" style="object-position: 28% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ตรวจเช็กงานละเอียดก่อนส่งมอบ</strong>
+                    <span>หลังคาแครี่บอยและอุปกรณ์แต่งตรงรุ่นสำหรับ Ford และกระบะทุกรุ่น</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 5: ส่งมอบงานแต่ง Isuzu D-Max 4x4 HAMER -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-21.webp?v=2" srcset="assets/img/work-21-480.webp?v=2 480w, assets/img/work-21-960.webp?v=2 960w, assets/img/work-21.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ส่งมอบ Isuzu D-Max 4x4 ติดตั้งกันชนเหล็ก HAMER และทรงยกสูง ที่สถานีบางพลี" width="1400" height="871" loading="lazy" decoding="async" style="object-position: 62% 38%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ส่งมอบงานจริงหน้าร้าน — Isuzu D-Max 4x4 HAMER</strong>
+                    <span>กันชนเหล็ก โป่งล้อ ทรงยกสูง แต่งจบครบในที่เดียว</span>
+                  </figcaption>
+                </figure>
+
+                <!-- Slide 6: ช่างดูแลงานติดตั้งฝาปิดกระบะม้วน Toyota Hilux Travo -->
+                <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="true">
+                  <img src="assets/img/work-40.webp?v=2" srcset="assets/img/work-40-480.webp?v=2 480w, assets/img/work-40-960.webp?v=2 960w, assets/img/work-40.webp?v=2 1400w" sizes="(max-width: 1060px) 100vw, 540px" alt="ทีมช่างตรวจงานติดตั้งฝาปิดกระบะม้วนบน Toyota Hilux Travo" width="1400" height="1051" loading="lazy" decoding="async" style="object-position: 50% 42%">
+                  <figcaption class="hero-slider__caption">
+                    <strong>ดูแลใกล้ชิดตั้งแต่เลือกของจนติดตั้งเสร็จ</strong>
+                    <span>Toyota Hilux Travo และรถรุ่นใหม่ล่าสุด สต็อกพร้อมติด</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="hero-slider__controls">
+              <div class="hero-slider__dots" role="tablist" aria-label="เลือกสไลด์">
+                <button class="hero-slider__dot is-active" type="button" role="tab" aria-selected="true" aria-label="Ford Ranger Raptor V6" data-slide-to="0"></button>
+                <!-- NEWS-DOTS:START -->
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: ชุดแต่ง TANK 300 ของ REALTRUCK" data-slide-to="1"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: Ford Ranger Raptor แต่งชุด HAMER" data-slide-to="2"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ข่าวจากเพจ: Ford Ranger Raptor ปิคอัพแต่งหล่อสุดที่ผลิตในไทย" data-slide-to="3"></button>                <!-- NEWS-DOTS:END -->
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมช่างติดตั้งโรลบาร์" data-slide-to="4"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพช่างติดตั้งฝาปิดกระบะ" data-slide-to="5"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพตรวจงานหลังคา Raptor" data-slide-to="6"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพส่งมอบ Isuzu D-Max 4x4" data-slide-to="7"></button>
+                <button class="hero-slider__dot" type="button" role="tab" aria-selected="false" aria-label="ภาพทีมงานติดตั้ง Hilux Travo" data-slide-to="8"></button>
+              </div>
+              <div class="hero-slider__arrows">
+                <button class="hero-slider__arrow" type="button" data-slide-prev aria-label="สไลด์ก่อนหน้า">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="hero-slider__arrow" type="button" data-slide-next aria-label="สไลด์ถัดไป">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <figure class="hero-reel" aria-label="คลิปบรรยากาศหน้าร้าน RT Autoshop">
+            <video class="hero-reel__video" id="hero-reel-video" muted playsinline preload="none" poster="assets/img/reel-poster-maxliner.webp" width="720" height="1280" data-playlist="assets/video/maxliner-dealer-review.mp4 assets/video/shop-intro-realtruck.mp4">
+              <source data-src="assets/video/maxliner-dealer-review.mp4" type="video/mp4">
+            </video>
+            <button class="hero-reel__sound" id="hero-reel-sound" type="button" aria-label="เปิดเสียงคลิป" aria-pressed="false">
+              <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+              <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+              <span>เปิดเสียง</span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- OWNER + REAL SHOP REEL -->
     <section class="section section--dark owner" id="owner" aria-labelledby="owner-title">
       <div class="wrap owner__grid">
@@ -1855,6 +1832,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=12" defer></script>
+  <script src="assets/js/main.js?v=13" defer></script>
 </body>
 </html>

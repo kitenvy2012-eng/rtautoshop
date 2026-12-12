@@ -56,6 +56,10 @@
     links.addEventListener('click', function (e) {
       if (e.target.closest('a')) setOpen(false);
     });
+    document.addEventListener('click', function (e) {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.nav')) setOpen(false);
+    });
+    window.matchMedia('(max-width: 960px)').addEventListener('change', function () { setOpen(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
@@ -64,7 +68,7 @@
     });
   }
 
-  /* ---------- Hero Copy + People Workshop Auto-Slider ---------- */
+  /* ---------- Workshop updates ---------- */
   var heroSlider = document.getElementById('hero-slider');
   if (heroSlider) {
     var sliderTrack = heroSlider.querySelector('.hero-slider__track');
@@ -328,7 +332,7 @@
   var stageImg = document.getElementById('hero-stage-img');
   var stageTag = document.getElementById('hero-stage-tag');
   var stageTitle = document.getElementById('hero-stage-title');
-  var stageSub = document.getElementById('hero-stage-sub');
+  var stageDetail = document.querySelector('.showcase__detail');
 
   if (stageTabs.length && stageImg) {
     var stageShield = stageImg.parentElement ? stageImg.parentElement.querySelector('.wm-shield') : null;
@@ -336,7 +340,7 @@
       stageTabs.forEach(function (t) {
         var active = t === tab;
         t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
+        t.setAttribute('aria-pressed', String(active));
       });
       var nextSrc = tab.getAttribute('data-stage-src');
       stageImg.src = nextSrc;
@@ -351,7 +355,7 @@
       }
       if (stageTag) stageTag.textContent = tab.getAttribute('data-stage-tag') || '';
       if (stageTitle) stageTitle.textContent = tab.getAttribute('data-stage-title') || '';
-      if (stageSub) stageSub.textContent = tab.getAttribute('data-stage-sub') || '';
+      if (stageDetail) stageDetail.href = tab.getAttribute('data-build');
     };
     stageTabs.forEach(function (tab) {
       tab.addEventListener('click', function () { selectStage(tab); });
@@ -479,9 +483,11 @@
 
     if (wmImg) bindShieldDrag(wmImg);
 
-    var getVisibleShots = function () {
+    var getVisibleShots = function (source) {
+      var inGallery = source.closest('#gallery-grid');
       return allShots.filter(function (a) {
         var tile = a.closest('.tile');
+        if (inGallery) return tile && inGallery.contains(tile) && tile.dataset.filtered !== '0';
         return !tile || tile.dataset.filtered !== '0';
       });
     };
@@ -509,7 +515,7 @@
     allShots.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        visibleShots = getVisibleShots();
+        visibleShots = getVisibleShots(a);
         var idx = visibleShots.indexOf(a);
         opener = a;
         show(idx >= 0 ? idx : 0);
