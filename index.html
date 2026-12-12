@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/work-05-960.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/work-04.webp" imagesrcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w" imagesizes="(max-width: 840px) 100vw, 68vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css?v=15">
 
   <script type="application/ld+json">
@@ -414,6 +414,89 @@
   </header>
 
   <main id="main">
+    <!-- Featured builds -->
+    <section class="showcase" aria-labelledby="hero-title">
+      <div class="showcase__media">
+        <img id="hero-stage-img" src="assets/img/work-04.webp"
+             srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
+             sizes="(max-width: 840px) 100vw, 68vw" fetchpriority="high" decoding="async"
+             width="1530" height="960" alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้า HAMER สน็อร์เกิล และแร็คหลังคา">
+      </div>
+      <div class="wrap showcase__inner">
+        <div class="showcase__copy">
+          <p class="motorsport-label" lang="en">RT AUTO SHOP <span>/</span> BANG PHLI</p>
+          <h1 id="hero-title">
+            <span class="sr-only">RT Autoshop สถานีบางพลี </span>
+            เอารถเดิมเข้ามา<br><span class="showcase__accent">ขับรถหล่อออกไป</span>
+          </h1>
+          <p class="showcase__lead">ชุดแต่งกระบะและ SUV ทั้งสายลุยและสายสปอร์ต<br>ติดตั้งโดยทีมช่างบางพลี ประสบการณ์กว่า 10 ปี</p>
+          <div class="showcase__actions">
+            <a class="btn btn--sign" href="#work"><span>ดูผลงานแต่งรถ<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+            <a class="btn btn--ghost" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l4.3-2.9C19 18.2 22 15 22 11c0-4.4-4.5-8-10-8Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>เช็กราคาใน LINE</span>
+            </a>
+          </div>
+          <a class="showcase__location" href="#contact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            ซอยมัณฑนา ใกล้ ม.หัวเฉียว <span>·</span> ทุกวัน 09:00–18:00 น.
+          </a>
+        </div>
+        <div class="showcase__selector">
+          <a class="showcase__detail" href="#build-raptor" aria-live="polite" aria-atomic="true">
+            <span id="hero-stage-tag" lang="en">OVERLAND</span>
+            <strong id="hero-stage-title" lang="en">Ford Ranger Raptor V6</strong>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <div class="stage-tabs" role="group" aria-label="เลือกดูรถแต่งไฮไลท์">
+            <button
+              class="stage-tab is-active"
+              type="button"
+              aria-pressed="true"
+              data-stage-src="assets/img/work-04.webp"
+              data-stage-srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
+              data-stage-alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้าเหล็ก HAMER พร้อมไฟ LED และวินช์ ที่ RT Auto Shop"
+              data-stage-tag="OVERLAND"
+              data-stage-title="Ford Ranger Raptor V6"
+              data-build="#build-raptor"
+            >
+              <img src="assets/img/work-04-480.webp" alt="" width="120" height="80" loading="eager">
+              <span class="sr-only">Raptor Overland</span>
+            </button>
+
+            <button
+              class="stage-tab"
+              type="button"
+              aria-pressed="false"
+              data-stage-src="assets/img/work-15.webp"
+              data-stage-srcset="assets/img/work-15-480.webp 480w, assets/img/work-15-960.webp 960w, assets/img/work-15.webp 1400w"
+              data-stage-alt="Ford Everest สีเหลือง-ดำ แต่งสปอร์ตหน้ามัสแตงพร้อมไฟหลังคา ที่ RT Auto Shop"
+              data-stage-tag="SPORT"
+              data-stage-title="Ford Everest"
+              data-build="#build-everest"
+            >
+              <img src="assets/img/work-15-480.webp" alt="" width="120" height="80" loading="lazy">
+              <span class="sr-only">Everest สปอร์ต</span>
+            </button>
+
+            <button
+              class="stage-tab"
+              type="button"
+              aria-pressed="false"
+              data-stage-src="assets/img/work-19.webp?v=2"
+              data-stage-srcset="assets/img/work-19-480.webp?v=2 480w, assets/img/work-19-960.webp?v=2 960w, assets/img/work-19.webp?v=2 1400w"
+              data-stage-alt="Isuzu D-Max 4x4 ป้ายแดง แต่งออฟโรดกันชนเหล็ก HAMER พร้อมแผ่นกันแคร้งสีแดง"
+              data-stage-tag="OFF-ROAD"
+              data-stage-title="Isuzu D-Max 4×4"
+              data-build="#build-dmax"
+            >
+              <img src="assets/img/work-19-480.webp?v=2" alt="" width="120" height="80" loading="lazy">
+              <span class="sr-only">D-Max 4x4 HAMER</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--dark" id="workshop" aria-labelledby="workshop-title">
       <div class="wrap">
         <div class="section__head section__head--row">
@@ -427,7 +510,7 @@
             <div class="hero-slider__viewport">
               <div class="hero-slider__track">
                 <figure class="hero-slider__slide hero-slider__slide--photo" aria-hidden="false">
-                  <img src="assets/img/work-05-960.webp" alt="Ford Ranger Raptor ติดตั้งกันชน HAMER และไฟ LED" width="960" height="660" fetchpriority="high" decoding="async">
+                  <img src="assets/img/work-05-960.webp" alt="Ford Ranger Raptor ติดตั้งกันชน HAMER และไฟ LED" width="960" height="660" loading="lazy" decoding="async">
                   <figcaption class="hero-slider__caption">
                     <strong>Ford Ranger Raptor V6</strong>
                     <span>กันชน HAMER AM111 Atlas พร้อมวินช์ Force 12 และไฟ STEDI</span>
@@ -542,89 +625,6 @@
               <span>เปิดเสียง</span>
             </button>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured builds -->
-    <section class="showcase" aria-labelledby="hero-title">
-      <div class="showcase__media">
-        <img id="hero-stage-img" src="assets/img/work-04.webp"
-             srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
-             sizes="(max-width: 840px) 100vw, 68vw" loading="lazy" decoding="async"
-             width="1530" height="960" alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้า HAMER สน็อร์เกิล และแร็คหลังคา">
-      </div>
-      <div class="wrap showcase__inner">
-        <div class="showcase__copy">
-          <p class="motorsport-label" lang="en">RT AUTO SHOP <span>/</span> BANG PHLI</p>
-          <h1 id="hero-title">
-            <span class="sr-only">RT Autoshop สถานีบางพลี </span>
-            เอารถเดิมเข้ามา<br><span class="showcase__accent">ขับรถหล่อออกไป</span>
-          </h1>
-          <p class="showcase__lead">ชุดแต่งกระบะและ SUV ทั้งสายลุยและสายสปอร์ต<br>ติดตั้งโดยทีมช่างบางพลี ประสบการณ์กว่า 10 ปี</p>
-          <div class="showcase__actions">
-            <a class="btn btn--sign" href="#work"><span>ดูผลงานแต่งรถ<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
-            <a class="btn btn--ghost" href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">
-              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.6 2.6c-.1.4.3.7.7.5l4.3-2.9C19 18.2 22 15 22 11c0-4.4-4.5-8-10-8Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>เช็กราคาใน LINE</span>
-            </a>
-          </div>
-          <a class="showcase__location" href="#contact">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            ซอยมัณฑนา ใกล้ ม.หัวเฉียว <span>·</span> ทุกวัน 09:00–18:00 น.
-          </a>
-        </div>
-        <div class="showcase__selector">
-          <a class="showcase__detail" href="#build-raptor" aria-live="polite" aria-atomic="true">
-            <span id="hero-stage-tag" lang="en">OVERLAND</span>
-            <strong id="hero-stage-title" lang="en">Ford Ranger Raptor V6</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
-          <div class="stage-tabs" role="group" aria-label="เลือกดูรถแต่งไฮไลท์">
-            <button
-              class="stage-tab is-active"
-              type="button"
-              aria-pressed="true"
-              data-stage-src="assets/img/work-04.webp"
-              data-stage-srcset="assets/img/work-04-480.webp 480w, assets/img/work-04-960.webp 960w, assets/img/work-04.webp 1530w"
-              data-stage-alt="Ford Ranger Raptor สีเทา ติดตั้งกันชนหน้าเหล็ก HAMER พร้อมไฟ LED และวินช์ ที่ RT Auto Shop"
-              data-stage-tag="OVERLAND"
-              data-stage-title="Ford Ranger Raptor V6"
-              data-build="#build-raptor"
-            >
-              <img src="assets/img/work-04-480.webp" alt="" width="120" height="80" loading="eager">
-              <span class="sr-only">Raptor Overland</span>
-            </button>
-
-            <button
-              class="stage-tab"
-              type="button"
-              aria-pressed="false"
-              data-stage-src="assets/img/work-15.webp"
-              data-stage-srcset="assets/img/work-15-480.webp 480w, assets/img/work-15-960.webp 960w, assets/img/work-15.webp 1400w"
-              data-stage-alt="Ford Everest สีเหลือง-ดำ แต่งสปอร์ตหน้ามัสแตงพร้อมไฟหลังคา ที่ RT Auto Shop"
-              data-stage-tag="SPORT"
-              data-stage-title="Ford Everest"
-              data-build="#build-everest"
-            >
-              <img src="assets/img/work-15-480.webp" alt="" width="120" height="80" loading="lazy">
-              <span class="sr-only">Everest สปอร์ต</span>
-            </button>
-
-            <button
-              class="stage-tab"
-              type="button"
-              aria-pressed="false"
-              data-stage-src="assets/img/work-19.webp?v=2"
-              data-stage-srcset="assets/img/work-19-480.webp?v=2 480w, assets/img/work-19-960.webp?v=2 960w, assets/img/work-19.webp?v=2 1400w"
-              data-stage-alt="Isuzu D-Max 4x4 ป้ายแดง แต่งออฟโรดกันชนเหล็ก HAMER พร้อมแผ่นกันแคร้งสีแดง"
-              data-stage-tag="OFF-ROAD"
-              data-stage-title="Isuzu D-Max 4×4"
-              data-build="#build-dmax"
-            >
-              <img src="assets/img/work-19-480.webp?v=2" alt="" width="120" height="80" loading="lazy">
-              <span class="sr-only">D-Max 4x4 HAMER</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>
