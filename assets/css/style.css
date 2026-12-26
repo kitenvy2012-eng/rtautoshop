@@ -586,9 +586,7 @@ ul, ol { padding: 0; list-style: none; }
 .shot img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .4s ease;
 }
-.shot:hover img { transform: scale(1.04); }
 .shot:hover { border-color: rgba(255, 255, 255, .38); }
 
 /* ---------- Filterable Gallery ---------- */
@@ -661,9 +659,7 @@ ul, ol { padding: 0; list-style: none; }
 .tile__img img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .4s ease;
 }
-.tile__img:hover img { transform: scale(1.04); }
 .tile__img:hover { border-color: rgba(255, 255, 255, .38); }
 .tile__tag {
   position: absolute; left: 10px; bottom: 10px; z-index: 3;
@@ -1137,12 +1133,13 @@ ul, ol { padding: 0; list-style: none; }
 .lightbox {
   padding: 0; border: 0; max-width: none; max-height: none;
   width: 100%; height: 100%;
-  background: rgba(8, 10, 13, .94);
+  overflow: hidden;
+  background: #090b0e;
   color: var(--text);
 }
 .lightbox[open] {
   display: grid;
-  place-items: center;
+  justify-items: center;
 }
 .lightbox::backdrop { background: rgba(8, 10, 13, .92); }
 .lightbox__counter {
@@ -1156,33 +1153,46 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--sign-text);
 }
 .lightbox__figure {
-  display: flex; flex-direction: column; align-items: center;
-  max-width: min(92vw, 1180px);
-  max-height: 86vh;
-  padding: 16px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%; height: 100%;
+  max-width: 1212px;
+  padding: 74px 16px 18px;
 }
+/* กรอบรูปขนาดคงที่ เปลี่ยนรูปแล้วตำแหน่งภาพกับคำอธิบายไม่ขยับ */
 .lightbox__media {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
-  max-height: 76vh;
+  min-width: 0; min-height: 0;
   line-height: 0;
 }
+.lightbox__media.is-easing { transition: transform .16s ease-out; }
 .lightbox__img {
   display: block;
   max-width: 100%;
-  max-height: 76vh;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 4px;
+  transition: opacity .16s ease-out;
 }
+.lightbox.is-loading .lightbox__img { opacity: .25; }
 .lightbox__wm {
   object-fit: contain !important;
   border-radius: 4px;
 }
+/* นิ้วสั่งซูมเฉพาะรูป ไม่ซูมหรือเลื่อนทั้งหน้า */
+.lightbox, .lightbox * { touch-action: none; }
+.lightbox__btn { touch-action: manipulation; }
+.lightbox.is-page-zoomed, .lightbox.is-page-zoomed * { touch-action: auto; }
+.lightbox.is-zoomed .lightbox__caption,
+.lightbox.is-zoomed .lightbox__prev,
+.lightbox.is-zoomed .lightbox__next { visibility: hidden; }
+.lightbox.is-zoomed .lightbox__media { cursor: grab; }
+html.lb-open { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- Watermark Export Layer (ดูบนเว็บใสไร้ลายน้ำ แต่คัดลอก/บันทึกติดลายน้ำชื่อเว็บ) ---------- */
 .wm-host {
@@ -1213,6 +1223,8 @@ ul, ol { padding: 0; list-style: none; }
   font-size: 15.5px;
   color: var(--text);
   max-width: 68ch;
+  min-height: 3.4em;
+  margin-inline: auto;
 }
 .lightbox__btn {
   z-index: 3;
@@ -1562,7 +1574,9 @@ ul, ol { padding: 0; list-style: none; }
 
   /* Contact actions 2-up */
 
-  .lightbox__media { min-height: min(46vw, 45vh); }
+  .lightbox__figure { padding-inline: 0; }
+  .lightbox__caption { padding-inline: 18px; min-height: 5.1em; }
+  .lightbox__img { border-radius: 0; }
   .lightbox__prev { left: 8px; }
   .lightbox__next { right: 8px; }
 }
@@ -1935,7 +1949,6 @@ ul, ol { padding: 0; list-style: none; }
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .7s var(--ease);
 }
 .style-card::after {
   content: "";
@@ -1951,7 +1964,6 @@ ul, ol { padding: 0; list-style: none; }
   background: linear-gradient(var(--red-hi), var(--red-hi)) left bottom / 0 2px no-repeat;
   transition: background-size .35s var(--ease);
 }
-.style-card:hover img { transform: scale(1.05); }
 .style-card:hover .style-card__cta { background-size: 100% 2px; }
 @media (max-width: 960px) {
   .styles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -1978,8 +1990,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .service:hover { border-color: rgba(255, 255, 255, .3); }
 .service__thumb { position: relative; display: block; flex: none; overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg); }
-.service__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
-.service:hover .service__thumb img { transform: scale(1.05); }
+.service__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .service__body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 18px 18px 20px; }
 .service h3 { text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 19.5px; line-height: 1.35; color: #fff; }
 .service p { text-wrap: pretty; margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--text-dim); }

@@ -450,10 +450,11 @@
 
   renderGallery(false);
 
-  /* ---------- Lightbox (รองรับคีย์บอร์ด + ปัดนิ้วบนมือถือ + ตัวนับภาพ) ---------- */
+  /* ---------- Lightbox (คีย์บอร์ด + ปัดนิ้วเปลี่ยนรูป + กางนิ้ว/แตะสองครั้งเพื่อซูม + ตัวนับภาพ) ---------- */
   var dialog = document.querySelector('.lightbox');
   var allShots = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
   if (dialog && typeof dialog.showModal === 'function' && allShots.length) {
+    var media = dialog.querySelector('.lightbox__media');
     var img = dialog.querySelector('.lightbox__img');
     var wmImg = dialog.querySelector('.lightbox__wm');
     var cap = dialog.querySelector('.lightbox__caption');
@@ -462,7 +463,7 @@
     var current = 0;
     var currentWmUrl = '';
     var opener = null;
-    var touchStartX = 0;
+    var loadToken = 0;
 
     if (wmImg) bindShieldDrag(wmImg);
 
@@ -482,10 +483,24 @@
       var thumb = a.querySelector('img.wm-clean') || a.querySelector('img');
       var cleanSrc = a.getAttribute('data-clean') || a.getAttribute('href');
       var wmSrc = wmUrlFromPath(cleanSrc) || a.getAttribute('href');
+      var alt = thumb ? thumb.alt : '';
+      var token = ++loadToken;
       currentWmUrl = wmSrc;
+      resetZoom();
 
-      img.src = cleanSrc;
-      img.alt = thumb ? thumb.alt : '';
+      // โหลดรูปใหม่ให้เสร็จก่อนค่อยสลับ ภาพจะได้ไม่กระตุกหรือเปลี่ยนขนาดกลางคัน
+      dialog.classList.add('is-loading');
+      var next = new Image();
+      var swap = function () {
+        if (token !== loadToken) return;
+        img.src = cleanSrc;
+        img.alt = alt;
+        dialog.classList.remove('is-loading');
+      };
+      next.onload = swap;
+      next.onerror = swap;
+      next.src = cleanSrc;
+
       if (wmImg) {
         wmImg.dataset.wmSrc = wmSrc;
         wmImg.dataset.wmLoaded = '1';
@@ -495,14 +510,142 @@
       if (counter) counter.textContent = (current + 1) + ' / ' + visibleShots.length;
     };
 
+    /* ซูมเฉพาะรูป ไม่ซูมทั้งหน้า: จุดใต้นิ้วอยู่ที่เดิม ไม่มีแรงเหวี่ยง และไม่เปลี่ยนรูประหว่างซูม */
+    var ZOOM_MAX = 3;
+    var ZOOM_TAP = 2;
+    var zoom = { s: 1, x: 0, y: 0 };
+    var fingers = {};
+    var gesture = null;
+    var lastTap = null;
+    var pageZoomed = false;
+
+    var applyZoom = function () {
+      media.style.transform = zoom.s > 1 ? 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')' : '';
+      dialog.classList.toggle('is-zoomed', zoom.s > 1);
+    };
+    function resetZoom() {
+      zoom.s = 1; zoom.x = 0; zoom.y = 0;
+      gesture = null;
+      media.classList.remove('is-easing');
+      applyZoom();
+    }
+    // จุดกึ่งกลางของกรอบรูปตอนยังไม่ซูม
+    var mediaCenter = function () {
+      return { x: media.offsetLeft + media.offsetWidth / 2, y: media.offsetTop + media.offsetHeight / 2 };
+    };
+    // ลากได้แค่ขอบรูป ไม่ให้รูปหลุดจอ
+    var limit = function (value, center, size, view) {
+      if (size <= view) return 0;
+      return Math.min(size / 2 - center, Math.max(view - center - size / 2, value));
+    };
+    var setZoom = function (scale, fromPoint, toPoint, base) {
+      var c = mediaCenter();
+      var s = Math.min(ZOOM_MAX, Math.max(1, scale));
+      var x = toPoint.x - c.x - (fromPoint.x - c.x - base.x) / base.s * s;
+      var y = toPoint.y - c.y - (fromPoint.y - c.y - base.y) / base.s * s;
+      zoom.s = s;
+      zoom.x = limit(x, c.x, img.offsetWidth * s, dialog.clientWidth);
+      zoom.y = limit(y, c.y, img.offsetHeight * s, dialog.clientHeight);
+      applyZoom();
+    };
+    var toggleZoom = function (point) {
+      media.classList.add('is-easing');
+      if (zoom.s > 1) { zoom.s = 1; zoom.x = 0; zoom.y = 0; applyZoom(); }
+      else setZoom(ZOOM_TAP, point, point, { s: 1, x: 0, y: 0 });
+    };
+    // ถ้าผู้ใช้ซูมทั้งหน้าไว้ก่อนเปิดรูป ปล่อยให้เบราว์เซอร์จัดการนิ้วเอง จะได้เลื่อนไปหาปุ่มปิดได้
+    var syncPageZoom = function () {
+      pageZoomed = !!(window.visualViewport && window.visualViewport.scale > 1.01);
+      dialog.classList.toggle('is-page-zoomed', pageZoomed);
+    };
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (dialog.open) syncPageZoom(); });
+    window.addEventListener('resize', function () { if (dialog.open && zoom.s > 1) resetZoom(); });
+
+    var fingerList = function () { return Object.keys(fingers).map(function (id) { return fingers[id]; }); };
+    // เริ่มนับจุดอ้างอิงใหม่ทุกครั้งที่จำนวนนิ้วเปลี่ยน รูปจะได้ไม่กระโดด
+    var rebase = function () {
+      var list = fingerList();
+      if (!gesture || !list.length) return;
+      gesture.base = { s: zoom.s, x: zoom.x, y: zoom.y };
+      gesture.mid = list.length > 1
+        ? { x: (list[0].x + list[1].x) / 2, y: (list[0].y + list[1].y) / 2 }
+        : { x: list[0].x, y: list[0].y };
+      gesture.dist = list.length > 1 ? Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y) || 1 : 0;
+    };
+
+    dialog.addEventListener('pointerdown', function (e) {
+      if (pageZoomed || e.button > 0 || e.target.closest('button')) return;
+      if (!Object.keys(fingers).length) gesture = { startX: e.clientX, startY: e.clientY, multi: false, moved: false };
+      fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(fingers).length > 1) gesture.multi = true;
+      media.classList.remove('is-easing');
+      if (e.pointerType === 'mouse' && zoom.s > 1) {
+        try { dialog.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      rebase();
+    });
+    dialog.addEventListener('pointermove', function (e) {
+      if (!gesture || !fingers[e.pointerId]) return;
+      fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Math.hypot(e.clientX - gesture.startX, e.clientY - gesture.startY) > 10) gesture.moved = true;
+      var list = fingerList();
+      if (list.length > 1) {
+        var mid = { x: (list[0].x + list[1].x) / 2, y: (list[0].y + list[1].y) / 2 };
+        var dist = Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y);
+        setZoom(gesture.base.s * dist / gesture.dist, gesture.mid, mid, gesture.base);
+      } else if (zoom.s > 1) {
+        setZoom(gesture.base.s, gesture.mid, list[0], gesture.base);
+      }
+    });
+    var endFinger = function (e, cancelled) {
+      if (!fingers[e.pointerId]) return;
+      delete fingers[e.pointerId];
+      if (!gesture) return;
+      if (Object.keys(fingers).length) { rebase(); return; }
+      var g = gesture;
+      if (cancelled || g.multi || e.pointerType === 'mouse') { lastTap = null; return; }
+      var dx = e.clientX - g.startX;
+      var dy = e.clientY - g.startY;
+      if (g.moved) {
+        lastTap = null;
+        if (zoom.s === 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(dx > 0 ? current - 1 : current + 1);
+        return;
+      }
+      var point = { x: e.clientX, y: e.clientY };
+      if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(point.x - lastTap.x, point.y - lastTap.y) < 32) {
+        lastTap = null;
+        toggleZoom(point);
+      } else {
+        lastTap = { t: e.timeStamp, x: point.x, y: point.y };
+      }
+    };
+    dialog.addEventListener('pointerup', function (e) { endFinger(e, false); });
+    dialog.addEventListener('pointercancel', function (e) { endFinger(e, true); });
+    media.addEventListener('dblclick', function (e) {
+      if (lastPointerType === 'mouse') toggleZoom({ x: e.clientX, y: e.clientY });
+    });
+    var lastPointerType = '';
+    dialog.addEventListener('pointerdown', function (e) { lastPointerType = e.pointerType; }, true);
+    // ตอนซูมอยู่ การลากเมาส์คือเลื่อนดูรูป ไม่ใช่ลากไฟล์ออก
+    dialog.addEventListener('dragstart', function (e) { if (zoom.s > 1) e.preventDefault(); });
+    // กันหน้าเว็บข้างหลังเลื่อนหรือซูมตาม (Safari บน iPhone)
+    dialog.addEventListener('touchmove', function (e) { if (!pageZoomed && e.cancelable) e.preventDefault(); }, { passive: false });
+    dialog.addEventListener('gesturestart', function (e) { if (!pageZoomed) e.preventDefault(); });
+
     allShots.forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         visibleShots = getVisibleShots(a);
         var idx = visibleShots.indexOf(a);
         opener = a;
-        show(idx >= 0 ? idx : 0);
+        fingers = {};
+        lastTap = null;
+        img.src = BLANK_GIF;
+        img.alt = '';
+        syncPageZoom();
+        document.documentElement.classList.add('lb-open');
         dialog.showModal();
+        show(idx >= 0 ? idx : 0);
       });
     });
 
@@ -510,23 +653,26 @@
     dialog.querySelector('.lightbox__prev').addEventListener('click', function () { show(current - 1); });
     dialog.querySelector('.lightbox__next').addEventListener('click', function () { show(current + 1); });
 
+    // แตะพื้นที่ว่างรอบรูปเพื่อปิด แต่ไม่ปิดระหว่างซูมหรือหลังลากนิ้ว
     dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) dialog.close();
+      if (zoom.s > 1 || (gesture && (gesture.moved || gesture.multi))) return;
+      if (e.target.closest('button, .lightbox__caption, .lightbox__counter')) return;
+      var box = img.getBoundingClientRect();
+      var inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+      if (!inside) dialog.close();
     });
     dialog.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') show(current - 1);
       if (e.key === 'ArrowRight') show(current + 1);
     });
-    dialog.addEventListener('touchstart', function (e) {
-      if (e.changedTouches && e.changedTouches[0]) touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    dialog.addEventListener('touchend', function (e) {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      var dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 45) show(dx > 0 ? current - 1 : current + 1);
-    }, { passive: true });
     dialog.addEventListener('close', function () {
-      if (opener) opener.focus();
+      // ปิดแล้วเปิดใหม่เร็วๆ: เหตุการณ์ปิดของรอบก่อนต้องไม่มาล้างรูปที่เพิ่งเปิด
+      if (dialog.open) return;
+      loadToken++;
+      fingers = {};
+      resetZoom();
+      document.documentElement.classList.remove('lb-open');
+      if (opener) opener.focus({ preventScroll: true });
     });
 
     document.addEventListener('copy', function (e) {
