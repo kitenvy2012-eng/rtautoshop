@@ -334,7 +334,7 @@ def main():
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#0b0d11">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="th" href="{url}">
 

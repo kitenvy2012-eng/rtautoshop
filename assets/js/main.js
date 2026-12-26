@@ -3,44 +3,6 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- หลอดไฟบนป้ายร้าน ---------- */
-  var BULB_SPACING = 46;
-
-  function buildBulbs(row, animate) {
-    var count = Math.max(6, Math.floor(row.clientWidth / BULB_SPACING));
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < count; i++) {
-      var b = document.createElement('span');
-      b.className = 'bulb';
-      frag.appendChild(b);
-    }
-    row.textContent = '';
-    row.appendChild(frag);
-
-    var bulbs = row.children;
-    if (!animate || reduceMotion) {
-      for (var j = 0; j < bulbs.length; j++) bulbs[j].classList.add('is-lit');
-      return;
-    }
-    Array.prototype.forEach.call(bulbs, function (bulb, k) {
-      setTimeout(function () { bulb.classList.add('is-lit'); }, 220 + k * 42);
-    });
-  }
-
-  var rows = document.querySelectorAll('.bulbs');
-  rows.forEach(function (row) { buildBulbs(row, row.hasAttribute('data-animate')); });
-
-  var lastWidth = window.innerWidth;
-  var resizeTimer;
-  window.addEventListener('resize', function () {
-    if (window.innerWidth === lastWidth) return;
-    lastWidth = window.innerWidth;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      rows.forEach(function (row) { buildBulbs(row, false); });
-    }, 150);
-  });
-
   /* ---------- เมนูมือถือ ---------- */
   var toggle = document.querySelector('.nav__toggle');
   var links = document.getElementById('nav-links');
@@ -336,6 +298,29 @@
 
   if (stageTabs.length && stageImg) {
     var stageShield = stageImg.parentElement ? stageImg.parentElement.querySelector('.wm-shield') : null;
+    var stageMedia = stageImg.parentElement;
+    var stageRequest = 0;
+
+    // โหลดรูปถัดไปให้พร้อมก่อน แล้วค่อยเฟดสลับ จะได้ไม่เห็นจอว่างหรือรูปโหลดครึ่งเดียว
+    var fadeStageTo = function (tab) {
+      var request = ++stageRequest;
+      var next = new Image();
+      next.sizes = stageImg.sizes;
+      next.srcset = tab.getAttribute('data-stage-srcset') || '';
+      next.src = tab.getAttribute('data-stage-src');
+      var swap = function () {
+        if (request !== stageRequest) return;
+        stageImg.srcset = next.srcset;
+        stageImg.src = next.src;
+        stageImg.alt = tab.getAttribute('data-stage-alt') || '';
+        stageMedia.classList.remove('is-switching');
+      };
+      var ready = next.decode ? next.decode().catch(function () {}) : Promise.resolve();
+      if (reduceMotion) { ready.then(swap); return; }
+      stageMedia.classList.add('is-switching');
+      Promise.all([ready, new Promise(function (done) { setTimeout(done, 300); })]).then(swap);
+    };
+
     var selectStage = function (tab) {
       stageTabs.forEach(function (t) {
         var active = t === tab;
@@ -343,9 +328,7 @@
         t.setAttribute('aria-pressed', String(active));
       });
       var nextSrc = tab.getAttribute('data-stage-src');
-      stageImg.src = nextSrc;
-      stageImg.srcset = tab.getAttribute('data-stage-srcset') || '';
-      stageImg.alt = tab.getAttribute('data-stage-alt') || '';
+      fadeStageTo(tab);
       if (stageShield) {
         var nextWm = wmUrlFromPath(nextSrc);
         if (nextWm) {
@@ -897,6 +880,106 @@
         }
       });
     });
+  })();
+
+  /* ---------- ป้ายเปิด/ปิดร้าน (เวลาไทย ทุกวัน 09:00–18:00) ---------- */
+  (function initOpenBadge() {
+    var badges = document.querySelectorAll('[data-open-now]');
+    if (!badges.length) return;
+    var OPEN = 9 * 60;
+    var CLOSE = 18 * 60;
+    var update = function () {
+      var now = new Date();
+      var minutes = (now.getUTCHours() * 60 + now.getUTCMinutes() + 7 * 60) % 1440;
+      var isOpen = minutes >= OPEN && minutes < CLOSE;
+      var text = isOpen ? 'ตอนนี้เปิดอยู่' : (minutes < OPEN ? 'เปิดเช้านี้ 09:00 น.' : 'เปิดพรุ่งนี้ 09:00 น.');
+      badges.forEach(function (badge) {
+        badge.textContent = text;
+        badge.classList.toggle('is-open', isOpen);
+        badge.hidden = false;
+      });
+    };
+    update();
+    setInterval(update, 60000);
+  })();
+
+  /* ---------- เมนูบอกว่ากำลังดูส่วนไหนอยู่ ---------- */
+  (function initNavSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    var navLinks = {};
+    document.querySelectorAll('.nav__links a[href^="#"]').forEach(function (a) {
+      navLinks[a.getAttribute('href').slice(1)] = a;
+    });
+    var current = null;
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = navLinks[entry.target.id];
+        if (entry.isIntersecting) {
+          if (current) { current.classList.remove('is-active'); current.removeAttribute('aria-current'); }
+          current = link || null;
+          if (current) { current.classList.add('is-active'); current.setAttribute('aria-current', 'true'); }
+        } else if (link && link === current) {
+          link.classList.remove('is-active');
+          link.removeAttribute('aria-current');
+          current = null;
+        }
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    if (Object.keys(navLinks).length) {
+      document.querySelectorAll('main > section[id]').forEach(function (section) { spy.observe(section); });
+    }
+  })();
+
+  /* ---------- เลื่อนถึงแล้วค่อยๆ ขึ้น + ตัวเลขนับ (ข้ามถ้าเครื่องตั้งลดการเคลื่อนไหว) ---------- */
+  (function initReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    var targets = document.querySelectorAll(
+      '.section__head, .workshop-grid > *, .style-card, .build, .service, .owner__photo, .owner__body, ' +
+      '.rating > *, .reason, .faq-layout__head, .faq, .contact > *, .sign__cta'
+    );
+    var io = new IntersectionObserver(function (entries) {
+      var order = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        io.unobserve(el);
+        el.style.setProperty('--reveal-delay', Math.min(order++, 4) * 0.08 + 's');
+        el.classList.add('is-in');
+        el.addEventListener('animationend', function done(e) {
+          if (e.target !== el) return;
+          el.removeEventListener('animationend', done);
+          el.classList.remove('reveal', 'is-in');
+          el.style.removeProperty('--reveal-delay');
+        });
+      });
+    }, { rootMargin: '0px 0px -7% 0px' });
+    var fold = window.innerHeight;
+    // วัดตำแหน่งทั้งหมดก่อน แล้วค่อยใส่คลาส จะได้ไม่ทำให้หน้าคำนวณเลย์เอาต์ซ้ำ
+    Array.prototype.filter.call(targets, function (el) {
+      return el.getBoundingClientRect().top > fold;
+    }).forEach(function (el) {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+
+    var counters = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        counters.unobserve(entry.target);
+        var el = entry.target;
+        var goal = Number(el.getAttribute('data-count'));
+        var start = null;
+        var tick = function (now) {
+          if (start === null) start = now;
+          var t = Math.min((now - start) / 1300, 1);
+          el.textContent = Math.round(goal * (1 - Math.pow(1 - t, 3))).toLocaleString('en-US');
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { counters.observe(el); });
   })();
 
   /* ---------- ปีปัจจุบันใน footer ---------- */
