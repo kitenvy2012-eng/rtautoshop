@@ -1028,17 +1028,24 @@
     });
   })();
 
-  /* ---------- ป้ายเปิด/ปิดร้าน (เวลาไทย ทุกวัน 09:00–18:00) ---------- */
+  /* ---------- ป้ายเปิด/ปิดร้าน (เวลาไทย ทุกวัน 09:00–18:00 ยกเว้นวันหยุดในแถบประกาศ) ---------- */
   (function initOpenBadge() {
     var badges = document.querySelectorAll('[data-open-now]');
     if (!badges.length) return;
     var OPEN = 9 * 60;
     var CLOSE = 18 * 60;
+    var holiday = document.querySelector('[data-holiday]');
+    var closedFrom = holiday ? Date.parse(holiday.dataset.closedFrom) : Infinity;
+    var reopen = holiday ? Date.parse(holiday.dataset.reopen) : -Infinity;
+    var inHoliday = function (time) { return time >= closedFrom && time < reopen; };
     var update = function () {
       var now = new Date();
       var minutes = (now.getUTCHours() * 60 + now.getUTCMinutes() + 7 * 60) % 1440;
-      var isOpen = minutes >= OPEN && minutes < CLOSE;
+      var isOpen = minutes >= OPEN && minutes < CLOSE && !inHoliday(now.getTime());
+      // เวลาเปิดรอบถัดไปตามปกติ ถ้าตกในวันหยุดให้บอกวันเปิดจริงแทน
+      var nextOpen = now.getTime() + (OPEN - minutes + (minutes < OPEN ? 0 : 1440)) * 60000;
       var text = isOpen ? 'ตอนนี้เปิดอยู่' : (minutes < OPEN ? 'เปิดเช้านี้ 09:00 น.' : 'เปิดพรุ่งนี้ 09:00 น.');
+      if (!isOpen && inHoliday(nextOpen)) text = holiday.dataset.badge;
       badges.forEach(function (badge) {
         badge.textContent = text;
         badge.classList.toggle('is-open', isOpen);

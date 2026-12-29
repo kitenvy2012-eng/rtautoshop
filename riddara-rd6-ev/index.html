@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=17">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18">
 
   <script type="application/ld+json">
   {
@@ -113,6 +113,14 @@
   <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
 
   <!-- สร้างอัตโนมัติจาก scripts/build_pages.py — แก้ข้อความที่ไฟล์นั้น แล้วรันใหม่ -->
+  <aside class="holiday" aria-label="ประกาศวันหยุดร้าน" data-holiday data-holiday-only data-closed-from="2026-12-30T00:00:00+07:00" data-reopen="2027-01-06T00:00:00+07:00" data-badge="หยุดปีใหม่ เปิด 6 ม.ค.">
+    <p class="wrap holiday__text">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7m8-4.2V7"/></svg>
+      <span><strong>ร้านหยุดปีใหม่ 30 ธ.ค. – 5 ม.ค.</strong> <span>เปิดตามปกติ 6 ม.ค. เป็นต้นไป</span></span>
+    </p>
+  </aside>
+  <script>if (Date.now() >= Date.parse(document.currentScript.previousElementSibling.dataset.reopen)) document.documentElement.classList.add('holiday-over');</script>
+  <!-- /HOLIDAY NOTICE -->
   <header class="nav">
     <div class="wrap nav__inner">
       <a class="brand" href="/" aria-label="RT Auto Shop สถานีบางพลี กลับด้านบน">
@@ -326,7 +334,7 @@
           <h2 class="section__title" id="visit-title">แวะมาที่ร้าน</h2>
           <dl class="details">
             <div class="detail"><dt>ที่อยู่</dt><dd>55/11 ตึกนายโจ หมู่ 7 ซอยอยู่ดี ต.บางโฉลง อ.บางพลี จ.สมุทรปราการ 10540 (ซอยสุขแก้ว/มัณฑนา ถนนเทพรัตน ใกล้ ม.หัวเฉียว)</dd></div>
-            <div class="detail"><dt>เวลาทำการ</dt><dd>เปิดทุกวัน 09:00–18:00 น.</dd></div>
+            <div class="detail"><dt>เวลาทำการ</dt><dd>เปิดทุกวัน 09:00–18:00 น. <span class="holiday-note" data-holiday-only>หยุดปีใหม่ 30 ธ.ค. – 5 ม.ค.</span></dd></div>
             <div class="detail"><dt>โทร</dt><dd><a href="tel:0800643030">080-064-3030</a> (ป๋าไพโรจน์) · <a href="tel:0808258336">080-825-8336</a></dd></div>
             <div class="detail"><dt>LINE</dt><dd><a href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">rtauto2511</a></dd></div>
           </dl>
@@ -406,7 +414,7 @@
           <li>LINE <a href="https://line.me/ti/p/~rtauto2511" target="_blank" rel="noopener">rtauto2511</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=100057078655019" target="_blank" rel="noopener">เพจ Facebook</a></li>
           <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=13.627017%2C100.7596392" target="_blank" rel="noopener">นำทางด้วย Google Maps</a></li>
-          <li>เปิดทุกวัน 09:00–18:00 น.</li>
+          <li>เปิดทุกวัน 09:00–18:00 น. <span class="holiday-note" data-holiday-only>หยุดปีใหม่ 30 ธ.ค. – 5 ม.ค.</span></li>
         </ul>
       </div>
       <div class="footer__meta">
@@ -599,6 +607,6 @@
     </div>
   </dialog>
 
-  <script src="/assets/js/main.js?v=15" defer></script>
+  <script src="/assets/js/main.js?v=16" defer></script>
 </body>
 </html>

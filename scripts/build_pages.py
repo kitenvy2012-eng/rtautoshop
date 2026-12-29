@@ -210,6 +210,8 @@ def main():
 
     css_ver = re.search(r'assets/css/style\.css\?v=(\d+)', src).group(1)
     fonts = re.search(r'<link href="https://fonts\.googleapis\.com/css2[^>]+>', src).group(0)
+    # แถบประกาศวันหยุด (ถ้ามีใน index.html) ให้ขึ้นทุกหน้าเหมือนกัน
+    notice = block(src, '<aside class="holiday"', '<!-- /HOLIDAY NOTICE -->') if '<aside class="holiday"' in src else ''
     nav = abs_hash_links(abs_assets(block(src, '<header class="nav"', '</header>')))
     cta = abs_hash_links(abs_assets(block(src, '<!-- FINAL CTA', '</section>')))
     footer = abs_assets(block(src, '<footer class="footer">', '</footer>'))
@@ -220,6 +222,9 @@ def main():
 
     def tile_text(body):
         return html.unescape(re.sub(r'<[^>]+>', ' ', body)) + ' ' + ' '.join(re.findall(r'(?:alt|data-caption)="([^"]*)"', body))
+
+    m = re.search(r'<span class="holiday-note"[^>]*>[^<]*</span>', src)
+    holiday_note = ' ' + m.group(0) if m else ''
 
     links = [(p['slug'], p['short']) for p in PAGES]
     sitemap_pages = []
@@ -364,6 +369,7 @@ def main():
   <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
 
   <!-- สร้างอัตโนมัติจาก scripts/build_pages.py — แก้ข้อความที่ไฟล์นั้น แล้วรันใหม่ -->
+  {notice}
   {nav}
 
   <main id="main">
@@ -399,7 +405,7 @@ def main():
           <h2 class="section__title" id="visit-title">แวะมาที่ร้าน</h2>
           <dl class="details">
             <div class="detail"><dt>ที่อยู่</dt><dd>55/11 ตึกนายโจ หมู่ 7 ซอยอยู่ดี ต.บางโฉลง อ.บางพลี จ.สมุทรปราการ 10540 (ซอยสุขแก้ว/มัณฑนา ถนนเทพรัตน ใกล้ ม.หัวเฉียว)</dd></div>
-            <div class="detail"><dt>เวลาทำการ</dt><dd>เปิดทุกวัน 09:00–18:00 น.</dd></div>
+            <div class="detail"><dt>เวลาทำการ</dt><dd>เปิดทุกวัน 09:00–18:00 น.{holiday_note}</dd></div>
             <div class="detail"><dt>โทร</dt><dd><a href="tel:0800643030">080-064-3030</a> (ป๋าไพโรจน์) · <a href="tel:0808258336">080-825-8336</a></dd></div>
             <div class="detail"><dt>LINE</dt><dd><a href="{LINE}" target="_blank" rel="noopener">rtauto2511</a></dd></div>
           </dl>
